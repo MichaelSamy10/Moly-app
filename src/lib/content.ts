@@ -3,6 +3,7 @@ import productsFile from "../../content/products.json";
 import siteFile from "../../content/site.json";
 import aboutFile from "../../content/about.json";
 import contactFile from "../../content/contact.json";
+// Social links live in content/contact.json; the footer and the Contact page both read them.
 import { pick, type Lang } from "./i18n";
 
 export type Size = { en: string; ar: string; image: string };
@@ -45,7 +46,6 @@ export type Site = {
   whatsappNumber: string;
   catalogTitle: string;
   catalogTitleAr: string;
-  socials: Social[];
 };
 
 export type TextPageContent = {
@@ -56,10 +56,7 @@ export type TextPageContent = {
 };
 
 export type ContactContent = {
-  title: string;
-  titleAr: string;
-  intro: string;
-  introAr: string;
+  socials: Social[];
 };
 
 export const site = siteFile as Site;

@@ -20,14 +20,12 @@ export function AboutPage({ title, titleAr, body, bodyAr }: { title: string; tit
   );
 }
 
-export function ContactPage({
-  title, titleAr, intro, introAr, socials,
-}: { title: string; titleAr: string; intro: string; introAr: string; socials: Social[] }) {
-  const { lang } = useApp();
+export function ContactPage({ socials }: { socials: Social[] }) {
+  const { t } = useApp();
   return (
     <main className="mx-auto max-w-[720px] px-6 pb-20 pt-14">
-      <h1 className={`${h1} mb-4`}>{pick(lang, title, titleAr)}</h1>
-      <p className="mb-8 mt-0 text-lg leading-[1.7] text-muted">{pick(lang, intro, introAr)}</p>
+      <h1 className={`${h1} mb-4`}>{t.navContact}</h1>
+      <p className="mb-8 mt-0 text-lg leading-[1.7] text-muted">{t.contactIntro}</p>
       <div className="flex flex-col gap-3">
         {socials.map((s) => (
           <a

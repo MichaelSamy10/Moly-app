@@ -52,7 +52,6 @@ One file with the settings for the whole site.
 | `currency` | Symbol or code before every price, such as `$` or `EGP`. | `src/lib/format.ts` |
 | `whatsappNumber` | Number for the Order button. Use digits with the country code and no leading 0, such as `201234567890`. | `ProductDetail.tsx` |
 | `catalogTitle` / `catalogTitleAr` | Heading on the home page. | `src/app/page.tsx` |
-| `socials` | Social links, shown in the footer and on the Contact page. Each has a platform, handles and a URL. | `src/components/SocialIcon.tsx` (icons and colours) |
 
 ## About page (`content/about.json`)
 
@@ -65,12 +64,11 @@ One file with the About page. Its own entry in Pages CMS.
 
 ## Contact page (`content/contact.json`)
 
-One file with the Contact page text. Its own entry in Pages CMS. The contact buttons come from the social links in Site settings.
+One file with the social links. Its own entry in Pages CMS. These links appear on the Contact page and in the footer. The Contact page heading and intro are fixed text in `src/lib/i18n.ts` (`navContact` and `contactIntro`), not in the CMS.
 
 | Field | What it does | Change it in code |
 |---|---|---|
-| `title` / `titleAr` | Heading of the Contact page. | `src/app/contact/page.tsx` |
-| `intro` / `introAr` | Text above the contact buttons. | `src/components/TextPage.tsx` |
+| `socials` | The social links, a list. Each one has the fields below. | `src/components/SocialIcon.tsx` (icons and colours) |
 
 ### Social link fields
 

@@ -4,7 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { site } from "@/lib/content";
+import { contact, site } from "@/lib/content";
 
 const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["500", "600", "700"] });
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <Header siteName={site.siteName} logo={site.logo} />
           <div className="flex-1">{children}</div>
-          <Footer socials={site.socials} />
+          <Footer socials={contact.socials} />
         </Providers>
       </body>
     </html>
