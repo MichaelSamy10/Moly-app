@@ -8,7 +8,7 @@ import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
 import { formatPrice } from "@/lib/format";
 
-type Cat = "All" | "Candles" | "Perfumes" | "Giveaways";
+type Cat = "All" | "Candles" | "Perfumes";
 type Band = "all" | "u30" | "m30" | "o50";
 type Sort = "name" | "asc" | "desc";
 
@@ -25,8 +25,7 @@ export function Catalog({ products, title, titleAr, currency }: { products: Prod
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const [lo, hi] = BANDS[band];
-    const catMatch = (p: Product) =>
-      cat === "All" || (cat === "Giveaways" ? p.giveaway : p.category === (cat === "Candles" ? "Candle" : "Perfume"));
+    const catMatch = (p: Product) => cat === "All" || p.category === (cat === "Candles" ? "Candle" : "Perfume");
     const nm = (p: Product) => pick(lang, p.name, p.nameAr);
     const sorters = {
       name: (a: Product, b: Product) => nm(a).localeCompare(nm(b), lang),
@@ -47,7 +46,7 @@ export function Catalog({ products, title, titleAr, currency }: { products: Prod
   const clearAll = () => {
     setQ(""); setCat("All"); setBand("all"); setSort("name");
   };
-  const cats: [Cat, string][] = [["All", t.all], ["Candles", t.candles], ["Perfumes", t.perfumes], ["Giveaways", t.giveaways]];
+  const cats: [Cat, string][] = [["All", t.all], ["Candles", t.candles], ["Perfumes", t.perfumes]];
 
   if (products.length === 0) {
     return (

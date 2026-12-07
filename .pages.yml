@@ -34,7 +34,6 @@ content:
           - { name: notesAr, label: Scent notes (Arabic), type: string }
           - { name: images, label: Images (first is the card image), type: image, list: true }
           - { name: orderUrl, label: Custom order link (leave empty to use WhatsApp), type: string }
-          - { name: giveaway, label: Show under Giveaways, type: boolean, default: false }
 
   - name: site
     label: Site settings & links

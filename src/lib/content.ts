@@ -17,7 +17,6 @@ export type Product = {
   notesAr: string;
   images: string[];
   orderUrl: string;
-  giveaway: boolean;
   published: boolean;
 };
 
@@ -60,7 +59,6 @@ function normalize(p: Partial<Product>): Product {
     notesAr: s(p.notesAr),
     images: Array.isArray(p.images) ? p.images.filter((i): i is string => typeof i === "string" && i.length > 0) : [],
     orderUrl: s(p.orderUrl),
-    giveaway: p.giveaway === true,
     published: p.published !== false,
   };
 }

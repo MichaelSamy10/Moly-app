@@ -2,7 +2,7 @@ export type Lang = "en" | "ar";
 
 export const T = {
   en: {
-    searchPh: "Search by name or category", all: "All", candles: "Candles", perfumes: "Perfumes", giveaways: "Giveaways",
+    searchPh: "Search by name or category", all: "All", candles: "Candles", perfumes: "Perfumes",
     anyPrice: "Any price", u30: "Under $30", m30: "$30 – $50", o50: "$50 and up", priceLabel: "Price range",
     sortName: "Name A–Z", sortAsc: "Price: low to high", sortDesc: "Price: high to low", sortLabel: "Sort products",
     clearAll: "Clear all", emptyMsg: "No products match your search", clearFilters: "Clear filters",
@@ -16,7 +16,7 @@ export const T = {
     orderMsg: (n: string, sz: string, pr: string, u: string) => `Hello, I'd like to order: ${n} (${sz}, ${pr})\n${u}`,
   },
   ar: {
-    searchPh: "ابحث بالاسم أو الفئة", all: "الكل", candles: "الشموع", perfumes: "العطور", giveaways: "الهدايا",
+    searchPh: "ابحث بالاسم أو الفئة", all: "الكل", candles: "الشموع", perfumes: "العطور",
     anyPrice: "أي سعر", u30: "أقل من 30$", m30: "30 – 50$", o50: "50$ فأكثر", priceLabel: "نطاق السعر",
     sortName: "الاسم أ–ي", sortAsc: "السعر: من الأقل", sortDesc: "السعر: من الأعلى", sortLabel: "ترتيب المنتجات",
     clearAll: "مسح الكل", emptyMsg: "لا توجد منتجات تطابق بحثك", clearFilters: "مسح الفلاتر",
