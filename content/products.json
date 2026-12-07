@@ -9,12 +9,6 @@
         "candles"
       ],
       "price": 28,
-      "sizes": [
-        {
-          "en": "100 g",
-          "ar": "100 غ"
-        }
-      ],
       "description": "Hand-poured soy wax with a soft rose and amber heart. Burns for about 50 hours.",
       "descriptionAr": "شمعة من شمع الصويا مصبوبة يدوياً بقلب ناعم من الورد والعنبر. تحترق لنحو 50 ساعة.",
       "images": [
@@ -73,12 +67,6 @@
         "perfumes"
       ],
       "price": 58,
-      "sizes": [
-        {
-          "en": "30 ml",
-          "ar": "30 مل"
-        }
-      ],
       "description": "A deep, velvety eau de parfum for evenings out.",
       "descriptionAr": "ماء عطر عميق ومخملي لأمسيات الخروج.",
       "notes": "Blackcurrant, violet, musk",
