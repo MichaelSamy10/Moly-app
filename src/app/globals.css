@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Design tokens from the Moly Catalog design */
+:root {
+  --bg: #fbf6fc; --surface: #f3e8f6; --ink: #2d1b38; --muted: #6e5a78;
+  --accent: #5b3a6e; --onAccent: #ffffff; --line: #ead8f0; --field: #d9c3e0;
+  --input: #ffffff; --btn: #7d5590; --onBtn: #ffffff; --focus: #d99cf2;
+  --tile1: #f3e8f6; --tile2: #ead8f0; --chip: #fbf6fc;
+}
+:root[data-theme="dark"] {
+  --bg: #17111d; --surface: #241a2c; --ink: #f6eefa; --muted: #b9a6c4;
+  --accent: #d99cf2; --onAccent: #1d1426; --line: #3a2c44; --field: #4a3a56;
+  --input: #211829; --btn: #d99cf2; --onBtn: #1d1426; --focus: #d99cf2;
+  --tile1: #241a2c; --tile2: #2f2339; --chip: #17111d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--onAccent);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-input: var(--input);
+  --color-btn: var(--btn);
+  --color-on-btn: var(--onBtn);
+  --color-chip: var(--chip);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+}
+
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+[dir="rtl"] body { font-family: var(--font-tajawal), system-ui, sans-serif; }
+[dir="rtl"] .font-serif { font-family: var(--font-naskh), Georgia, serif; }
+
+a { color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+input::placeholder { color: var(--muted); }
+
+.tile-bg {
+  background: repeating-linear-gradient(135deg, var(--tile1) 0 14px, var(--tile2) 14px 28px);
+}

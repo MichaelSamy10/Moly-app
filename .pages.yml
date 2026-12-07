@@ -1,0 +1,68 @@
+# Pages CMS configuration (https://pagescms.org) — edits the JSON files in /content
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: products
+    label: Products
+    type: file
+    path: content/products.json
+    format: json
+    fields:
+      - name: products
+        label: Products
+        type: object
+        list: true
+        fields:
+          - { name: published, label: Published (visible on site), type: boolean, default: true }
+          - { name: name, label: Name (English), type: string, required: true }
+          - { name: nameAr, label: Name (Arabic), type: string }
+          - { name: slug, label: Slug (URL, lowercase-with-dashes), type: string, required: true }
+          - { name: category, label: Category, type: select, required: true, options: { values: [Candle, Perfume] } }
+          - { name: price, label: Price, type: number, required: true }
+          - name: sizes
+            label: Sizes
+            type: object
+            list: true
+            fields:
+              - { name: en, label: Size (English), type: string }
+              - { name: ar, label: Size (Arabic), type: string }
+          - { name: description, label: Description (English), type: text }
+          - { name: descriptionAr, label: Description (Arabic), type: text }
+          - { name: notes, label: Scent notes (English), type: string }
+          - { name: notesAr, label: Scent notes (Arabic), type: string }
+          - { name: images, label: Images (first is the card image), type: image, list: true }
+          - { name: orderUrl, label: Custom order link (leave empty to use WhatsApp), type: string }
+          - { name: giveaway, label: Show under Giveaways, type: boolean, default: false }
+
+  - name: site
+    label: Site settings & links
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: siteName, label: Site name, type: string }
+      - { name: logo, label: Logo, type: image }
+      - { name: siteUrl, label: Website address (https://...), type: string }
+      - { name: currency, label: Currency symbol, type: string }
+      - { name: whatsappNumber, label: WhatsApp number (digits with country code, e.g. 201234567890), type: string }
+      - { name: catalogTitle, label: Home title (English), type: string }
+      - { name: catalogTitleAr, label: Home title (Arabic), type: string }
+      - { name: aboutTitle, label: About title (English), type: string }
+      - { name: aboutTitleAr, label: About title (Arabic), type: string }
+      - { name: about, label: About text (English), type: text }
+      - { name: aboutAr, label: About text (Arabic), type: text }
+      - { name: contactTitle, label: Contact title (English), type: string }
+      - { name: contactTitleAr, label: Contact title (Arabic), type: string }
+      - { name: contactIntro, label: Contact intro (English), type: text }
+      - { name: contactIntroAr, label: Contact intro (Arabic), type: text }
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - { name: platform, label: Platform (Facebook, Instagram, TikTok, WhatsApp, YouTube...), type: string }
+          - { name: handle, label: Handle (English), type: string }
+          - { name: handleAr, label: Handle (Arabic), type: string }
+          - { name: url, label: Link, type: string }

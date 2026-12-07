@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ProductDetail } from "@/components/ProductDetail";
+import { getProduct, getProducts, site } from "@/lib/content";
+
+export function generateStaticParams() {
+  const all = getProducts();
+  // Cache Components needs at least one param; the placeholder 404s via notFound().
+  return all.length ? all.map((p) => ({ slug: p.slug })) : [{ slug: "__none__" }];
+}
+
+export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getProduct(slug);
+  if (!p) return { title: "Not found" };
+  return {
+    title: p.name,
+    description: p.description,
+    openGraph: p.images[0] ? { images: [p.images[0]] } : undefined,
+  };
+}
+
+export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
+  const { slug } = await params;
+  const product = getProduct(slug);
+  if (!product) notFound();
+  return <ProductDetail product={product} currency={site.currency} siteUrl={site.siteUrl} whatsappNumber={site.whatsappNumber} />;
+}

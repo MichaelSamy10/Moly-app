@@ -1,0 +1,118 @@
+{
+  "products": [
+    {
+      "slug": "velvet-rose-candle",
+      "name": "Velvet Rose Candle",
+      "nameAr": "شمعة الورد المخملي",
+      "category": "Candle",
+      "price": 28,
+      "sizes": [
+        { "en": "100 g", "ar": "100 غ" },
+        { "en": "200 g", "ar": "200 غ" }
+      ],
+      "description": "Hand-poured soy wax with a soft rose and amber heart. Burns for about 50 hours.",
+      "descriptionAr": "شمعة من شمع الصويا مصبوبة يدوياً بقلب ناعم من الورد والعنبر. تحترق لنحو 50 ساعة.",
+      "notes": "",
+      "notesAr": "",
+      "images": [],
+      "orderUrl": "",
+      "giveaway": false,
+      "published": true
+    },
+    {
+      "slug": "lilac-dream-candle",
+      "name": "Lilac Dream Candle",
+      "nameAr": "شمعة حلم الليلك",
+      "category": "Candle",
+      "price": 32,
+      "sizes": [
+        { "en": "150 g", "ar": "150 غ" },
+        { "en": "250 g", "ar": "250 غ" }
+      ],
+      "description": "A calm lilac and cedar blend in a hand-finished glass vessel.",
+      "descriptionAr": "مزيج هادئ من الليلك والأرز في وعاء زجاجي مُنهى يدوياً.",
+      "notes": "",
+      "notesAr": "",
+      "images": [],
+      "orderUrl": "",
+      "giveaway": false,
+      "published": true
+    },
+    {
+      "slug": "honey-bloom-candle",
+      "name": "Honey Bloom Candle",
+      "nameAr": "شمعة زهرة العسل",
+      "category": "Candle",
+      "price": 24,
+      "sizes": [
+        { "en": "100 g", "ar": "100 غ" },
+        { "en": "150 g", "ar": "150 غ" }
+      ],
+      "description": "Warm honeysuckle and vanilla bean, poured slowly for an even burn.",
+      "descriptionAr": "عسل النحل الدافئ وفانيليا، مصبوبة ببطء لاحتراق متساوٍ.",
+      "notes": "",
+      "notesAr": "",
+      "images": [],
+      "orderUrl": "",
+      "giveaway": true,
+      "published": true
+    },
+    {
+      "slug": "plum-noir-perfume",
+      "name": "Plum Noir Perfume",
+      "nameAr": "عطر البرقوق الداكن",
+      "category": "Perfume",
+      "price": 58,
+      "sizes": [
+        { "en": "30 ml", "ar": "30 مل" },
+        { "en": "50 ml", "ar": "50 مل" }
+      ],
+      "description": "A deep, velvety eau de parfum for evenings out.",
+      "descriptionAr": "ماء عطر عميق ومخملي لأمسيات الخروج.",
+      "notes": "Blackcurrant, violet, musk",
+      "notesAr": "كشمش أسود، بنفسج، مسك",
+      "images": [],
+      "orderUrl": "",
+      "giveaway": false,
+      "published": true
+    },
+    {
+      "slug": "berry-milk-perfume",
+      "name": "Berry Milk Perfume",
+      "nameAr": "عطر حليب التوت",
+      "category": "Perfume",
+      "price": 46,
+      "sizes": [
+        { "en": "30 ml", "ar": "30 مل" },
+        { "en": "50 ml", "ar": "50 مل" }
+      ],
+      "description": "Soft and playful, with a creamy finish that lingers all day.",
+      "descriptionAr": "ناعم ومرح، بلمسة كريمية تبقى طوال اليوم.",
+      "notes": "Raspberry, vanilla, cream",
+      "notesAr": "توت العليق، فانيليا، كريمة",
+      "images": [],
+      "orderUrl": "",
+      "giveaway": true,
+      "published": true
+    },
+    {
+      "slug": "moonlight-jasmine-perfume",
+      "name": "Moonlight Jasmine Perfume",
+      "nameAr": "عطر ياسمين ضوء القمر",
+      "category": "Perfume",
+      "price": 64,
+      "sizes": [
+        { "en": "30 ml", "ar": "30 مل" },
+        { "en": "50 ml", "ar": "50 مل" }
+      ],
+      "description": "Night-blooming jasmine wrapped in pear and sandalwood.",
+      "descriptionAr": "ياسمين ليلي تلفه الكمثرى وخشب الصندل.",
+      "notes": "Jasmine, pear, sandalwood",
+      "notesAr": "ياسمين، كمثرى، خشب صندل",
+      "images": [],
+      "orderUrl": "",
+      "giveaway": false,
+      "published": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+"use client";
+
+import { useState } from "react";
+
+// Shows the CMS image when there is one; otherwise the striped placeholder with a label.
+export function ProductImage({ src, alt, label, zoom }: { src?: string; alt: string; label: string; zoom?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const showImg = !!src && !failed;
+  return (
+    <div className="tile-bg flex h-full w-full items-center justify-center overflow-hidden">
+      {showImg ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={`h-full w-full object-cover transition duration-500 ${loaded ? "opacity-100" : "opacity-0"} ${
+            zoom ? "group-hover:scale-[1.03]" : ""
+          }`}
+        />
+      ) : (
+        <span
+          className={`rounded-lg bg-chip px-2.5 py-1.5 text-center text-[13px] text-accent transition-transform duration-400 ${
+            zoom ? "group-hover:scale-[1.03]" : ""
+          }`}
+        >
+          {label}
+        </span>
+      )}
+    </div>
+  );
+}

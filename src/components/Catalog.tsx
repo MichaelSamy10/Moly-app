@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { Product } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import { useApp } from "./Providers";
+import { ProductImage } from "./ProductImage";
+import { formatPrice } from "@/lib/format";
+
+type Cat = "All" | "Candles" | "Perfumes" | "Giveaways";
+type Band = "all" | "u30" | "m30" | "o50";
+type Sort = "name" | "asc" | "desc";
+
+const BANDS: Record<Band, [number, number]> = { all: [0, Infinity], u30: [0, 30], m30: [30, 50], o50: [50, Infinity] };
+const field = "min-h-12 rounded-full border border-field bg-input px-3.5 text-[15px] text-ink";
+
+export function Catalog({ products, title, titleAr, currency }: { products: Product[]; title: string; titleAr: string; currency: string }) {
+  const { lang, t } = useApp();
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<Cat>("All");
+  const [band, setBand] = useState<Band>("all");
+  const [sort, setSort] = useState<Sort>("name");
+
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const [lo, hi] = BANDS[band];
+    const catMatch = (p: Product) =>
+      cat === "All" || (cat === "Giveaways" ? p.giveaway : p.category === (cat === "Candles" ? "Candle" : "Perfume"));
+    const nm = (p: Product) => pick(lang, p.name, p.nameAr);
+    const sorters = {
+      name: (a: Product, b: Product) => nm(a).localeCompare(nm(b), lang),
+      asc: (a: Product, b: Product) => a.price - b.price,
+      desc: (a: Product, b: Product) => b.price - a.price,
+    };
+    return products
+      .filter(
+        (p) =>
+          catMatch(p) &&
+          (!needle || `${p.name} ${p.nameAr} ${p.category}`.toLowerCase().includes(needle)) &&
+          p.price >= lo &&
+          p.price < hi,
+      )
+      .sort(sorters[sort]);
+  }, [products, q, cat, band, sort, lang]);
+
+  const clearAll = () => {
+    setQ(""); setCat("All"); setBand("all"); setSort("name");
+  };
+  const cats: [Cat, string][] = [["All", t.all], ["Candles", t.candles], ["Perfumes", t.perfumes], ["Giveaways", t.giveaways]];
+
+  if (products.length === 0) {
+    return (
+      <main className="mx-auto max-w-[1200px] px-6 py-20 text-center">
+        <p className="font-serif text-3xl font-semibold">{t.comingSoon}</p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-[1200px] px-6 pb-20 pt-10">
+      <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="m-0 min-w-0 flex-[1_1_320px] font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]">
+          {pick(lang, title, titleAr)}
+        </h1>
+        <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
+      </div>
+
+      <div className="my-7 mb-9 flex flex-wrap items-center gap-3">
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t.searchPh}
+          aria-label={t.searchPh}
+          className="min-h-12 flex-[1_1_260px] rounded-full border border-field bg-input px-[18px] text-base text-ink"
+        />
+        {cats.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={cat === key}
+            onClick={() => setCat(key)}
+            className={`min-h-12 cursor-pointer rounded-full border border-accent px-5 text-[15px] font-medium ${
+              cat === key ? "bg-accent text-on-accent" : "bg-transparent text-accent"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+        <div className="h-0 basis-full" />
+        <select value={band} onChange={(e) => setBand(e.target.value as Band)} aria-label={t.priceLabel} className={field}>
+          <option value="all">{t.anyPrice}</option>
+          <option value="u30">{t.u30}</option>
+          <option value="m30">{t.m30}</option>
+          <option value="o50">{t.o50}</option>
+        </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t.sortLabel} className={field}>
+          <option value="name">{t.sortName}</option>
+          <option value="asc">{t.sortAsc}</option>
+          <option value="desc">{t.sortDesc}</option>
+        </select>
+        <button type="button" onClick={clearAll} className="min-h-12 cursor-pointer border-0 bg-transparent px-4 text-[15px] font-semibold text-accent underline">
+          {t.clearAll}
+        </button>
+      </div>
+
+      {list.length === 0 && (
+        <div className="mb-7 rounded-[28px] bg-surface px-6 py-16 text-center">
+          <p className="mb-5 mt-0 font-serif text-[28px] font-semibold">{t.emptyMsg}</p>
+          <button type="button" onClick={clearAll} className="min-h-12 cursor-pointer rounded-full border-0 bg-btn px-6 text-[15px] font-semibold text-on-btn">
+            {t.clearFilters}
+          </button>
+        </div>
+      )}
+
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-x-6 gap-y-7">
+        {list.map((p) => {
+          const name = pick(lang, p.name, p.nameAr);
+          return (
+            <Link key={p.slug} href={`/products/${p.slug}`} className="group flex min-w-0 flex-col gap-2.5 no-underline">
+              <div className="aspect-[4/5] overflow-hidden rounded-[22px]">
+                <ProductImage src={p.images[0]} alt={name} label={t.shot} zoom />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-[.14em] text-accent">
+                {p.category === "Candle" ? t.candle : t.perfume}
+              </span>
+              <span className="line-clamp-2 font-serif text-2xl font-semibold leading-[1.15] text-ink">{name}</span>
+              <span className="text-base font-medium text-ink">{formatPrice(p.price, currency, t.priceOnRequest)}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </main>
+  );
+}
