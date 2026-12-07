@@ -18,12 +18,14 @@ Each item in the list is one product.
 | `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
 | `categories` | Which category tabs the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
 | `price` | Shown on cards and the product page, with the currency from site settings. | `formatPrice()` in `src/lib/format.ts` |
-| `sizes` | Size buttons on the product page. Each size has an English and Arabic label. | `ProductDetail.tsx` |
+| `sizes` | Size buttons on the product page. Each size has an English and Arabic label, and an `image` field for that size. | `ProductDetail.tsx` |
 | `description` | English description on the product page. | `ProductDetail.tsx` |
 | `descriptionAr` | Arabic description. | `ProductDetail.tsx` |
 | `notes` | Scent notes, English. Shown in a box only when filled in. | `ProductDetail.tsx` |
 | `notesAr` | Scent notes, Arabic. | `ProductDetail.tsx` |
-| `images` | Photos. The first one is the card image. Extra images show as thumbnails on the product page. | `ProductImage.tsx`, `ProductDetail.tsx` |
+| `image` | Card image of the product. Shown on the home page, and on the product page when no size is selected or the selected size has no image. | `ProductImage.tsx`, `ProductDetail.tsx` |
+
+Inside each size in `sizes`, the `image` field is that size's photo. When the customer picks the size, the product page shows it. Sizes without a photo show the product `image`.
 | `orderUrl` | Custom link for the Order button. If empty, the button opens WhatsApp. | `ProductDetail.tsx` |
 
 ## Categories (`content/categories/*.json`)

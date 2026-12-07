@@ -24,11 +24,12 @@ export function ProductDetail({
 }) {
   const { lang, t } = useApp();
   const [sizeIdx, setSizeIdx] = useState(0);
-  const [imgIdx, setImgIdx] = useState(0);
 
   const name = pick(lang, p.name, p.nameAr);
   const sizes = p.sizes.map((s) => pick(lang, s.en, s.ar));
   const activeSize = sizes[sizeIdx] ?? "";
+  // The selected size's photo, or the product photo when that size has none.
+  const activeImage = p.sizes[sizeIdx]?.image || p.image;
   const priceText = formatPrice(p.price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
 
@@ -55,34 +56,12 @@ export function ProductDetail({
         <div>
           <div className="aspect-[4/5] overflow-hidden rounded-[28px]">
             <ProductImage
-              key={imgIdx}
-              src={p.images[imgIdx]}
+              key={activeImage}
+              src={activeImage}
               alt={name}
               label={`${t.shot} · ${activeSize}`}
             />
           </div>
-          {p.images.length > 1 && (
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {p.images.map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <button
-                  key={src + i}
-                  type="button"
-                  onClick={() => setImgIdx(i)}
-                  aria-current={i === imgIdx}
-                  aria-label={`${name} ${i + 1}`}
-                  className={`h-20 w-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-surface p-0 ${i === imgIdx ? "border-accent" : "border-transparent"}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={src}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         <div className="flex max-w-[480px] flex-col gap-[18px]">

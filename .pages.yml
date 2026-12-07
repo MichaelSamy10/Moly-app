@@ -56,6 +56,9 @@ content:
               - name: ar
                 label: "Size (Arabic)"
                 type: string
+              - name: image
+                label: "Image (for this size)"
+                type: image
           - name: description
             label: "Description (English)"
             type: text
@@ -68,10 +71,9 @@ content:
           - name: notesAr
             label: "Scent notes (Arabic)"
             type: string
-          - name: images
-            label: "Images (first one is the card image)"
+          - name: image
+            label: "Card image of product (shown on the home page)"
             type: image
-            list: true
           - name: orderUrl
             label: "Custom order link (leave empty to use WhatsApp)"
             type: string

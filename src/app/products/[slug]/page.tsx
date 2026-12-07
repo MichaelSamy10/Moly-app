@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   return {
     title: p.name,
     description: p.description,
-    openGraph: p.images[0] ? { images: [p.images[0]] } : undefined,
+    openGraph: p.image ? { images: [p.image] } : undefined,
   };
 }
 

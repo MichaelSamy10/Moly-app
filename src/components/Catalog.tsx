@@ -140,7 +140,7 @@ export function Catalog({
           return (
             <Link key={p.slug} href={`/products/${p.slug}`} className="group flex min-w-0 flex-col gap-2.5 no-underline">
               <div className="aspect-[4/5] overflow-hidden rounded-[22px]">
-                <ProductImage src={p.images[0]} alt={name} label={t.shot} zoom />
+                <ProductImage src={p.image} alt={name} label={t.shot} zoom />
               </div>
               <span className="text-xs font-semibold uppercase tracking-[.14em] text-accent">
                 {categoryLabel(p, categories, lang)}

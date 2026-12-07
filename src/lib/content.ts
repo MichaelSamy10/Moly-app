@@ -3,7 +3,7 @@ import productsFile from "../../content/products.json";
 import siteFile from "../../content/site.json";
 import { pick, type Lang } from "./i18n";
 
-export type Size = { en: string; ar: string };
+export type Size = { en: string; ar: string; image: string };
 
 export type Category = { slug: string; label: string; labelAr: string; order: number; published: boolean };
 
@@ -18,7 +18,7 @@ export type Product = {
   descriptionAr: string;
   notes: string;
   notesAr: string;
-  images: string[];
+  image: string;
   orderUrl: string;
   published: boolean;
 };
@@ -72,12 +72,12 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     nameAr: s(p.nameAr),
     categories: normalizeCategories(p),
     price: Number(p.price) || 0,
-    sizes: Array.isArray(p.sizes) ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar) })) : [],
+    sizes: Array.isArray(p.sizes) ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar), image: s(z.image) })) : [],
     description: s(p.description),
     descriptionAr: s(p.descriptionAr),
     notes: s(p.notes),
     notesAr: s(p.notesAr),
-    images: Array.isArray(p.images) ? p.images.filter((i): i is string => typeof i === "string" && i.length > 0) : [],
+    image: s(p.image),
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
   };
