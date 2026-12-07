@@ -5,7 +5,9 @@
       "name": "Velvet perfume",
       "nameAr": "شمعة الورد المخملي",
       "slug": "velvet-rose-candle",
-      "category": "Candle",
+      "categories": [
+        "candles"
+      ],
       "price": 28,
       "sizes": [
         {
@@ -24,7 +26,9 @@
       "name": "Lilac Dream Candle",
       "nameAr": "شمعة حلم الليلك",
       "slug": "lilac-dream-candle",
-      "category": "Candle",
+      "categories": [
+        "candles"
+      ],
       "price": 32,
       "sizes": [
         {
@@ -43,7 +47,10 @@
       "name": "Honey Bloom Candle",
       "nameAr": "شمعة زهرة العسل",
       "slug": "honey-bloom-candle",
-      "category": "Candle",
+      "categories": [
+        "candles",
+        "giveaways"
+      ],
       "price": 24,
       "sizes": [
         {
@@ -62,7 +69,9 @@
       "name": "Plum Noir Perfume",
       "nameAr": "عطر البرقوق الداكن",
       "slug": "plum-noir-perfume",
-      "category": "Perfume",
+      "categories": [
+        "perfumes"
+      ],
       "price": 58,
       "sizes": [
         {
@@ -84,7 +93,10 @@
       "name": "Berry Milk Perfume",
       "nameAr": "عطر حليب التوت",
       "slug": "berry-milk-perfume",
-      "category": "Perfume",
+      "categories": [
+        "perfumes",
+        "giveaways"
+      ],
       "price": 46,
       "sizes": [
         {
@@ -106,7 +118,9 @@
       "name": "Moonlight Jasmine Perfume",
       "nameAr": "عطر ياسمين ضوء القمر",
       "slug": "moonlight-jasmine-perfume",
-      "category": "Perfume",
+      "categories": [
+        "perfumes"
+      ],
       "price": 64,
       "sizes": [
         {

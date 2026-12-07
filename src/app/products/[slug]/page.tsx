@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/ProductDetail";
-import { getProduct, getProducts, site } from "@/lib/content";
+import { getCategories, getProduct, getProducts, site } from "@/lib/content";
 
 export function generateStaticParams() {
   const all = getProducts();
@@ -24,5 +24,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
-  return <ProductDetail product={product} currency={site.currency} siteUrl={site.siteUrl} whatsappNumber={site.whatsappNumber} />;
+  return (
+    <ProductDetail
+      product={product}
+      categories={getCategories()}
+      currency={site.currency}
+      siteUrl={site.siteUrl}
+      whatsappNumber={site.whatsappNumber}
+    />
+  );
 }

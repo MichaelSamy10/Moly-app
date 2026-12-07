@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
-import type { Product } from "@/lib/content";
+import { categoryLabel, type Category, type Product } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { formatPrice } from "@/lib/format";
 import { useApp } from "./Providers";
@@ -11,11 +11,13 @@ import { ProductImage } from "./ProductImage";
 
 export function ProductDetail({
   product: p,
+  categories,
   currency,
   siteUrl,
   whatsappNumber,
 }: {
   product: Product;
+  categories: Category[];
   currency: string;
   siteUrl: string;
   whatsappNumber: string;
@@ -85,7 +87,7 @@ export function ProductDetail({
 
         <div className="flex max-w-[480px] flex-col gap-[18px]">
           <span className="text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
-            {p.category === "Candle" ? t.candle : t.perfume}
+            {categoryLabel(p, categories, lang)}
           </span>
           <h1 className="m-0 font-serif text-[clamp(36px,5vw,52px)] font-semibold leading-[1.05]">
             {name}

@@ -1,0 +1,22 @@
+{
+  "categories": [
+    {
+      "slug": "candles",
+      "label": "Candles",
+      "labelAr": "الشموع",
+      "published": true
+    },
+    {
+      "slug": "perfumes",
+      "label": "Perfumes",
+      "labelAr": "العطور",
+      "published": true
+    },
+    {
+      "slug": "giveaways",
+      "label": "Giveaways",
+      "labelAr": "الهدايا",
+      "published": true
+    }
+  ]
+}

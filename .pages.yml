@@ -19,7 +19,7 @@ content:
           - { name: name, label: Name (English), type: string, required: true }
           - { name: nameAr, label: Name (Arabic), type: string }
           - { name: slug, label: Slug (URL, lowercase-with-dashes), type: string, required: true }
-          - { name: category, label: Category, type: select, required: true, options: { values: [Candle, Perfume] } }
+          - { name: categories, label: "Categories (use slugs from the Categories list, e.g. candles, perfumes, giveaways)", type: string, list: true, required: true }
           - { name: price, label: Price, type: number, required: true }
           - name: sizes
             label: Sizes
@@ -34,6 +34,22 @@ content:
           - { name: notesAr, label: Scent notes (Arabic), type: string }
           - { name: images, label: Images (first is the card image), type: image, list: true }
           - { name: orderUrl, label: Custom order link (leave empty to use WhatsApp), type: string }
+
+  - name: categories
+    label: Categories (tabs)
+    type: file
+    path: content/categories.json
+    format: json
+    fields:
+      - name: categories
+        label: Categories (order here = tab order)
+        type: object
+        list: true
+        fields:
+          - { name: published, label: Show as tab, type: boolean, default: true }
+          - { name: slug, label: Slug (lowercase, no spaces, e.g. candles), type: string, required: true }
+          - { name: label, label: Tab name (English), type: string, required: true }
+          - { name: labelAr, label: Tab name (Arabic), type: string }
 
   - name: site
     label: Site settings & links

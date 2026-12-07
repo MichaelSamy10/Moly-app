@@ -2,20 +2,34 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Product } from "@/lib/content";
+import type { Category, Product } from "@/lib/content";
+import { categoryLabel } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
 import { formatPrice } from "@/lib/format";
 
-type Cat = "All" | "Candles" | "Perfumes";
+// "All" or a category slug from content/categories.json.
+type Cat = string;
 type Band = "all" | "u30" | "m30" | "o50";
 type Sort = "name" | "asc" | "desc";
 
 const BANDS: Record<Band, [number, number]> = { all: [0, Infinity], u30: [0, 30], m30: [30, 50], o50: [50, Infinity] };
 const field = "min-h-12 rounded-full border border-field bg-input px-3.5 text-[15px] text-ink";
 
-export function Catalog({ products, title, titleAr, currency }: { products: Product[]; title: string; titleAr: string; currency: string }) {
+export function Catalog({
+  products,
+  categories,
+  title,
+  titleAr,
+  currency,
+}: {
+  products: Product[];
+  categories: Category[];
+  title: string;
+  titleAr: string;
+  currency: string;
+}) {
   const { lang, t } = useApp();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("All");
@@ -25,7 +39,7 @@ export function Catalog({ products, title, titleAr, currency }: { products: Prod
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const [lo, hi] = BANDS[band];
-    const catMatch = (p: Product) => cat === "All" || p.category === (cat === "Candles" ? "Candle" : "Perfume");
+    const catMatch = (p: Product) => cat === "All" || p.categories.includes(cat);
     const nm = (p: Product) => pick(lang, p.name, p.nameAr);
     const sorters = {
       name: (a: Product, b: Product) => nm(a).localeCompare(nm(b), lang),
@@ -36,17 +50,24 @@ export function Catalog({ products, title, titleAr, currency }: { products: Prod
       .filter(
         (p) =>
           catMatch(p) &&
-          (!needle || `${p.name} ${p.nameAr} ${p.category}`.toLowerCase().includes(needle)) &&
+          (!needle ||
+            `${p.name} ${p.nameAr} ${p.categories.map((c) => categoryLabel({ ...p, categories: [c] }, categories, lang)).join(" ")}`
+              .toLowerCase()
+              .includes(needle)) &&
           p.price >= lo &&
           p.price < hi,
       )
       .sort(sorters[sort]);
-  }, [products, q, cat, band, sort, lang]);
+  }, [products, categories, q, cat, band, sort, lang]);
 
   const clearAll = () => {
     setQ(""); setCat("All"); setBand("all"); setSort("name");
   };
-  const cats: [Cat, string][] = [["All", t.all], ["Candles", t.candles], ["Perfumes", t.perfumes]];
+  // Tabs come from the categories file, so a new category gets its own tab automatically.
+  const cats: [Cat, string][] = [
+    ["All", t.all],
+    ...categories.map((c): [Cat, string] => [c.slug, pick(lang, c.label, c.labelAr)]),
+  ];
 
   if (products.length === 0) {
     return (
@@ -122,7 +143,7 @@ export function Catalog({ products, title, titleAr, currency }: { products: Prod
                 <ProductImage src={p.images[0]} alt={name} label={t.shot} zoom />
               </div>
               <span className="text-xs font-semibold uppercase tracking-[.14em] text-accent">
-                {p.category === "Candle" ? t.candle : t.perfume}
+                {categoryLabel(p, categories, lang)}
               </span>
               <span className="line-clamp-2 font-serif text-2xl font-semibold leading-[1.15] text-ink">{name}</span>
               <span className="text-base font-medium text-ink">{formatPrice(p.price, currency, t.priceOnRequest)}</span>
