@@ -52,6 +52,7 @@ One file with the settings for the whole site.
 | `currency` | Symbol or code before every price, such as `$` or `EGP`. | `src/lib/format.ts` |
 | `whatsappNumber` | Number for the Order button. Use digits with the country code and no leading 0, such as `201234567890`. | `ProductDetail.tsx` |
 | `catalogTitle` / `catalogTitleAr` | Heading on the home page. | `src/app/page.tsx` |
+| `socials` | Footer icons, a list. Each one links to your profile. Fields: `platform`, `handle`, `handleAr`, `url`. | `src/components/Footer.tsx`, `SocialIcon.tsx` (icons and colours) |
 
 ## About page (`content/about.json`)
 
@@ -64,20 +65,19 @@ One file with the About page. Its own entry in Pages CMS.
 
 ## Contact page (`content/contact.json`)
 
-One file with the social links. Its own entry in Pages CMS. These links appear on the Contact page and in the footer. The Contact page heading and intro are fixed text in `src/lib/i18n.ts` (`navContact` and `contactIntro`), not in the CMS.
+One file with the contact buttons. Its own entry in Pages CMS. Each button opens a chat with you in that app. The Contact page heading and intro are fixed text in `src/lib/i18n.ts` (`navContact` and `contactIntro`), not in the CMS.
 
 | Field | What it does | Change it in code |
 |---|---|---|
-| `socials` | The social links, a list. Each one has the fields below. | `src/components/SocialIcon.tsx` (icons and colours) |
+| `socials` | The contact buttons, a list. Fields: `platform`, `handle`, `handleAr`, `messageUrl`. | `src/components/SocialIcon.tsx` (icons and colours) |
 
-### Social link fields
+### Contact button fields
 
 | Field | What it does |
 |---|---|
 | `platform` | Picks the icon. Use one of: Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest. Any other name gets a generic link icon. |
-| `handle` / `handleAr` | Text shown next to the link on the Contact page. |
-| `url` | Profile link. The footer icons go here. |
-| `messageUrl` | Message link. The Contact page buttons go here, so the tap opens a chat in that app. If empty, the button uses `url`. Examples: `https://m.me/<page>` (Facebook), `https://ig.me/m/<username>` (Instagram), `https://wa.me/<country code + number>` (WhatsApp), `https://t.me/<username>` (Telegram). TikTok has no public message link, so use the profile link. |
+| `handle` / `handleAr` | Text shown next to the button. |
+| `messageUrl` | The link the button opens. Examples: `https://m.me/<page>` (Facebook), `https://ig.me/m/<username>` (Instagram), `https://wa.me/<country code + number>` (WhatsApp), `https://t.me/<username>` (Telegram). TikTok has no public message link, so use its profile link. |
 
 ---
 

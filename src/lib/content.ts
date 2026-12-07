@@ -3,7 +3,6 @@ import productsFile from "../../content/products.json";
 import siteFile from "../../content/site.json";
 import aboutFile from "../../content/about.json";
 import contactFile from "../../content/contact.json";
-// Social links live in content/contact.json; the footer and the Contact page both read them.
 import { pick, type Lang } from "./i18n";
 
 export type Size = { en: string; ar: string; image: string };
@@ -30,11 +29,19 @@ export type Product = {
   published: boolean;
 };
 
+// Footer icon: links to the profile.
 export type Social = {
   platform: string;
   handle: string;
   handleAr: string;
   url: string;
+};
+
+// Contact page button: opens a chat with us in that app.
+export type ContactLink = {
+  platform: string;
+  handle: string;
+  handleAr: string;
   messageUrl: string;
 };
 
@@ -46,6 +53,7 @@ export type Site = {
   whatsappNumber: string;
   catalogTitle: string;
   catalogTitleAr: string;
+  socials: Social[];
 };
 
 export type TextPageContent = {
@@ -56,7 +64,7 @@ export type TextPageContent = {
 };
 
 export type ContactContent = {
-  socials: Social[];
+  socials: ContactLink[];
 };
 
 export const site = siteFile as Site;
@@ -101,17 +109,13 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     categories: normalizeCategories(p),
     price: Number(p.price) || 0,
     sizes: Array.isArray(p.sizes)
-      ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar) }))
+      ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar), image: s(z.image) }))
       : [],
     description: s(p.description),
     descriptionAr: s(p.descriptionAr),
     notes: s(p.notes),
     notesAr: s(p.notesAr),
-    images: Array.isArray(p.images)
-      ? p.images.filter(
-          (i): i is string => typeof i === "string" && i.length > 0,
-        )
-      : [],
+    image: s(p.image),
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
   };

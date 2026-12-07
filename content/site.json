@@ -4,5 +4,31 @@
   "currency": "EGP",
   "whatsappNumber": "01285997489",
   "catalogTitle": "Candles & perfume",
-  "catalogTitleAr": "شموع وعطور"
+  "catalogTitleAr": "شموع وعطور",
+  "socials": [
+    {
+      "platform": "Facebook",
+      "handle": "@moly",
+      "handleAr": "@moly",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "platform": "Instagram",
+      "handle": "@moly",
+      "handleAr": "@moly",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "platform": "TikTok",
+      "handle": "@moly",
+      "handleAr": "@moly",
+      "url": "https://www.tiktok.com/"
+    },
+    {
+      "platform": "WhatsApp",
+      "handle": "Message us",
+      "handleAr": "راسلنا",
+      "url": "https://wa.me/"
+    }
+  ]
 }

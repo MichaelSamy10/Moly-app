@@ -1,6 +1,6 @@
 "use client";
 
-import type { Social } from "@/lib/content";
+import type { ContactLink } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { useApp } from "./Providers";
 import { SocialIcon } from "./SocialIcon";
@@ -20,8 +20,8 @@ export function AboutPage({ title, titleAr, body, bodyAr }: { title: string; tit
   );
 }
 
-export function ContactPage({ socials }: { socials: Social[] }) {
-  const { t } = useApp();
+export function ContactPage({ socials }: { socials: ContactLink[] }) {
+  const { lang, t } = useApp();
   return (
     <main className="mx-auto max-w-[720px] px-6 pb-20 pt-14">
       <h1 className={`${h1} mb-4`}>{t.navContact}</h1>
@@ -29,8 +29,8 @@ export function ContactPage({ socials }: { socials: Social[] }) {
       <div className="flex flex-col gap-3">
         {socials.map((s) => (
           <a
-            key={s.platform + s.url}
-            href={s.messageUrl || s.url}
+            key={s.platform + s.messageUrl}
+            href={s.messageUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex min-h-[60px] items-center justify-between gap-4 rounded-[20px] bg-surface px-[22px] text-ink no-underline hover:bg-line hover:text-ink"

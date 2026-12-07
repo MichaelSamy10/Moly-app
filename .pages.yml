@@ -123,6 +123,23 @@ content:
       - name: catalogTitleAr
         label: "Home title (Arabic)"
         type: string
+      - name: socials
+        label: "Footer icons (links to your profiles)"
+        type: object
+        list: true
+        fields:
+          - name: platform
+            label: "Platform (Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest)"
+            type: string
+          - name: handle
+            label: "Handle (English)"
+            type: string
+          - name: handleAr
+            label: "Handle (Arabic)"
+            type: string
+          - name: url
+            label: "Profile link"
+            type: string
 
   - name: about
     label: About page
@@ -150,7 +167,7 @@ content:
     format: json
     fields:
       - name: socials
-        label: "Social links (shown on Contact page and in the footer)"
+        label: "Contact buttons (each opens a chat with us in that app)"
         type: object
         list: true
         fields:
@@ -163,9 +180,6 @@ content:
           - name: handleAr
             label: "Handle (Arabic)"
             type: string
-          - name: url
-            label: "Profile link (footer icons)"
-            type: string
           - name: messageUrl
-            label: "Message link (opens a chat with us, used on Contact page)"
+            label: "Message link (e.g. https://ig.me/m/username)"
             type: string

@@ -4,28 +4,24 @@
       "platform": "Facebook",
       "handle": "@moly",
       "handleAr": "@moly",
-      "url": "https://www.facebook.com/",
       "messageUrl": "https://m.me/moly"
     },
     {
       "platform": "Instagram",
       "handle": "@moly",
       "handleAr": "@moly",
-      "url": "https://www.instagram.com/",
       "messageUrl": "https://ig.me/m/moly"
     },
     {
       "platform": "TikTok",
       "handle": "@moly",
       "handleAr": "@moly",
-      "url": "https://www.tiktok.com/",
       "messageUrl": "https://www.tiktok.com/"
     },
     {
       "platform": "WhatsApp",
       "handle": "Message us",
       "handleAr": "راسلنا",
-      "url": "https://wa.me/",
       "messageUrl": "https://wa.me/201285997489"
     }
   ]
