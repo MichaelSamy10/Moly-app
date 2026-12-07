@@ -11,10 +11,8 @@ import { formatPrice } from "@/lib/format";
 
 // "All" or a category slug from content/categories.json.
 type Cat = string;
-type Band = "all" | "u30" | "m30" | "o50";
 type Sort = "name" | "asc" | "desc";
 
-const BANDS: Record<Band, [number, number]> = { all: [0, Infinity], u30: [0, 30], m30: [30, 50], o50: [50, Infinity] };
 const field = "min-h-12 rounded-full border border-field bg-input px-3.5 text-[15px] text-ink";
 
 export function Catalog({
@@ -33,12 +31,10 @@ export function Catalog({
   const { lang, t } = useApp();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("All");
-  const [band, setBand] = useState<Band>("all");
   const [sort, setSort] = useState<Sort>("name");
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    const [lo, hi] = BANDS[band];
     const catMatch = (p: Product) => cat === "All" || p.categories.includes(cat);
     const nm = (p: Product) => pick(lang, p.name, p.nameAr);
     const sorters = {
@@ -53,15 +49,13 @@ export function Catalog({
           (!needle ||
             `${p.name} ${p.nameAr} ${p.categories.map((c) => categoryLabel({ ...p, categories: [c] }, categories, lang)).join(" ")}`
               .toLowerCase()
-              .includes(needle)) &&
-          p.price >= lo &&
-          p.price < hi,
+              .includes(needle)),
       )
       .sort(sorters[sort]);
-  }, [products, categories, q, cat, band, sort, lang]);
+  }, [products, categories, q, cat, sort, lang]);
 
   const clearAll = () => {
-    setQ(""); setCat("All"); setBand("all"); setSort("name");
+    setQ(""); setCat("All"); setSort("name");
   };
   // Category buttons come from the categories folder, so a new category gets its own button automatically.
   const cats: [Cat, string][] = [
@@ -109,12 +103,6 @@ export function Catalog({
           </button>
         ))}
         <div className="h-0 basis-full" />
-        <select value={band} onChange={(e) => setBand(e.target.value as Band)} aria-label={t.priceLabel} className={field}>
-          <option value="all">{t.anyPrice}</option>
-          <option value="u30">{t.u30}</option>
-          <option value="m30">{t.m30}</option>
-          <option value="o50">{t.o50}</option>
-        </select>
         <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t.sortLabel} className={field}>
           <option value="name">{t.sortName}</option>
           <option value="asc">{t.sortAsc}</option>
