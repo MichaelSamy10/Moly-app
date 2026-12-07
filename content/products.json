@@ -101,6 +101,17 @@
       "notes": "Raspberry, vanilla, cream",
       "notesAr": "توت العليق، فانيليا، كريمة",
       "image": "/uploads/IMG-20261207-WA0018-1.jpg"
+    },
+    {
+      "published": true,
+      "name": "Giveaways",
+      "nameAr": "هدايا",
+      "slug": "giveaways",
+      "categories": [
+        "giveaways"
+      ],
+      "price": 400,
+      "image": "/uploads/FB_IMG_1796678958498.jpg"
     }
   ]
 }
