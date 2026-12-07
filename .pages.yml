@@ -1,4 +1,5 @@
-# Pages CMS configuration (https://pagescms.org) — edits the JSON files in /content
+# Pages CMS configuration (https://pagescms.org)
+# Edits the files in /content and /public/uploads. See docs/CMS-FIELDS.md for what each field does.
 media:
   input: public/uploads
   output: /uploads
@@ -15,34 +16,65 @@ content:
         type: object
         list: true
         fields:
-          - { name: published, label: Published (visible on site), type: boolean, default: true }
-          - { name: name, label: Name (English), type: string, required: true }
-          - { name: nameAr, label: Name (Arabic), type: string }
-          - { name: slug, label: Slug (URL, lowercase-with-dashes), type: string, required: true }
+          - name: published
+            label: "Published (visible on site)"
+            type: boolean
+            default: true
+          - name: name
+            label: "Name (English)"
+            type: string
+            required: true
+          - name: nameAr
+            label: "Name (Arabic)"
+            type: string
+          - name: slug
+            label: "Slug (URL, lowercase with dashes)"
+            type: string
+            required: true
           - name: categories
-            label: Categories (pick one or more)
+            label: "Categories (pick one or more)"
             type: reference
             required: true
             options:
               collection: categories
               multiple: true
-              value: '{fields.slug}'
-              label: '{fields.label}'
+              value: "{fields.slug}"
+              label: "{fields.label}"
               search: label
-          - { name: price, label: Price, type: number, required: true }
+          - name: price
+            label: "Price"
+            type: number
+            required: true
           - name: sizes
-            label: Sizes
+            label: "Sizes"
             type: object
             list: true
             fields:
-              - { name: en, label: Size (English), type: string }
-              - { name: ar, label: Size (Arabic), type: string }
-          - { name: description, label: Description (English), type: text }
-          - { name: descriptionAr, label: Description (Arabic), type: text }
-          - { name: notes, label: Scent notes (English), type: string }
-          - { name: notesAr, label: Scent notes (Arabic), type: string }
-          - { name: images, label: Images (first is the card image), type: image, list: true }
-          - { name: orderUrl, label: Custom order link (leave empty to use WhatsApp), type: string }
+              - name: en
+                label: "Size (English)"
+                type: string
+              - name: ar
+                label: "Size (Arabic)"
+                type: string
+          - name: description
+            label: "Description (English)"
+            type: text
+          - name: descriptionAr
+            label: "Description (Arabic)"
+            type: text
+          - name: notes
+            label: "Scent notes (English)"
+            type: string
+          - name: notesAr
+            label: "Scent notes (Arabic)"
+            type: string
+          - name: images
+            label: "Images (first one is the card image)"
+            type: image
+            list: true
+          - name: orderUrl
+            label: "Custom order link (leave empty to use WhatsApp)"
+            type: string
 
   - name: categories
     label: Categories (tabs)
@@ -50,39 +82,91 @@ content:
     path: content/categories
     format: json
     fields:
-      - { name: slug, label: Slug (lowercase, no spaces, e.g. candles), type: string, required: true }
-      - { name: label, label: Tab name (English), type: string, required: true }
-      - { name: labelAr, label: Tab name (Arabic), type: string }
-      - { name: order, label: Tab order (1 = first), type: number, default: 1 }
-      - { name: published, label: Show as tab, type: boolean, default: true }
+      - name: slug
+        label: "Slug (lowercase, no spaces, e.g. candles)"
+        type: string
+        required: true
+      - name: label
+        label: "Tab name (English)"
+        type: string
+        required: true
+      - name: labelAr
+        label: "Tab name (Arabic)"
+        type: string
+      - name: order
+        label: "Tab order (1 = first)"
+        type: number
+        default: 1
+      - name: published
+        label: "Show as tab"
+        type: boolean
+        default: true
 
   - name: site
-    label: Site settings & links
+    label: Site settings and links
     type: file
     path: content/site.json
     format: json
     fields:
-      - { name: siteName, label: Site name, type: string }
-      - { name: logo, label: Logo, type: image }
-      - { name: siteUrl, label: Website address (https://...), type: string }
-      - { name: currency, label: Currency symbol, type: string }
-      - { name: whatsappNumber, label: WhatsApp number (digits with country code, e.g. 201234567890), type: string }
-      - { name: catalogTitle, label: Home title (English), type: string }
-      - { name: catalogTitleAr, label: Home title (Arabic), type: string }
-      - { name: aboutTitle, label: About title (English), type: string }
-      - { name: aboutTitleAr, label: About title (Arabic), type: string }
-      - { name: about, label: About text (English), type: text }
-      - { name: aboutAr, label: About text (Arabic), type: text }
-      - { name: contactTitle, label: Contact title (English), type: string }
-      - { name: contactTitleAr, label: Contact title (Arabic), type: string }
-      - { name: contactIntro, label: Contact intro (English), type: text }
-      - { name: contactIntroAr, label: Contact intro (Arabic), type: text }
+      - name: siteName
+        label: "Site name"
+        type: string
+      - name: logo
+        label: "Logo"
+        type: image
+      - name: siteUrl
+        label: "Website address (https://...)"
+        type: string
+      - name: currency
+        label: "Currency symbol or code (e.g. $ or EGP)"
+        type: string
+      - name: whatsappNumber
+        label: "WhatsApp number with country code, digits only (e.g. 201234567890)"
+        type: string
+      - name: catalogTitle
+        label: "Home title (English)"
+        type: string
+      - name: catalogTitleAr
+        label: "Home title (Arabic)"
+        type: string
+      - name: aboutTitle
+        label: "About title (English)"
+        type: string
+      - name: aboutTitleAr
+        label: "About title (Arabic)"
+        type: string
+      - name: about
+        label: "About text (English)"
+        type: text
+      - name: aboutAr
+        label: "About text (Arabic)"
+        type: text
+      - name: contactTitle
+        label: "Contact title (English)"
+        type: string
+      - name: contactTitleAr
+        label: "Contact title (Arabic)"
+        type: string
+      - name: contactIntro
+        label: "Contact intro (English)"
+        type: text
+      - name: contactIntroAr
+        label: "Contact intro (Arabic)"
+        type: text
       - name: socials
-        label: Social links
+        label: "Social links"
         type: object
         list: true
         fields:
-          - { name: platform, label: Platform (Facebook, Instagram, TikTok, WhatsApp, YouTube...), type: string }
-          - { name: handle, label: Handle (English), type: string }
-          - { name: handleAr, label: Handle (Arabic), type: string }
-          - { name: url, label: Link, type: string }
+          - name: platform
+            label: "Platform (Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest)"
+            type: string
+          - name: handle
+            label: "Handle (English)"
+            type: string
+          - name: handleAr
+            label: "Handle (Arabic)"
+            type: string
+          - name: url
+            label: "Link"
+            type: string

@@ -1,0 +1,96 @@
+# Pages CMS fields: what each one does and where to change it
+
+Editors change these in Pages CMS. The settings live in `.pages.yml`, and the values are saved to the JSON files in `content/`.
+
+**Rule:** a field's name must match in three places: `.pages.yml` (the form), the JSON file (the saved value), and `src/lib/content.ts` (the code type). Labels are free text and can be changed in `.pages.yml` only.
+
+---
+
+## Products (`content/products.json`)
+
+Each item in the list is one product.
+
+| Field | What it does on the site | Change it in code |
+|---|---|---|
+| `published` | Off hides the product everywhere, including its URL. | `getProducts()` in `src/lib/content.ts` |
+| `name` | English name on cards and the product page. | Shown in `Catalog.tsx` and `ProductDetail.tsx` |
+| `nameAr` | Arabic name, shown when the site is in Arabic. | Same as `name` |
+| `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
+| `categories` | Which category tabs the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
+| `price` | Shown on cards and the product page, with the currency from site settings. | `formatPrice()` in `src/lib/format.ts` |
+| `sizes` | Size buttons on the product page. Each size has an English and Arabic label. | `ProductDetail.tsx` |
+| `description` | English description on the product page. | `ProductDetail.tsx` |
+| `descriptionAr` | Arabic description. | `ProductDetail.tsx` |
+| `notes` | Scent notes, English. Shown in a box only when filled in. | `ProductDetail.tsx` |
+| `notesAr` | Scent notes, Arabic. | `ProductDetail.tsx` |
+| `images` | Photos. The first one is the card image. Extra images show as thumbnails on the product page. | `ProductImage.tsx`, `ProductDetail.tsx` |
+| `orderUrl` | Custom link for the Order button. If empty, the button opens WhatsApp. | `ProductDetail.tsx` |
+
+## Categories (`content/categories/*.json`)
+
+Each category is one file, and each file is one tab on the catalog page. A new category needs a new file, which Pages CMS creates for you.
+
+| Field | What it does | Change it in code |
+|---|---|---|
+| `slug` | The stored ID. Products use it in their `categories` field. Keep it lowercase with no spaces. | `src/lib/categories-server.ts` |
+| `label` | English tab name. | `categoryLabel()` in `src/lib/content.ts` |
+| `labelAr` | Arabic tab name. | Same |
+| `order` | Tab position. 1 is first. | `categories-server.ts` (sorting) |
+| `published` | Off hides the tab. Products in it still show under All. | `categories-server.ts` (filter) |
+
+The `categories` reference field in Products reads the files in this collection, so changing a slug or label updates the dropdown and the tab. A product keeps the old slug until someone updates it.
+
+## Site settings (`content/site.json`)
+
+One file with the settings for the whole site.
+
+| Field | What it does | Change it in code |
+|---|---|---|
+| `siteName` | Name in the header, footer and page titles. | `src/app/layout.tsx`, `Header.tsx` |
+| `logo` | Logo in the header. If it's missing, the site name shows as text. | `Header.tsx` |
+| `siteUrl` | Your live address, used in WhatsApp messages and social previews. | `src/app/layout.tsx`, `ProductDetail.tsx` |
+| `currency` | Symbol or code before every price, such as `$` or `EGP`. | `src/lib/format.ts` |
+| `whatsappNumber` | Number for the Order button. Use digits with the country code and no leading 0, such as `201234567890`. | `ProductDetail.tsx` |
+| `catalogTitle` / `catalogTitleAr` | Heading on the home page. | `src/app/page.tsx` |
+| `aboutTitle` / `aboutTitleAr` | Title of the About page. | `src/app/about/page.tsx` |
+| `about` / `aboutAr` | About page text. A blank line starts a new paragraph. | `src/components/TextPage.tsx` |
+| `contactTitle` / `contactTitleAr` | Title of the Contact page. | `src/app/contact/page.tsx` |
+| `contactIntro` / `contactIntroAr` | Text above the contact links. | `src/components/TextPage.tsx` |
+| `socials` | Social links, shown in the footer and on the Contact page. Each has a platform, handles and a URL. | `src/components/SocialIcon.tsx` (icons and colours) |
+
+### Social link fields
+
+| Field | What it does |
+|---|---|
+| `platform` | Picks the icon. Use one of: Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest. Any other name gets a generic link icon. |
+| `handle` / `handleAr` | Text shown next to the link on the Contact page. |
+| `url` | Where the link goes. |
+
+---
+
+## Adding a new field (example: a "material" field on products)
+
+1. **`.pages.yml`**: add the field under `products` → `fields`:
+   ```yaml
+   - name: material
+     label: "Material (English)"
+     type: string
+   ```
+2. **`content/products.json`**: add `"material": "..."` to the products you want. Pages CMS does this when an editor saves.
+3. **`src/lib/content.ts`**: add `material: string;` to the `Product` type, and `material: s(p.material),` to `normalize()`. The normalize step fills in a blank value for products saved without the field.
+4. **Component**: show it where you want, for example in `ProductDetail.tsx`: `{p.material && <p>{p.material}</p>}`.
+
+For a bilingual field, add a matching `…Ar` field and use `pick(lang, p.field, p.fieldAr)` from `src/lib/i18n.ts`.
+
+## Rules to avoid breaking the CMS
+
+- **Quote labels that contain commas or colons.** Write `label: "Slug (URL, lowercase)"`, not `label: Slug (URL, lowercase)`. An unquoted comma breaks the whole config. Check with a YAML parser after editing.
+- **Keep the field names identical** in `.pages.yml`, the JSON, and the TypeScript type.
+- **Don't change a slug** of a product or category without updating the links that use it. The old URL stops working.
+- **Text on buttons** (such as "Order now" or "Clear all") is not in the CMS. It's in `src/lib/i18n.ts`.
+
+## Where the docs are
+
+- Pages CMS reference: https://pagescms.org/docs/configuration/
+- Reference fields: https://pagescms.org/docs/configuration/fields/reference/
+- Collections and files: https://pagescms.org/docs/configuration/content/

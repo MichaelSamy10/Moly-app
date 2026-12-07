@@ -30,3 +30,7 @@ npm run build
 - Order button: uses the product's *Custom order link* if set, otherwise opens WhatsApp using `whatsappNumber` in `site.json`.
 - Set `siteUrl` in `site.json` once you have a domain (used in order messages and sharing metadata).
 - Next.js 16 with Cache Components: see `AGENTS.md` before changing routing or caching.
+
+## Field reference
+
+What each Pages CMS field does and where to change it in code: see [docs/CMS-FIELDS.md](docs/CMS-FIELDS.md).
