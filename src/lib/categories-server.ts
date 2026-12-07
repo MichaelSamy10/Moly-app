@@ -11,14 +11,12 @@ export function getCategories(): Category[] {
   return fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Partial<Category> & { order?: number })
+    .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Partial<Category>)
     .map((c) => ({
       slug: String(c.slug ?? "").trim().toLowerCase(),
       label: String(c.label ?? "").trim(),
       labelAr: String(c.labelAr ?? "").trim(),
-      order: Number(c.order) || 0,
-      published: c.published !== false,
     }))
-    .filter((c) => c.published && c.slug && c.label)
-    .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
+    .filter((c) => c.slug && c.label)
+    .sort((a, b) => a.label.localeCompare(b.label));
 }

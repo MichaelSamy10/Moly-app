@@ -5,7 +5,11 @@ import { pick, type Lang } from "./i18n";
 
 export type Size = { en: string; ar: string; image: string };
 
-export type Category = { slug: string; label: string; labelAr: string; order: number; published: boolean };
+export type Category = {
+  slug: string;
+  label: string;
+  labelAr: string;
+};
 
 export type Product = {
   slug: string;
@@ -23,7 +27,12 @@ export type Product = {
   published: boolean;
 };
 
-export type Social = { platform: string; handle: string; handleAr: string; url: string };
+export type Social = {
+  platform: string;
+  handle: string;
+  handleAr: string;
+  url: string;
+};
 
 export type Site = {
   siteName: string;
@@ -47,8 +56,15 @@ export type Site = {
 export const site = siteFile as Site;
 
 // Accepts the new `categories` list, and the older single `category` value ("Candle"/"Perfume").
-function normalizeCategories(p: Partial<Product> & { category?: string }): string[] {
-  const legacy = p.category === "Perfume" ? "perfumes" : p.category === "Candle" ? "candles" : "";
+function normalizeCategories(
+  p: Partial<Product> & { category?: string },
+): string[] {
+  const legacy =
+    p.category === "Perfume"
+      ? "perfumes"
+      : p.category === "Candle"
+        ? "candles"
+        : "";
   const list = Array.isArray(p.categories) ? p.categories : [];
   const slugs = list.map((c) => String(c).trim().toLowerCase()).filter(Boolean);
   if (legacy && !slugs.includes(legacy)) slugs.unshift(legacy);
@@ -56,7 +72,11 @@ function normalizeCategories(p: Partial<Product> & { category?: string }): strin
 }
 
 // Name of the first category a product belongs to, in the current language.
-export function categoryLabel(product: Product, categories: Category[], lang: Lang): string {
+export function categoryLabel(
+  product: Product,
+  categories: Category[],
+  lang: Lang,
+): string {
   const slug = product.categories[0];
   const c = categories.find((x) => x.slug === slug);
   if (!c) return slug ?? "";
@@ -72,19 +92,27 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     nameAr: s(p.nameAr),
     categories: normalizeCategories(p),
     price: Number(p.price) || 0,
-    sizes: Array.isArray(p.sizes) ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar), image: s(z.image) })) : [],
+    sizes: Array.isArray(p.sizes)
+      ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar) }))
+      : [],
     description: s(p.description),
     descriptionAr: s(p.descriptionAr),
     notes: s(p.notes),
     notesAr: s(p.notesAr),
-    image: s(p.image),
+    images: Array.isArray(p.images)
+      ? p.images.filter(
+          (i): i is string => typeof i === "string" && i.length > 0,
+        )
+      : [],
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
   };
 }
 
 export function getProducts(): Product[] {
-  return (productsFile.products as (Partial<Product> & { category?: string })[]).map(normalize).filter((p) => p.published && p.slug);
+  return (productsFile.products as (Partial<Product> & { category?: string })[])
+    .map(normalize)
+    .filter((p) => p.published && p.slug);
 }
 
 export function getProduct(slug: string): Product | undefined {

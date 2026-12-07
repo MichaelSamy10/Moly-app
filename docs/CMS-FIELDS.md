@@ -16,7 +16,7 @@ Each item in the list is one product.
 | `name` | English name on cards and the product page. | Shown in `Catalog.tsx` and `ProductDetail.tsx` |
 | `nameAr` | Arabic name, shown when the site is in Arabic. | Same as `name` |
 | `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
-| `categories` | Which category tabs the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
+| `categories` | Which categories the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
 | `price` | Shown on cards and the product page, with the currency from site settings. | `formatPrice()` in `src/lib/format.ts` |
 | `sizes` | Size buttons on the product page. Each size has an English and Arabic label, and an `image` field for that size. | `ProductDetail.tsx` |
 | `description` | English description on the product page. | `ProductDetail.tsx` |
@@ -30,17 +30,15 @@ Inside each size in `sizes`, the `image` field is that size's photo. When the cu
 
 ## Categories (`content/categories/*.json`)
 
-Each category is one file, and each file is one tab on the catalog page. A new category needs a new file, which Pages CMS creates for you.
+Each category is one file, and each file is one category button on the catalog page. A new category needs a new file, which Pages CMS creates for you. Categories are listed in alphabetical order by name.
 
 | Field | What it does | Change it in code |
 |---|---|---|
 | `slug` | The stored ID. Products use it in their `categories` field. Keep it lowercase with no spaces. | `src/lib/categories-server.ts` |
-| `label` | English tab name. | `categoryLabel()` in `src/lib/content.ts` |
-| `labelAr` | Arabic tab name. | Same |
-| `order` | Tab position. 1 is first. | `categories-server.ts` (sorting) |
-| `published` | Off hides the tab. Products in it still show under All. | `categories-server.ts` (filter) |
+| `label` | English name, shown on the category button and on product cards. | `categoryLabel()` in `src/lib/content.ts` |
+| `labelAr` | Arabic name. | Same |
 
-The `categories` reference field in Products reads the files in this collection, so changing a slug or label updates the dropdown and the tab. A product keeps the old slug until someone updates it.
+The `categories` reference field in Products reads the files in this collection, so changing a slug or name updates the dropdown and the button. A product keeps the old slug until someone updates it.
 
 ## Site settings (`content/site.json`)
 

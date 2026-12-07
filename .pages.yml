@@ -79,7 +79,7 @@ content:
             type: string
 
   - name: categories
-    label: Categories (tabs)
+    label: Categories
     type: collection
     path: content/categories
     format: json
@@ -89,20 +89,12 @@ content:
         type: string
         required: true
       - name: label
-        label: "Tab name (English)"
+        label: "Name (English)"
         type: string
         required: true
       - name: labelAr
-        label: "Tab name (Arabic)"
+        label: "Name (Arabic)"
         type: string
-      - name: order
-        label: "Tab order (1 = first)"
-        type: number
-        default: 1
-      - name: published
-        label: "Show as tab"
-        type: boolean
-        default: true
 
   - name: site
     label: Site settings and links
@@ -172,3 +164,5 @@ content:
           - name: url
             label: "Link"
             type: string
+
+  - name: About

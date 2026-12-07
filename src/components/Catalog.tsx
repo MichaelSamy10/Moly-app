@@ -63,7 +63,7 @@ export function Catalog({
   const clearAll = () => {
     setQ(""); setCat("All"); setBand("all"); setSort("name");
   };
-  // Tabs come from the categories file, so a new category gets its own tab automatically.
+  // Category buttons come from the categories folder, so a new category gets its own button automatically.
   const cats: [Cat, string][] = [
     ["All", t.all],
     ...categories.map((c): [Cat, string] => [c.slug, pick(lang, c.label, c.labelAr)]),
