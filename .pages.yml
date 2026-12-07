@@ -19,7 +19,16 @@ content:
           - { name: name, label: Name (English), type: string, required: true }
           - { name: nameAr, label: Name (Arabic), type: string }
           - { name: slug, label: Slug (URL, lowercase-with-dashes), type: string, required: true }
-          - { name: categories, label: "Categories (use slugs from the Categories list, e.g. candles, perfumes, giveaways)", type: string, list: true, required: true }
+          - name: categories
+            label: Categories (pick one or more)
+            type: reference
+            required: true
+            options:
+              collection: categories
+              multiple: true
+              value: '{fields.slug}'
+              label: '{fields.label}'
+              search: label
           - { name: price, label: Price, type: number, required: true }
           - name: sizes
             label: Sizes
@@ -37,19 +46,15 @@ content:
 
   - name: categories
     label: Categories (tabs)
-    type: file
-    path: content/categories.json
+    type: collection
+    path: content/categories
     format: json
     fields:
-      - name: categories
-        label: Categories (order here = tab order)
-        type: object
-        list: true
-        fields:
-          - { name: published, label: Show as tab, type: boolean, default: true }
-          - { name: slug, label: Slug (lowercase, no spaces, e.g. candles), type: string, required: true }
-          - { name: label, label: Tab name (English), type: string, required: true }
-          - { name: labelAr, label: Tab name (Arabic), type: string }
+      - { name: slug, label: Slug (lowercase, no spaces, e.g. candles), type: string, required: true }
+      - { name: label, label: Tab name (English), type: string, required: true }
+      - { name: labelAr, label: Tab name (Arabic), type: string }
+      - { name: order, label: Tab order (1 = first), type: number, default: 1 }
+      - { name: published, label: Show as tab, type: boolean, default: true }
 
   - name: site
     label: Site settings & links

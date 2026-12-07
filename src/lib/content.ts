@@ -1,12 +1,11 @@
 // All editable content lives in /content/*.json (edited through the CMS).
 import productsFile from "../../content/products.json";
 import siteFile from "../../content/site.json";
-import categoriesFile from "../../content/categories.json";
 import { pick, type Lang } from "./i18n";
 
 export type Size = { en: string; ar: string };
 
-export type Category = { slug: string; label: string; labelAr: string; published: boolean };
+export type Category = { slug: string; label: string; labelAr: string; order: number; published: boolean };
 
 export type Product = {
   slug: string;
@@ -54,17 +53,6 @@ function normalizeCategories(p: Partial<Product> & { category?: string }): strin
   const slugs = list.map((c) => String(c).trim().toLowerCase()).filter(Boolean);
   if (legacy && !slugs.includes(legacy)) slugs.unshift(legacy);
   return [...new Set(slugs)];
-}
-
-export function getCategories(): Category[] {
-  return (categoriesFile.categories as Partial<Category>[])
-    .map((c) => ({
-      slug: String(c.slug ?? "").trim().toLowerCase(),
-      label: String(c.label ?? "").trim(),
-      labelAr: String(c.labelAr ?? "").trim(),
-      published: c.published !== false,
-    }))
-    .filter((c) => c.published && c.slug && c.label);
 }
 
 // Name of the first category a product belongs to, in the current language.
