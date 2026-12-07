@@ -44,8 +44,29 @@ export type Site = {
 
 export const site = siteFile as Site;
 
+// The CMS drops empty fields when it saves, so fill in defaults and trim text here.
+function normalize(p: Partial<Product>): Product {
+  const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  return {
+    slug: s(p.slug),
+    name: s(p.name),
+    nameAr: s(p.nameAr),
+    category: p.category === "Perfume" ? "Perfume" : "Candle",
+    price: Number(p.price) || 0,
+    sizes: Array.isArray(p.sizes) ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar) })) : [],
+    description: s(p.description),
+    descriptionAr: s(p.descriptionAr),
+    notes: s(p.notes),
+    notesAr: s(p.notesAr),
+    images: Array.isArray(p.images) ? p.images.filter((i): i is string => typeof i === "string" && i.length > 0) : [],
+    orderUrl: s(p.orderUrl),
+    giveaway: p.giveaway === true,
+    published: p.published !== false,
+  };
+}
+
 export function getProducts(): Product[] {
-  return (productsFile.products as Product[]).filter((p) => p.published !== false);
+  return (productsFile.products as Partial<Product>[]).map(normalize).filter((p) => p.published && p.slug);
 }
 
 export function getProduct(slug: string): Product | undefined {
