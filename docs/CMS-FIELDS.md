@@ -52,11 +52,25 @@ One file with the settings for the whole site.
 | `currency` | Symbol or code before every price, such as `$` or `EGP`. | `src/lib/format.ts` |
 | `whatsappNumber` | Number for the Order button. Use digits with the country code and no leading 0, such as `201234567890`. | `ProductDetail.tsx` |
 | `catalogTitle` / `catalogTitleAr` | Heading on the home page. | `src/app/page.tsx` |
-| `aboutTitle` / `aboutTitleAr` | Title of the About page. | `src/app/about/page.tsx` |
-| `about` / `aboutAr` | About page text. A blank line starts a new paragraph. | `src/components/TextPage.tsx` |
-| `contactTitle` / `contactTitleAr` | Title of the Contact page. | `src/app/contact/page.tsx` |
-| `contactIntro` / `contactIntroAr` | Text above the contact links. | `src/components/TextPage.tsx` |
 | `socials` | Social links, shown in the footer and on the Contact page. Each has a platform, handles and a URL. | `src/components/SocialIcon.tsx` (icons and colours) |
+
+## About page (`content/about.json`)
+
+One file with the About page. Its own entry in Pages CMS.
+
+| Field | What it does | Change it in code |
+|---|---|---|
+| `title` / `titleAr` | Heading of the About page. | `src/app/about/page.tsx` |
+| `body` / `bodyAr` | Page text. A blank line starts a new paragraph. | `src/components/TextPage.tsx` |
+
+## Contact page (`content/contact.json`)
+
+One file with the Contact page text. Its own entry in Pages CMS. The contact buttons come from the social links in Site settings.
+
+| Field | What it does | Change it in code |
+|---|---|---|
+| `title` / `titleAr` | Heading of the Contact page. | `src/app/contact/page.tsx` |
+| `intro` / `introAr` | Text above the contact buttons. | `src/components/TextPage.tsx` |
 
 ### Social link fields
 
@@ -64,7 +78,8 @@ One file with the settings for the whole site.
 |---|---|
 | `platform` | Picks the icon. Use one of: Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest. Any other name gets a generic link icon. |
 | `handle` / `handleAr` | Text shown next to the link on the Contact page. |
-| `url` | Where the link goes. |
+| `url` | Profile link. The footer icons go here. |
+| `messageUrl` | Message link. The Contact page buttons go here, so the tap opens a chat in that app. If empty, the button uses `url`. Examples: `https://m.me/<page>` (Facebook), `https://ig.me/m/<username>` (Instagram), `https://wa.me/<country code + number>` (WhatsApp), `https://t.me/<username>` (Telegram). TikTok has no public message link, so use the profile link. |
 
 ---
 

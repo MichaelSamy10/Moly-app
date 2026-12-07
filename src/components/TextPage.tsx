@@ -32,7 +32,7 @@ export function ContactPage({
         {socials.map((s) => (
           <a
             key={s.platform + s.url}
-            href={s.url}
+            href={s.messageUrl || s.url}
             target="_blank"
             rel="noopener noreferrer"
             className="flex min-h-[60px] items-center justify-between gap-4 rounded-[20px] bg-surface px-[22px] text-ink no-underline hover:bg-line hover:text-ink"

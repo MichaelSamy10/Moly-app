@@ -123,30 +123,6 @@ content:
       - name: catalogTitleAr
         label: "Home title (Arabic)"
         type: string
-      - name: aboutTitle
-        label: "About title (English)"
-        type: string
-      - name: aboutTitleAr
-        label: "About title (Arabic)"
-        type: string
-      - name: about
-        label: "About text (English)"
-        type: text
-      - name: aboutAr
-        label: "About text (Arabic)"
-        type: text
-      - name: contactTitle
-        label: "Contact title (English)"
-        type: string
-      - name: contactTitleAr
-        label: "Contact title (Arabic)"
-        type: string
-      - name: contactIntro
-        label: "Contact intro (English)"
-        type: text
-      - name: contactIntroAr
-        label: "Contact intro (Arabic)"
-        type: text
       - name: socials
         label: "Social links"
         type: object
@@ -162,7 +138,46 @@ content:
             label: "Handle (Arabic)"
             type: string
           - name: url
-            label: "Link"
+            label: "Profile link (footer icons)"
+            type: string
+          - name: messageUrl
+            label: "Message link (opens a chat with us, used on Contact page)"
             type: string
 
-  - name: About
+  - name: about
+    label: About page
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - name: title
+        label: "Title (English)"
+        type: string
+      - name: titleAr
+        label: "Title (Arabic)"
+        type: string
+      - name: body
+        label: "Text (English). A blank line starts a new paragraph."
+        type: text
+      - name: bodyAr
+        label: "Text (Arabic). A blank line starts a new paragraph."
+        type: text
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: content/contact.json
+    format: json
+    fields:
+      - name: title
+        label: "Title (English)"
+        type: string
+      - name: titleAr
+        label: "Title (Arabic)"
+        type: string
+      - name: intro
+        label: "Intro text (English). The contact links are set in Site settings."
+        type: text
+      - name: introAr
+        label: "Intro text (Arabic)"
+        type: text

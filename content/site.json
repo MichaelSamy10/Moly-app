@@ -5,38 +5,34 @@
   "whatsappNumber": "01285997489",
   "catalogTitle": "Candles & perfume",
   "catalogTitleAr": "شموع وعطور",
-  "aboutTitle": "About Moly",
-  "aboutTitleAr": "عن Moly",
-  "about": "Moly by Tina is a showcase of handmade candles and perfumes, with prices shown for every piece.\n\nBrowse the full collection, search by name, filter by category or price, and open any product to see its size, description and scent notes.\n\nMoly is a catalog, not a shop: to buy or ask about a product, reach out through our social channels.",
-  "aboutAr": "Moly بواسطة Tina عرض للشموع والعطور المصنوعة يدوياً، مع عرض السعر لكل قطعة.\n\nتصفح المجموعة كاملة، ابحث بالاسم، وصفِّ حسب الفئة أو السعر، وافتح أي منتج لترى حجمه ووصفه ونوتاته العطرية.\n\nMoly كتالوج وليس متجراً: للشراء أو للاستفسار عن منتج، تواصل معنا عبر قنواتنا الاجتماعية.",
-  "contactTitle": "Contact us",
-  "contactTitleAr": "تواصل معنا",
-  "contactIntro": "Follow along and message us on any of these channels.",
-  "contactIntroAr": "تابعنا وراسلنا عبر أي من هذه القنوات.",
   "socials": [
     {
       "platform": "Facebook",
       "handle": "@moly",
       "handleAr": "@moly",
-      "url": "https://www.facebook.com/"
+      "url": "https://www.facebook.com/",
+      "messageUrl": "https://m.me/moly"
     },
     {
       "platform": "Instagram",
       "handle": "@moly",
       "handleAr": "@moly",
-      "url": "https://www.instagram.com/"
+      "url": "https://www.instagram.com/",
+      "messageUrl": "https://ig.me/m/moly"
     },
     {
       "platform": "TikTok",
       "handle": "@moly",
       "handleAr": "@moly",
-      "url": "https://www.tiktok.com/"
+      "url": "https://www.tiktok.com/",
+      "messageUrl": "https://www.tiktok.com/"
     },
     {
       "platform": "WhatsApp",
       "handle": "Message us",
       "handleAr": "راسلنا",
-      "url": "https://wa.me/"
+      "url": "https://wa.me/",
+      "messageUrl": "https://wa.me/201285997489"
     }
   ]
 }

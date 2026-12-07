@@ -1,6 +1,8 @@
 // All editable content lives in /content/*.json (edited through the CMS).
 import productsFile from "../../content/products.json";
 import siteFile from "../../content/site.json";
+import aboutFile from "../../content/about.json";
+import contactFile from "../../content/contact.json";
 import { pick, type Lang } from "./i18n";
 
 export type Size = { en: string; ar: string; image: string };
@@ -32,6 +34,7 @@ export type Social = {
   handle: string;
   handleAr: string;
   url: string;
+  messageUrl: string;
 };
 
 export type Site = {
@@ -42,18 +45,26 @@ export type Site = {
   whatsappNumber: string;
   catalogTitle: string;
   catalogTitleAr: string;
-  aboutTitle: string;
-  aboutTitleAr: string;
-  about: string;
-  aboutAr: string;
-  contactTitle: string;
-  contactTitleAr: string;
-  contactIntro: string;
-  contactIntroAr: string;
   socials: Social[];
 };
 
+export type TextPageContent = {
+  title: string;
+  titleAr: string;
+  body: string;
+  bodyAr: string;
+};
+
+export type ContactContent = {
+  title: string;
+  titleAr: string;
+  intro: string;
+  introAr: string;
+};
+
 export const site = siteFile as Site;
+export const about = aboutFile as TextPageContent;
+export const contact = contactFile as ContactContent;
 
 // Accepts the new `categories` list, and the older single `category` value ("Candle"/"Perfume").
 function normalizeCategories(

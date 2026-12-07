@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { AboutPage } from "@/components/TextPage";
-import { site } from "@/lib/content";
+import { about } from "@/lib/content";
 
 export const metadata: Metadata = { title: "About" };
 
 export default function About() {
-  return <AboutPage title={site.aboutTitle} titleAr={site.aboutTitleAr} body={site.about} bodyAr={site.aboutAr} />;
+  return <AboutPage title={about.title} titleAr={about.titleAr} body={about.body} bodyAr={about.bodyAr} />;
 }

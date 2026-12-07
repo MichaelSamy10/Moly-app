@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/TextPage";
-import { site } from "@/lib/content";
+import { contact, site } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Contact us" };
 
 export default function Contact() {
   return (
     <ContactPage
-      title={site.contactTitle}
-      titleAr={site.contactTitleAr}
-      intro={site.contactIntro}
-      introAr={site.contactIntroAr}
+      title={contact.title}
+      titleAr={contact.titleAr}
+      intro={contact.intro}
+      introAr={contact.introAr}
       socials={site.socials}
     />
   );
