@@ -20,12 +20,14 @@ export function Catalog({
   categories,
   title,
   titleAr,
+  titleImage,
   currency,
 }: {
   products: Product[];
   categories: Category[];
   title: string;
   titleAr: string;
+  titleImage: string;
   currency: string;
 }) {
   const { lang, t } = useApp();
@@ -75,7 +77,8 @@ export function Catalog({
     <main className="mx-auto max-w-[1200px] px-6 pb-20 pt-10">
       <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
         <h1 className="m-0 min-w-0 flex-[1_1_320px] font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]">
-          {pick(lang, title, titleAr)}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={titleImage} alt={pick(lang, title, titleAr)} className="block max-h-40 w-auto max-w-full object-contain" />
         </h1>
         <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
       </div>

@@ -9,6 +9,7 @@ export default function Home() {
       categories={getCategories()}
       title={site.catalogTitle}
       titleAr={site.catalogTitleAr}
+      titleImage={site.catalogTitleImage?.trim() ?? ""}
       currency={site.currency}
     />
   );

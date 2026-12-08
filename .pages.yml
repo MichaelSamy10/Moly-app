@@ -123,6 +123,10 @@ content:
       - name: catalogTitleAr
         label: "Home title (Arabic)"
         type: string
+      - name: catalogTitleImage
+        label: "Home title image (shown as the home page heading)"
+        type: image
+        required: true
       - name: socials
         label: "Footer icons (links to your profiles)"
         type: object
