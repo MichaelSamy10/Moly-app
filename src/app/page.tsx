@@ -8,7 +8,7 @@ export default function Home() {
       products={getProducts()}
       categories={getCategories()}
       siteName={site.siteName}
-      titleImage={site.catalogTitleImage?.trim() ?? ""}
+      titleImage={site.catalogTitleImage?.trim()}
       currency={site.currency}
     />
   );

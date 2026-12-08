@@ -32,6 +32,7 @@ export type Product = {
 // Footer icon: links to the profile.
 export type Social = {
   platform: string;
+  platformAr: string;
   handle: string;
   handleAr: string;
   url: string;
@@ -40,6 +41,7 @@ export type Social = {
 // Contact page button: opens a chat with us in that app.
 export type ContactLink = {
   platform: string;
+  platformAr: string;
   handle: string;
   handleAr: string;
   messageUrl: string;

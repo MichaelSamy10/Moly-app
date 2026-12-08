@@ -127,7 +127,10 @@ content:
         list: true
         fields:
           - name: platform
-            label: "Platform (Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest)"
+            label: "Platform (English: Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest)"
+            type: string
+          - name: platformAr
+            label: "Platform (Arabic, e.g. فيسبوك)"
             type: string
           - name: handle
             label: "Handle (English)"
@@ -170,7 +173,10 @@ content:
         list: true
         fields:
           - name: platform
-            label: "Platform (Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest)"
+            label: "Platform (English: Facebook, Instagram, TikTok, WhatsApp, YouTube, X, Telegram, Snapchat, Pinterest)"
+            type: string
+          - name: platformAr
+            label: "Platform (Arabic, e.g. فيسبوك)"
             type: string
           - name: handle
             label: "Handle (English)"

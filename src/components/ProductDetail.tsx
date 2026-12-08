@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { categoryLabel, type Category, type Product } from "@/lib/content";
 import { pick } from "@/lib/i18n";
@@ -33,13 +33,18 @@ export function ProductDetail({
   const priceText = formatPrice(p.price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
 
-  // A custom link set in the CMS wins; otherwise build a WhatsApp message.
-  const message = t.orderMsg(
-    name,
-    activeSize,
-    priceText,
-    `${siteUrl}/products/${p.slug}`,
+  // Full product link for the WhatsApp message. Uses the website address from the CMS,
+  // or the current site address when that is not set (empty on the server, so no mismatch).
+  const currentOrigin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => "",
   );
+  const base = (siteUrl || currentOrigin).replace(/\/$/, "");
+  const productUrl = `${base}/products/${p.slug}`;
+
+  // A custom link set in the CMS wins; otherwise build a WhatsApp message.
+  const message = t.orderMsg(name, activeSize, priceText, productUrl);
   const orderUrl =
     p.orderUrl ||
     `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;

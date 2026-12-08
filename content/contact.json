@@ -2,18 +2,21 @@
   "socials": [
     {
       "platform": "Facebook",
+      "platformAr": "فيسبوك",
       "handle": "@moly",
       "handleAr": "@moly",
       "messageUrl": "https://m.me/moly"
     },
     {
       "platform": "Instagram",
+      "platformAr": "إنستجرام",
       "handle": "@moly_by_tina",
       "handleAr": "@moly_by_tina",
       "messageUrl": "https://ig.me/m/moly_by_tina"
     },
     {
       "platform": "WhatsApp",
+      "platformAr": "واتساب",
       "handle": "Message us",
       "handleAr": "راسلنا",
       "messageUrl": "https://wa.me/201200108244"

@@ -39,7 +39,7 @@ export function ContactPage({ socials }: { socials: ContactLink[] }) {
               <span className="inline-flex w-7 justify-center text-[22px] text-accent">
                 <SocialIcon platform={s.platform} />
               </span>
-              {s.platform}
+              {pick(lang, s.platform, s.platformAr)}
             </span>
             <span className="text-sm text-accent">{pick(lang, s.handle, s.handleAr)}</span>
           </a>

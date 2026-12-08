@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useApp } from "./Providers";
+import { Skeleton, markIfCached } from "./Skeleton";
 
 const iconBtn =
   "inline-flex h-11 w-11 items-center justify-center rounded-full border border-accent bg-transparent p-0 text-lg leading-none text-accent cursor-pointer";
@@ -13,6 +14,7 @@ export function Header({ siteName, logo }: { siteName: string; logo: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [logoOk, setLogoOk] = useState(true);
+  const [logoLoaded, setLogoLoaded] = useState(false);
 
   const items = [
     { href: "/", label: t.navHome, on: pathname === "/" || pathname.startsWith("/products") },
@@ -25,8 +27,18 @@ export function Header({ siteName, logo }: { siteName: string; logo: string }) {
     <header className="sticky top-0 z-5 flex flex-wrap items-center justify-between gap-4 border-b border-line bg-bg px-8 py-4 max-md:px-5">
       <Link href="/" aria-label={siteName} className="flex items-center no-underline" onClick={() => setOpen(false)}>
         {logoOk ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} alt={siteName} className="block h-14 w-auto" onError={() => setLogoOk(false)} />
+          <span className="relative block h-14 min-w-[120px]">
+            {!logoLoaded && <Skeleton className="absolute inset-0" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              ref={markIfCached(setLogoLoaded)}
+              src={logo}
+              alt={siteName}
+              className={`block h-14 w-auto transition-opacity duration-300 ${logoLoaded ? "opacity-100" : "opacity-0"}`}
+              onLoad={() => setLogoLoaded(true)}
+              onError={() => setLogoOk(false)}
+            />
+          </span>
         ) : (
           <span className="font-serif text-4xl font-bold leading-14 text-ink">{siteName.split(" ")[0]}</span>
         )}

@@ -7,13 +7,15 @@ import { categoryLabel } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
+import { Skeleton, markIfCached } from "./Skeleton";
 import { formatPrice } from "@/lib/format";
 
 // "All" or a category slug from content/categories.json.
 type Cat = string;
 type Sort = "name" | "asc" | "desc";
 
-const field = "min-h-12 rounded-full border border-field bg-input px-3.5 text-[15px] text-ink";
+const field =
+  "min-h-12 rounded-full border border-field bg-input px-3.5 text-[15px] text-ink";
 
 export function Catalog({
   products,
@@ -32,10 +34,12 @@ export function Catalog({
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("All");
   const [sort, setSort] = useState<Sort>("name");
+  const [titleLoaded, setTitleLoaded] = useState(false);
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    const catMatch = (p: Product) => cat === "All" || p.categories.includes(cat);
+    const catMatch = (p: Product) =>
+      cat === "All" || p.categories.includes(cat);
     const nm = (p: Product) => pick(lang, p.name, p.nameAr);
     const sorters = {
       name: (a: Product, b: Product) => nm(a).localeCompare(nm(b), lang),
@@ -55,12 +59,17 @@ export function Catalog({
   }, [products, categories, q, cat, sort, lang]);
 
   const clearAll = () => {
-    setQ(""); setCat("All"); setSort("name");
+    setQ("");
+    setCat("All");
+    setSort("name");
   };
   // Category buttons come from the categories folder, so a new category gets its own button automatically.
   const cats: [Cat, string][] = [
     ["All", t.all],
-    ...categories.map((c): [Cat, string] => [c.slug, pick(lang, c.label, c.labelAr)]),
+    ...categories.map((c): [Cat, string] => [
+      c.slug,
+      pick(lang, c.label, c.labelAr),
+    ]),
   ];
 
   if (products.length === 0) {
@@ -75,8 +84,21 @@ export function Catalog({
     <main className="mx-auto max-w-[1200px] px-6 pb-20 pt-10">
       <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
         <h1 className="m-0 min-w-0 flex-[1_1_320px] font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={titleImage} alt={siteName} className="block max-h-40 w-auto max-w-full object-contain" />
+          <span className="relative inline-block max-w-full">
+            {!titleLoaded && (
+              <Skeleton className="h-[clamp(56px,8vw,96px)] w-[min(420px,80vw)]" />
+            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              ref={markIfCached(setTitleLoaded)}
+              src={titleImage}
+              alt={siteName}
+              onLoad={() => setTitleLoaded(true)}
+              className={`block max-h-40 w-auto max-w-full object-contain transition-opacity duration-300 ${
+                titleLoaded ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          </span>
         </h1>
         <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
       </div>
@@ -97,27 +119,39 @@ export function Catalog({
             aria-pressed={cat === key}
             onClick={() => setCat(key)}
             className={`min-h-12 cursor-pointer rounded-full border border-accent px-5 text-[15px] font-medium ${
-              cat === key ? "bg-accent text-on-accent" : "bg-transparent text-accent"
+              cat === key
+                ? "bg-accent text-on-accent"
+                : "bg-transparent text-accent"
             }`}
           >
             {label}
           </button>
         ))}
         <div className="h-0 basis-full" />
-        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t.sortLabel} className={field}>
+        {/* <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t.sortLabel} className={field}>
           <option value="name">{t.sortName}</option>
           <option value="asc">{t.sortAsc}</option>
           <option value="desc">{t.sortDesc}</option>
-        </select>
-        <button type="button" onClick={clearAll} className="min-h-12 cursor-pointer border-0 bg-transparent px-4 text-[15px] font-semibold text-accent underline">
+        </select> */}
+        <button
+          type="button"
+          onClick={clearAll}
+          className="min-h-12 cursor-pointer border-0 bg-transparent px-4 text-[15px] font-semibold text-accent underline"
+        >
           {t.clearAll}
         </button>
       </div>
 
       {list.length === 0 && (
         <div className="mb-7 rounded-[28px] bg-surface px-6 py-16 text-center">
-          <p className="mb-5 mt-0 font-serif text-[28px] font-semibold">{t.emptyMsg}</p>
-          <button type="button" onClick={clearAll} className="min-h-12 cursor-pointer rounded-full border-0 bg-btn px-6 text-[15px] font-semibold text-on-btn">
+          <p className="mb-5 mt-0 font-serif text-[28px] font-semibold">
+            {t.emptyMsg}
+          </p>
+          <button
+            type="button"
+            onClick={clearAll}
+            className="min-h-12 cursor-pointer rounded-full border-0 bg-btn px-6 text-[15px] font-semibold text-on-btn"
+          >
             {t.clearFilters}
           </button>
         </div>
@@ -127,15 +161,23 @@ export function Catalog({
         {list.map((p) => {
           const name = pick(lang, p.name, p.nameAr);
           return (
-            <Link key={p.slug} href={`/products/${p.slug}`} className="group flex min-w-0 flex-col gap-2.5 no-underline">
+            <Link
+              key={p.slug}
+              href={`/products/${p.slug}`}
+              className="group flex min-w-0 flex-col gap-2.5 no-underline"
+            >
               <div className="aspect-[4/5] overflow-hidden rounded-[22px]">
                 <ProductImage src={p.image} alt={name} label={t.shot} zoom />
               </div>
               <span className="text-xs font-semibold uppercase tracking-[.14em] text-accent">
                 {categoryLabel(p, categories, lang)}
               </span>
-              <span className="line-clamp-2 font-serif text-2xl font-semibold leading-[1.15] text-ink">{name}</span>
-              <span className="text-base font-medium text-ink">{formatPrice(p.price, currency, t.priceOnRequest)}</span>
+              <span className="line-clamp-2 font-serif text-2xl font-semibold leading-[1.15] text-ink">
+                {name}
+              </span>
+              <span className="text-base font-medium text-ink">
+                {formatPrice(p.price, currency, t.priceOnRequest)}
+              </span>
             </Link>
           );
         })}
