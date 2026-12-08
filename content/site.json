@@ -1,6 +1,7 @@
 {
   "siteName": "Moly by Tina",
   "logo": "/uploads/logo_transparent.png",
+  "siteUrl": "https://moly-app.vercel.app/",
   "currency": "EGP",
   "whatsappNumber": "201200108244",
   "catalogTitleImage": "/uploads/moly-logo-1.png",
