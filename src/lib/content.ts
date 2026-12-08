@@ -51,8 +51,6 @@ export type Site = {
   siteUrl: string;
   currency: string;
   whatsappNumber: string;
-  catalogTitle: string;
-  catalogTitleAr: string;
   // Image shown as the home page heading (required in the CMS).
   catalogTitleImage: string;
   socials: Social[];

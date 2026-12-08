@@ -51,7 +51,6 @@ One file with the settings for the whole site.
 | `siteUrl` | Your live address, used in WhatsApp messages and social previews. | `src/app/layout.tsx`, `ProductDetail.tsx` |
 | `currency` | Symbol or code before every price, such as `$` or `EGP`. | `src/lib/format.ts` |
 | `whatsappNumber` | Number for the Order button. Use digits with the country code and no leading 0, such as `201234567890`. | `ProductDetail.tsx` |
-| `catalogTitle` / `catalogTitleAr` | Heading on the home page. | `src/app/page.tsx` |
 | `catalogTitleImage` | Required. The image shown as the home page heading (the heading is image-only). | `src/app/page.tsx`, `Catalog.tsx` |
 | `socials` | Footer icons, a list. Each one links to your profile. Fields: `platform`, `handle`, `handleAr`, `url`. | `src/components/Footer.tsx`, `SocialIcon.tsx` (icons and colours) |
 

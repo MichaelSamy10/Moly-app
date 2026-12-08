@@ -12,7 +12,7 @@ const naskh = Noto_Naskh_Arabic({ variable: "--font-naskh", subsets: ["arabic"],
 const tajawal = Tajawal({ variable: "--font-tajawal", subsets: ["arabic"], weight: ["400", "500", "700"] });
 
 export const metadata: Metadata = {
-  title: { default: `${site.siteName} · ${site.catalogTitle}`, template: `%s · ${site.siteName}` },
+  title: { default: site.siteName, template: `%s · ${site.siteName}` },
   description: "Handmade candles and perfumes. Browse the full collection and prices.",
   ...(site.siteUrl ? { metadataBase: new URL(site.siteUrl) } : {}),
 };

@@ -18,15 +18,13 @@ const field = "min-h-12 rounded-full border border-field bg-input px-3.5 text-[1
 export function Catalog({
   products,
   categories,
-  title,
-  titleAr,
+  siteName,
   titleImage,
   currency,
 }: {
   products: Product[];
   categories: Category[];
-  title: string;
-  titleAr: string;
+  siteName: string;
   titleImage: string;
   currency: string;
 }) {
@@ -78,7 +76,7 @@ export function Catalog({
       <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
         <h1 className="m-0 min-w-0 flex-[1_1_320px] font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={titleImage} alt={pick(lang, title, titleAr)} className="block max-h-40 w-auto max-w-full object-contain" />
+          <img src={titleImage} alt={siteName} className="block max-h-40 w-auto max-w-full object-contain" />
         </h1>
         <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
       </div>

@@ -117,12 +117,6 @@ content:
       - name: whatsappNumber
         label: "WhatsApp number with country code, digits only (e.g. 201234567890)"
         type: string
-      - name: catalogTitle
-        label: "Home title (English)"
-        type: string
-      - name: catalogTitleAr
-        label: "Home title (Arabic)"
-        type: string
       - name: catalogTitleImage
         label: "Home title image (shown as the home page heading)"
         type: image

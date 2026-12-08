@@ -7,8 +7,7 @@ export default function Home() {
     <Catalog
       products={getProducts()}
       categories={getCategories()}
-      title={site.catalogTitle}
-      titleAr={site.catalogTitleAr}
+      siteName={site.siteName}
       titleImage={site.catalogTitleImage?.trim() ?? ""}
       currency={site.currency}
     />
