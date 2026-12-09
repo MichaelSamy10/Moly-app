@@ -84,7 +84,12 @@ content:
     path: content/categories
     format: json
     view:
-      sort: order
+      fields: [label, order]
+      primary: label
+      sort: [order, label]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: order
         label: "Display order (1 = first button; smaller numbers come first)"
