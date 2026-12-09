@@ -20,6 +20,10 @@ content:
             label: "Published (visible on site)"
             type: boolean
             default: true
+          - name: new
+            label: "New (shows a \"New\" badge on the product card)"
+            type: boolean
+            default: true
           - name: name
             label: "Name (English)"
             type: string

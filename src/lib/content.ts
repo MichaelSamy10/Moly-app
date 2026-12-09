@@ -27,6 +27,8 @@ export type Product = {
   image: string;
   orderUrl: string;
   published: boolean;
+  // Ticked in the CMS: shows a "New" badge on the product card.
+  new: boolean;
 };
 
 // Footer icon: links to the profile.
@@ -120,6 +122,7 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     image: s(p.image),
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
+    new: p.new === true,
   };
 }
 

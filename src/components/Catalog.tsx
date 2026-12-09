@@ -166,8 +166,13 @@ export function Catalog({
               href={`/products/${p.slug}`}
               className="group flex min-w-0 flex-col gap-2.5 no-underline"
             >
-              <div className="aspect-[4/5] overflow-hidden rounded-[22px]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px]">
                 <ProductImage src={p.image} alt={name} label={t.shot} zoom />
+                {p.new && (
+                  <span className="absolute start-3 top-3 z-10 rounded-full bg-btn px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-on-btn shadow-sm">
+                    {t.newBadge}
+                  </span>
+                )}
               </div>
               <span className="text-xs font-semibold uppercase tracking-[.14em] text-accent">
                 {categoryLabel(p, categories, lang)}

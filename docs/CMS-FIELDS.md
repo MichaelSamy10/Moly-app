@@ -13,6 +13,7 @@ Each item in the list is one product.
 | Field | What it does on the site | Change it in code |
 |---|---|---|
 | `published` | Off hides the product everywhere, including its URL. | `getProducts()` in `src/lib/content.ts` |
+| `new` | On shows a small "New" badge on the product card. New products start with it on; turn it off when the product is no longer new. | `Catalog.tsx` (badge text: `newBadge` in `src/lib/i18n.ts`) |
 | `name` | English name on cards and the product page. | Shown in `Catalog.tsx` and `ProductDetail.tsx` |
 | `nameAr` | Arabic name, shown when the site is in Arabic. | Same as `name` |
 | `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
