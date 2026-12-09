@@ -33,11 +33,10 @@ Inside each size in `sizes`, the `image` field is that size's photo. When the cu
 
 Each category is one file, and each file is one category button on the catalog page. A new category needs a new file, which Pages CMS creates for you.
 
-The order of the buttons is set by `order` (Display order): smaller numbers come first (1, 2, 3...). Change the numbers to move a category. Categories with no number go last, sorted by name.
+The order of the buttons is set on the **Category order** page (`content/category-order.json`): drag the categories into the order you want and save. When you add a new category, also add it there; until you do, it shows after the others, sorted by name. The order is kept separately because the Products category dropdown can only read from this folder of files, and Pages CMS can't drag-reorder files in a folder.
 
 | Field | What it does | Change it in code |
 |---|---|---|
-| `order` | Position of the category button. 1 is first. | `src/lib/categories-server.ts` |
 | `slug` | The stored ID. Products use it in their `categories` field. Keep it lowercase with no spaces. | `src/lib/categories-server.ts` |
 | `label` | English name, shown on the category button and on product cards. | `categoryLabel()` in `src/lib/content.ts` |
 | `labelAr` | Arabic name. | Same |

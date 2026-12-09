@@ -87,17 +87,7 @@ content:
     type: collection
     path: content/categories
     format: json
-    view:
-      fields: [label, order]
-      primary: label
-      sort: [order, label]
-      default:
-        sort: order
-        order: asc
     fields:
-      - name: order
-        label: "Display order (1 = first button; smaller numbers come first)"
-        type: number
       - name: slug
         label: "Slug (lowercase, no spaces, e.g. candles)"
         type: string
@@ -109,6 +99,22 @@ content:
       - name: labelAr
         label: "Name (Arabic)"
         type: string
+
+  - name: categoryOrder
+    label: Category order
+    type: file
+    path: content/category-order.json
+    format: json
+    fields:
+      - name: categories
+        label: "Category buttons on the home page, in order (drag to reorder)"
+        type: reference
+        list: true
+        options:
+          collection: categories
+          value: "{fields.slug}"
+          label: "{fields.label}"
+          search: label
 
   - name: site
     label: Site settings and links
