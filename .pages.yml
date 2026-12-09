@@ -83,7 +83,12 @@ content:
     type: collection
     path: content/categories
     format: json
+    view:
+      sort: order
     fields:
+      - name: order
+        label: "Display order (1 = first button; smaller numbers come first)"
+        type: number
       - name: slug
         label: "Slug (lowercase, no spaces, e.g. candles)"
         type: string
