@@ -133,13 +133,13 @@ export function Catalog({
           <option value="asc">{t.sortAsc}</option>
           <option value="desc">{t.sortDesc}</option>
         </select> */}
-        <button
+        {/* <button
           type="button"
           onClick={clearAll}
           className="min-h-12 cursor-pointer border-0 bg-transparent px-4 text-[15px] font-semibold text-accent underline"
         >
           {t.clearAll}
-        </button>
+        </button> */}
       </div>
 
       {list.length === 0 && (
