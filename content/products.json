@@ -2,7 +2,7 @@
   "products": [
     {
       "published": true,
-      "new": true,
+      "new": false,
       "name": "Velvet candle",
       "nameAr": "شمعة الورد المخملي",
       "slug": "velvet-rose-candle",
