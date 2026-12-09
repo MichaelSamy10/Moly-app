@@ -2,6 +2,7 @@
   "products": [
     {
       "published": true,
+      "new": false,
       "name": "Velvet candle",
       "nameAr": "شمعة الورد المخملي",
       "slug": "velvet-rose-candle",
@@ -15,6 +16,7 @@
     },
     {
       "published": true,
+      "new": true,
       "name": "Lilac Dream Candle",
       "nameAr": "شمعة حلم الليلك",
       "slug": "lilac-dream-candle",
@@ -34,6 +36,7 @@
     },
     {
       "published": true,
+      "new": true,
       "name": "Honey Bloom Candle",
       "nameAr": "شمعة زهرة العسل",
       "slug": "honey-bloom-candle",
@@ -53,6 +56,7 @@
     },
     {
       "published": true,
+      "new": true,
       "name": "Plum Noir Perfume",
       "nameAr": "عطر البرقوق الداكن",
       "slug": "plum-noir-perfume",
@@ -75,6 +79,7 @@
     },
     {
       "published": true,
+      "new": true,
       "name": "Berry Milk Perfume",
       "nameAr": "عطر حليب التوت",
       "slug": "berry-milk-perfume",
@@ -102,6 +107,7 @@
     },
     {
       "published": true,
+      "new": true,
       "name": "Giveaways",
       "nameAr": "هدايا",
       "slug": "giveaways",
