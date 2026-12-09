@@ -36,7 +36,7 @@
     },
     {
       "published": true,
-      "new": true,
+      "new": false,
       "name": "Honey Bloom Candle",
       "nameAr": "شمعة زهرة العسل",
       "slug": "honey-bloom-candle",
@@ -56,7 +56,7 @@
     },
     {
       "published": true,
-      "new": true,
+      "new": false,
       "name": "Plum Noir Perfume",
       "nameAr": "عطر البرقوق الداكن",
       "slug": "plum-noir-perfume",
@@ -79,7 +79,7 @@
     },
     {
       "published": true,
-      "new": true,
+      "new": false,
       "name": "Berry Milk Perfume",
       "nameAr": "عطر حليب التوت",
       "slug": "berry-milk-perfume",
