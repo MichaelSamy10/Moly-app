@@ -7,7 +7,7 @@ import { categoryLabel, type Category, type Product } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { formatPrice } from "@/lib/format";
 import { useApp } from "./Providers";
-import { ProductImage } from "./ProductImage";
+import { ProductGallery } from "./ProductGallery";
 
 export function ProductDetail({
   product: p,
@@ -28,8 +28,9 @@ export function ProductDetail({
   const name = pick(lang, p.name, p.nameAr);
   const sizes = p.sizes.map((s) => pick(lang, s.en, s.ar));
   const activeSize = sizes[sizeIdx] ?? "";
-  // The selected size's photo, or the product photo when that size has none.
-  const activeImage = p.sizes[sizeIdx]?.image || p.image;
+  // The selected size's photos, or the product photo when that size has none.
+  const sizeImages = p.sizes[sizeIdx]?.images ?? [];
+  const gallery = sizeImages.length > 0 ? sizeImages : p.image ? [p.image] : [];
   const priceText = formatPrice(p.price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
 
@@ -59,14 +60,13 @@ export function ProductDetail({
       </Link>
       <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-10">
         <div>
-          <div className="aspect-[4/5] overflow-hidden rounded-[28px]">
-            <ProductImage
-              key={activeImage}
-              src={activeImage}
-              alt={name}
-              label={`${t.shot} · ${activeSize}`}
-            />
-          </div>
+          {/* Keyed by size so picking another size starts at its first photo. */}
+          <ProductGallery
+            key={sizeIdx}
+            images={gallery}
+            alt={name}
+            label={`${t.shot} · ${activeSize}`}
+          />
         </div>
 
         <div className="flex max-w-[480px] flex-col gap-[18px]">

@@ -5,7 +5,8 @@ import aboutFile from "../../content/about.json";
 import contactFile from "../../content/contact.json";
 import { pick, type Lang } from "./i18n";
 
-export type Size = { en: string; ar: string; image: string };
+// A size's photos, shown as a carousel on the product page.
+export type Size = { en: string; ar: string; images: string[] };
 
 export type Category = {
   slug: string;
@@ -113,7 +114,12 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     categories: normalizeCategories(p),
     price: Number(p.price) || 0,
     sizes: Array.isArray(p.sizes)
-      ? p.sizes.map((z) => ({ en: s(z.en), ar: s(z.ar), image: s(z.image) }))
+      ? p.sizes.map((z: Partial<Size> & { image?: string }) => ({
+          en: s(z.en),
+          ar: s(z.ar),
+          // `images` is the list; older entries saved a single `image`.
+          images: (Array.isArray(z.images) ? z.images : [z.image]).map(s).filter(Boolean),
+        }))
       : [],
     description: s(p.description),
     descriptionAr: s(p.descriptionAr),

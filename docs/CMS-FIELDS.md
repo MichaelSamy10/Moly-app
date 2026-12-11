@@ -26,7 +26,7 @@ Each item in the list is one product.
 | `notesAr` | Scent notes, Arabic. | `ProductDetail.tsx` |
 | `image` | Card image of the product. Shown on the home page, and on the product page when no size is selected or the selected size has no image. | `ProductImage.tsx`, `ProductDetail.tsx` |
 
-Inside each size in `sizes`, the `image` field is that size's photo. When the customer picks the size, the product page shows it. Sizes without a photo show the product `image`.
+Inside each size in `sizes`, the `images` field holds that size's photos (add as many as you like). When the customer picks the size, the product page shows them as a carousel, starting with the first; customers swipe or use the arrows and dots. Sizes without photos show the product `image`. The carousel is `src/components/ProductGallery.tsx`.
 | `orderUrl` | Custom link for the Order button. If empty, the button opens WhatsApp. | `ProductDetail.tsx` |
 
 ## Categories (`content/categories/*.json`)

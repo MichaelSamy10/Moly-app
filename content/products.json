@@ -14,7 +14,9 @@
         {
           "en": "8 ml",
           "ar": "8 مل",
-          "image": "/uploads/IMG-20261210-WA0026.jpg"
+          "images": [
+            "/uploads/IMG-20261210-WA0026.jpg"
+          ]
         }
       ],
       "image": "/uploads/IMG-20261210-WA0026-1.jpg"
@@ -32,7 +34,8 @@
       "sizes": [
         {
           "en": "150 g",
-          "ar": "150 غ"
+          "ar": "150 غ",
+          "images": []
         }
       ],
       "description": "A calm lilac and cedar blend in a hand-finished glass vessel.",
@@ -52,7 +55,8 @@
       "sizes": [
         {
           "en": "100 g",
-          "ar": "100 غ"
+          "ar": "100 غ",
+          "images": []
         }
       ],
       "description": "Warm honeysuckle and vanilla bean, poured slowly for an even burn.",
@@ -73,7 +77,9 @@
         {
           "en": "50 ml",
           "ar": "٥٠ مللي",
-          "image": "/uploads/IMG-20261207-WA0016-1.jpg"
+          "images": [
+            "/uploads/IMG-20261207-WA0016-1.jpg"
+          ]
         }
       ],
       "description": "A deep, velvety eau de parfum for evenings out.",
@@ -96,12 +102,16 @@
         {
           "en": "30 ml",
           "ar": "30 مل",
-          "image": "/uploads/IMG-20261207-WA0016-2.jpg"
+          "images": [
+            "/uploads/IMG-20261207-WA0016-2.jpg"
+          ]
         },
         {
           "en": "50 ml",
           "ar": "50 مل",
-          "image": "/uploads/IMG-20261207-WA0018.jpg"
+          "images": [
+            "/uploads/IMG-20261207-WA0018.jpg"
+          ]
         }
       ],
       "description": "Soft and playful, with a creamy finish that lingers all day.",

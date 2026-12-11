@@ -60,9 +60,11 @@ content:
               - name: ar
                 label: "Size (Arabic)"
                 type: string
-              - name: image
-                label: "Image (for this size)"
+              - name: images
+                label: "Images for this size (shown as a carousel; the first is shown first)"
                 type: image
+                options:
+                  multiple: true
           - name: description
             label: "Description (English)"
             type: text
