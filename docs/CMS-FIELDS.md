@@ -15,14 +15,13 @@ Each item in the list is one product. The home page shows products in reverse or
 | `published` | Off hides the product everywhere, including its URL. | `getProducts()` in `src/lib/content.ts` |
 | `dateAdded` | Date the product was added. New products start with today. Not shown on the site at the moment. | `src/lib/content.ts` |
 | `new` | On shows a small "New" badge on the product card. New products start with it on; turn it off when the product is no longer new. | `Catalog.tsx` (badge text: `newBadge` in `src/lib/i18n.ts`) |
-| `soldOut` | On shows a "Sold out" badge on the product page, and disables the order button. Off by default. | `ProductDetail.tsx` (badge text: `soldOut` in `src/lib/i18n.ts`) |
 | `name` | English name on cards and the product page. | Shown in `Catalog.tsx` and `ProductDetail.tsx` |
 | `nameAr` | Arabic name, shown when the site is in Arabic. | Same as `name` |
 | `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
 | `categories` | Which categories the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
 | `price` | Shown on cards and the product page, with the currency from site settings. | `formatPrice()` in `src/lib/format.ts` |
 | `sizes` | Size buttons on the product page. Each size has an English and Arabic label, and an `image` field for that size. Each size has a `soldOut` switch: when the customer picks that size, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
-| `scents` | Optional scent buttons on the product page (English and Arabic label each). The customer may pick one or none; a picked scent is added to the WhatsApp order message. Leave empty to hide the buttons. Each scent has a `soldOut` switch that disables its button. | `ProductDetail.tsx` |
+| `scents` | Optional scent buttons on the product page (English and Arabic label each). The customer may pick one or none; a picked scent is added to the WhatsApp order message. Leave empty to hide the buttons. Each scent has a `soldOut` switch: when the customer picks that scent, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
 | `description` | English description on the product page. | `ProductDetail.tsx` |
 | `descriptionAr` | Arabic description. | `ProductDetail.tsx` |
 | `notes` | Scent notes, English. Shown in a box only when filled in. | `ProductDetail.tsx` |

@@ -37,8 +37,10 @@ export function ProductDetail({
   const gallery = sizeImages.length > 0 ? sizeImages : p.image ? [p.image] : [];
   const priceText = formatPrice(p.price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
-  // Ordering is off when the product, or the size shown, is sold out.
-  const soldOut = p.soldOut || p.sizes[sizeIdx]?.soldOut === true;
+  // Ordering is off when the picked size or scent is sold out.
+  const soldOut =
+    p.sizes[sizeIdx]?.soldOut === true ||
+    (scentIdx !== null && p.scents[scentIdx]?.soldOut === true);
 
   // Full product link for the WhatsApp message. Uses the website address from the CMS,
   // or the current site address when that is not set (empty on the server, so no mismatch).
@@ -132,10 +134,8 @@ export function ProductDetail({
                     key={label + i}
                     type="button"
                     aria-pressed={i === scentIdx}
-                    disabled={p.scents[i].soldOut}
-                    title={p.scents[i].soldOut ? t.soldOut : undefined}
                     onClick={() => setScentIdx(i === scentIdx ? null : i)}
-                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40 ${
+                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
                       i === scentIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"

@@ -10,7 +10,7 @@ import { pick, type Lang } from "./i18n";
 export type Size = { en: string; ar: string; images: string[]; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
-// soldOut: ticked in the CMS, the scent's button is disabled.
+// soldOut: ticked in the CMS, picking this scent shows "Sold out" and disables ordering.
 export type Scent = { en: string; ar: string; soldOut: boolean };
 
 export type Category = {
@@ -37,8 +37,6 @@ export type Product = {
   published: boolean;
   // Ticked in the CMS: shows a "New" badge on the product card.
   new: boolean;
-  // Ticked in the CMS: shows a "Sold out" badge and disables the order button.
-  soldOut: boolean;
   // yyyy-MM-dd, set in the CMS. Used by the "Newest first" sort.
   dateAdded: string;
 };
@@ -151,7 +149,6 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
     new: p.new === true,
-    soldOut: p.soldOut === true,
     dateAdded: s(p.dateAdded),
   };
 }
