@@ -8,7 +8,7 @@
       "nameAr": "زيت للجسم",
       "slug": "body-oil",
       "categories": [
-        "perfume"
+        "perfumes"
       ],
       "price": "150",
       "sizes": [
@@ -38,7 +38,7 @@
       "nameAr": "زيت مسك خام",
       "slug": "musk-oil",
       "categories": [
-        "perfume"
+        "perfumes"
       ],
       "price": "120",
       "sizes": [
@@ -81,7 +81,7 @@
       "nameAr": "زيت عطر خام",
       "slug": "perfume-oil",
       "categories": [
-        "perfume"
+        "perfumes"
       ],
       "price": "30-100",
       "sizes": [
