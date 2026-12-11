@@ -135,7 +135,7 @@
       "categories": [
         "perfumes"
       ],
-      "price": "30-100",
+      "price": "60",
       "sizes": [
         {
           "en": "3 ml",
@@ -230,7 +230,7 @@
       "categories": [
         "perfumes"
       ],
-      "price": "260-375",
+      "price": "260",
       "sizes": [
         {
           "en": "50 ml",
@@ -241,7 +241,7 @@
         {
           "en": "100 ml",
           "ar": "100 مل",
-          "price": "375",
+          "price": "450",
           "soldOut": false
         }
       ],
@@ -318,7 +318,7 @@
       "categories": [
         "perfumes"
       ],
-      "price": "100-180",
+      "price": "100",
       "sizes": [
         {
           "en": "15 ml",
