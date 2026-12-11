@@ -25,7 +25,7 @@ content:
             type: boolean
             default: true
           - name: dateAdded
-            label: "Date added (for the \"Newest first\" sort; new products start with today)"
+            label: "Date added (new products start with today)"
             type: date
             options:
               format: yyyy-MM-dd
