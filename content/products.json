@@ -20,7 +20,7 @@
           ]
         }
       ],
-      "image": "/uploads/IMG-20261210-WA0026-1.jpg"
+      "image": "/uploads/IMG-20261210-WA0026.jpg"
     },
     {
       "published": true,
@@ -36,8 +36,7 @@
       "sizes": [
         {
           "en": "150 g",
-          "ar": "150 غ",
-          "images": []
+          "ar": "150 غ"
         }
       ],
       "description": "A calm lilac and cedar blend in a hand-finished glass vessel.",
@@ -58,8 +57,7 @@
       "sizes": [
         {
           "en": "100 g",
-          "ar": "100 غ",
-          "images": []
+          "ar": "100 غ"
         }
       ],
       "description": "Warm honeysuckle and vanilla bean, poured slowly for an even burn.",
