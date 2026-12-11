@@ -7,7 +7,8 @@ import { pick, type Lang } from "./i18n";
 
 // A size's photos, shown as a carousel on the product page.
 // soldOut: ticked in the CMS, picking this size shows "Sold out" and disables ordering.
-export type Size = { en: string; ar: string; images: string[]; soldOut: boolean };
+// price: this size's price; 0 means use the product price.
+export type Size = { en: string; ar: string; price: number; images: string[]; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
 // soldOut: ticked in the CMS, picking this scent shows "Sold out" and disables ordering.
@@ -122,6 +123,7 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
         ar: s(z.ar),
         // `images` is the list; older entries saved a single `image`.
         images: (Array.isArray(z.images) ? z.images : [z.image]).map(s).filter(Boolean),
+        price: Number(z.price) || 0,
         soldOut: z.soldOut === true,
       }))
     : [];

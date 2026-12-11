@@ -65,6 +65,9 @@ content:
               - name: ar
                 label: "Size (Arabic)"
                 type: string
+              - name: price
+                label: "Price for this size (leave empty to use the product price)"
+                type: number
               - name: images
                 label: "Images for this size (shown as a carousel; the first is shown first)"
                 type: image

@@ -20,7 +20,7 @@ Each item in the list is one product. The home page shows products in reverse or
 | `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
 | `categories` | Which categories the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
 | `price` | Shown on cards and the product page, with the currency from site settings. | `formatPrice()` in `src/lib/format.ts` |
-| `sizes` | Size buttons on the product page. Each size has an English and Arabic label, and an `image` field for that size. Each size has a `soldOut` switch: when the customer picks that size, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
+| `sizes` | Size buttons on the product page. Each size has an English and Arabic label, a `price` (shown on the product page and in the WhatsApp message when that size is picked; empty uses the product `price`), and an `image` field for that size. Each size has a `soldOut` switch: when the customer picks that size, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
 | `scents` | Scent buttons on the product page (English and Arabic label each). The customer must pick one (the first is picked by default); the picked scent is added to the WhatsApp order message. Leave empty to hide the buttons. Each scent has a `soldOut` switch: when the customer picks that scent, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
 | `description` | English description on the product page. | `ProductDetail.tsx` |
 | `descriptionAr` | Arabic description. | `ProductDetail.tsx` |

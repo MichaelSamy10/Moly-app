@@ -35,7 +35,9 @@ export function ProductDetail({
   // The selected size's photos, or the product photo when that size has none.
   const sizeImages = p.sizes[sizeIdx]?.images ?? [];
   const gallery = sizeImages.length > 0 ? sizeImages : p.image ? [p.image] : [];
-  const priceText = formatPrice(p.price, currency, t.priceOnRequest);
+  // The picked size's price, or the product price when the size has none.
+  const price = p.sizes[sizeIdx]?.price || p.price;
+  const priceText = formatPrice(price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
   // Ordering is off when the picked size or scent is sold out.
   const soldOut =
