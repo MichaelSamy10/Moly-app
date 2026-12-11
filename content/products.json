@@ -33,6 +33,10 @@
           "en": "Musk",
           "ar": "مسك",
           "soldOut": false
+        },
+        {
+          "en": "Vanilla",
+          "soldOut": true
         }
       ],
       "image": "/uploads/IMG-20261210-WA0026.jpg"
