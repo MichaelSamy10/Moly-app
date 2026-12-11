@@ -2,7 +2,7 @@
   "products": [
     {
       "published": true,
-      "new": false,
+      "new": true,
       "dateAdded": "2026-12-10",
       "name": "Musk oil",
       "nameAr": "زيت المسك الخام",
