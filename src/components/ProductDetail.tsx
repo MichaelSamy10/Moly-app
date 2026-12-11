@@ -24,14 +24,14 @@ export function ProductDetail({
 }) {
   const { lang, t } = useApp();
   const [sizeIdx, setSizeIdx] = useState(0);
-  // No scent is picked until the customer taps one; tapping it again clears it.
-  const [scentIdx, setScentIdx] = useState<number | null>(null);
+  // When the product has scents, one is required; the first is picked by default.
+  const [scentIdx, setScentIdx] = useState(0);
 
   const name = pick(lang, p.name, p.nameAr);
   const sizes = p.sizes.map((s) => pick(lang, s.en, s.ar));
   const activeSize = sizes[sizeIdx] ?? "";
   const scents = p.scents.map((s) => pick(lang, s.en, s.ar));
-  const activeScent = scentIdx === null ? "" : (scents[scentIdx] ?? "");
+  const activeScent = scents[scentIdx] ?? "";
   // The selected size's photos, or the product photo when that size has none.
   const sizeImages = p.sizes[sizeIdx]?.images ?? [];
   const gallery = sizeImages.length > 0 ? sizeImages : p.image ? [p.image] : [];
@@ -40,7 +40,7 @@ export function ProductDetail({
   // Ordering is off when the picked size or scent is sold out.
   const soldOut =
     p.sizes[sizeIdx]?.soldOut === true ||
-    (scentIdx !== null && p.scents[scentIdx]?.soldOut === true);
+    p.scents[scentIdx]?.soldOut === true;
 
   // Full product link for the WhatsApp message. Uses the website address from the CMS,
   // or the current site address when that is not set (empty on the server, so no mismatch).
@@ -128,13 +128,14 @@ export function ProductDetail({
               <p className="mb-2.5 mt-0 text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
                 {t.scent}
               </p>
-              <div className="flex flex-wrap gap-2.5">
+              <div role="tablist" className="flex flex-wrap gap-2.5">
                 {scents.map((label, i) => (
                   <button
                     key={label + i}
                     type="button"
-                    aria-pressed={i === scentIdx}
-                    onClick={() => setScentIdx(i === scentIdx ? null : i)}
+                    role="tab"
+                    aria-selected={i === scentIdx}
+                    onClick={() => setScentIdx(i)}
                     className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
                       i === scentIdx
                         ? "bg-accent text-on-accent"
