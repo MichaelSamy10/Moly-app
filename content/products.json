@@ -195,6 +195,89 @@
       "description": "An elevated fragrance crafted for over 24-hour longevity, thoughtfully formulated to remain gentle and safe on sensitive skin for effortless all-day wear.",
       "descriptionAr": "عطر بتركيبة متطورة تمنحك ثباتًا يدوم لأكثر من 24 ساعة، مع مراعاة أعلى معايير الأمان واللطف على البشرة الحساسة لتجربة عطرية متوازنة ومريحة طوال اليوم.",
       "image": "/uploads/Perfume/IMG-20261211-WA0028.jpg"
+    },
+    {
+      "published": true,
+      "new": true,
+      "dateAdded": "2026-12-11",
+      "name": "Perfume",
+      "nameAr": "عطر",
+      "slug": "perfume-1",
+      "categories": [
+        "perfumes"
+      ],
+      "price": "100-190",
+      "sizes": [
+        {
+          "en": "15 ml",
+          "ar": "١٥ مل ",
+          "price": "100",
+          "soldOut": false
+        }
+      ],
+      "images": [
+        "/uploads/Perfume/IMG-20261211-WA0034.jpg",
+        "/uploads/Perfume/IMG-20261211-WA0029.jpg",
+        "/uploads/Perfume/IMG-20261211-WA0033.jpg",
+        "/uploads/Perfume/IMG-20261211-WA0035.jpg"
+      ],
+      "scents": [
+        {
+          "en": "Khamrah",
+          "soldOut": false
+        },
+        {
+          "en": "vanilla Powder",
+          "soldOut": false
+        },
+        {
+          "en": "coconut",
+          "soldOut": false
+        },
+        {
+          "en": "Scandal",
+          "soldOut": false
+        },
+        {
+          "en": "Roses Vanille",
+          "soldOut": false
+        },
+        {
+          "en": "Strawberry Pound Cake",
+          "soldOut": false
+        },
+        {
+          "en": "Yara Candy ",
+          "soldOut": false
+        },
+        {
+          "en": "Libre",
+          "soldOut": false
+        },
+        {
+          "en": "Kayali Vanilla 28 ",
+          "soldOut": false
+        },
+        {
+          "en": "Eternity Air",
+          "soldOut": false
+        },
+        {
+          "en": "Don",
+          "soldOut": false
+        },
+        {
+          "en": "Sauvage",
+          "soldOut": false
+        },
+        {
+          "en": "YSL",
+          "soldOut": false
+        }
+      ],
+      "description": "An elevated fragrance crafted for over 24-hour longevity, thoughtfully formulated to remain gentle and safe on sensitive skin for effortless all-day wear.",
+      "descriptionAr": "عطر بتركيبة متطورة تمنحك ثباتًا يدوم لأكثر من 24 ساعة، مع مراعاة أعلى معايير الأمان واللطف على البشرة الحساسة لتجربة عطرية متوازنة ومريحة طوال اليوم.",
+      "image": "/uploads/Perfume/IMG-20261211-WA0034.jpg"
     }
   ]
 }
