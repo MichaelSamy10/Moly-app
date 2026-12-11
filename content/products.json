@@ -14,7 +14,7 @@
       "sizes": [
         {
           "en": "30 ml",
-          "ar": "٣٠ مل",
+          "ar": "30 مل",
           "price": "150",
           "soldOut": false
         }
@@ -44,7 +44,7 @@
       "sizes": [
         {
           "en": "8 ml",
-          "ar": "٨ مل",
+          "ar": "8 مل",
           "soldOut": false
         }
       ],
@@ -130,13 +130,13 @@
       "sizes": [
         {
           "en": "50 ml",
-          "ar": "٥٠ مل",
+          "ar": "50 مل",
           "price": "260",
           "soldOut": false
         },
         {
           "en": "100 ml",
-          "ar": "١٠٠ مل",
+          "ar": "100 مل",
           "price": "375",
           "soldOut": false
         }
