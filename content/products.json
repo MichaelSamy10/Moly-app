@@ -3,6 +3,7 @@
     {
       "published": true,
       "new": false,
+      "soldOut": false,
       "dateAdded": "2026-12-10",
       "name": "Musk oil",
       "nameAr": "زيت المسك الخام",
@@ -17,13 +18,15 @@
           "ar": "8 مل",
           "images": [
             "/uploads/IMG-20261210-WA0026.jpg"
-          ]
+          ],
+          "soldOut": true
         }
       ],
       "scents": [
         {
           "en": "Musk",
-          "ar": "مسك"
+          "ar": "مسك",
+          "soldOut": false
         }
       ],
       "image": "/uploads/IMG-20261210-WA0026.jpg"
@@ -31,6 +34,7 @@
     {
       "published": true,
       "new": true,
+      "soldOut": false,
       "dateAdded": "2026-12-11",
       "name": "Body oil",
       "nameAr": "زيت للجسم",
@@ -47,7 +51,8 @@
             "/uploads/IMG-20261210-WA0017.jpg",
             "/uploads/IMG-20261210-WA0019-1.jpg",
             "/uploads/IMG-20261210-WA0020.jpg"
-          ]
+          ],
+          "soldOut": false
         }
       ],
       "description": "Body oil deeply moisturizes the skin, locks moisture inside it, and gives it a soft texture and a healthy glow, especially when applied right after showering on damp skin.",
