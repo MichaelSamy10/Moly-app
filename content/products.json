@@ -162,10 +162,62 @@
         "/uploads/IMG-20261211-WA0017.jpg",
         "/uploads/IMG-20261211-WA0014.jpg"
       ],
+      "scents": [
+        {
+          "en": "Khamrah",
+          "soldOut": false
+        },
+        {
+          "en": "vanilla Powder",
+          "soldOut": false
+        },
+        {
+          "en": "coconut",
+          "soldOut": false
+        },
+        {
+          "en": "Scandal",
+          "soldOut": false
+        },
+        {
+          "en": "Roses Vanille",
+          "soldOut": false
+        },
+        {
+          "en": "Strawberry Pound Cake",
+          "soldOut": false
+        },
+        {
+          "en": "Yara Candy ",
+          "soldOut": false
+        },
+        {
+          "en": "Libre",
+          "soldOut": false
+        },
+        {
+          "en": "Kayali Vanilla 28 ",
+          "soldOut": false
+        },
+        {
+          "en": "Eternity Air",
+          "soldOut": false
+        },
+        {
+          "en": "Don",
+          "soldOut": false
+        },
+        {
+          "en": "Sauvage",
+          "soldOut": false
+        },
+        {
+          "en": "YSL",
+          "soldOut": false
+        }
+      ],
       "description": "100% Pure Perfume Oil – Alcohol-Free, a concentrated formula offering long-lasting wear all day while staying gentle on your skin without dryness or irritation.\nFeatures: 100% pure oil, 0% alcohol, long-lasting scent with just one drop, and a convenient travel-friendly size.\nHow to Use: Apply a small drop to pulse points (wrists, behind the ears, neck) and let it blend with your body heat.",
       "descriptionAr": "زيت عطري خام 100% بدون كحول، تركيز نقي بثبات عالي يدوم طوال اليوم ولطيف على البشرة دون جفاف أو اسمرار.\nالمميزات: زيت خام 100%، 0% كحول، ثبات طويل بنقطة واحدة، حجم عملي مناسب للحقيبة.\nطريقة الاستخدام: ضعي قطرة على مناطق النبض (المعصمين، خلف الأذن، الرقبة) واتركيها تتفاعل مع حرارة جسمك.",
-      "notes": "Scents for women: Khamrah, vanilla Powder, coconut, Scandal, Roses Vanille, Strawberry Pound Cake, Yara Candy, Libre, Kayali Vanilla 28, Eternity Air, Don\n\nScents for men: Khamrah, Sauvage, YSL, Don",
-      "notesAr": "روائح للنساء: Khamrah, vanilla Powder, coconut, Scandal, Roses Vanille, Strawberry Pound Cake, Yara Candy, Libre, Kayali Vanilla 28, Eternity Air, Don\n\nروائح للرجال: Khamrah, Sauvage, YSL, Don",
       "image": "/uploads/IMG-20261211-WA0019.jpg"
     },
     {
