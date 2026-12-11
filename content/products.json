@@ -3,7 +3,6 @@
     {
       "published": true,
       "new": false,
-      "soldOut": true,
       "dateAdded": "2026-12-10",
       "name": "Musk oil",
       "nameAr": "زيت المسك الخام",
@@ -33,7 +32,7 @@
         {
           "en": "Musk",
           "ar": "مسك",
-          "soldOut": false
+          "soldOut": true
         }
       ],
       "image": "/uploads/IMG-20261210-WA0026.jpg"
@@ -41,7 +40,6 @@
     {
       "published": true,
       "new": true,
-      "soldOut": false,
       "dateAdded": "2026-12-11",
       "name": "Body oil",
       "nameAr": "زيت للجسم",
