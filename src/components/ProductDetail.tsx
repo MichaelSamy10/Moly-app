@@ -32,9 +32,8 @@ export function ProductDetail({
   const activeSize = sizes[sizeIdx] ?? "";
   const scents = p.scents.map((s) => pick(lang, s.en, s.ar));
   const activeScent = scents[scentIdx] ?? "";
-  // The selected size's photos, or the product photo when that size has none.
-  const sizeImages = p.sizes[sizeIdx]?.images ?? [];
-  const gallery = sizeImages.length > 0 ? sizeImages : p.image ? [p.image] : [];
+  // The product's photos, or the card photo when it has none. Size and scent don't change them.
+  const gallery = p.images.length > 0 ? p.images : p.image ? [p.image] : [];
   // The picked size's price, or the product price when the size has none.
   const price = p.sizes[sizeIdx]?.price || p.price;
   const priceText = formatPrice(price, currency, t.priceOnRequest);
@@ -74,13 +73,7 @@ export function ProductDetail({
       </Link>
       <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-10">
         <div>
-          {/* Keyed by size so picking another size starts at its first photo. */}
-          <ProductGallery
-            key={sizeIdx}
-            images={gallery}
-            alt={name}
-            label={`${t.shot} · ${activeSize}`}
-          />
+          <ProductGallery images={gallery} alt={name} label={t.shot} />
         </div>
 
         <div className="flex max-w-[480px] flex-col gap-[18px]">

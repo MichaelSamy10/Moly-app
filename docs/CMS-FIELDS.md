@@ -19,16 +19,16 @@ Each item in the list is one product. The home page shows products in reverse or
 | `nameAr` | Arabic name, shown when the site is in Arabic. | Same as `name` |
 | `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
 | `categories` | Which categories the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
-| `price` | Shown on cards and the product page, with the currency from site settings. | `formatPrice()` in `src/lib/format.ts` |
-| `sizes` | Size buttons on the product page. Each size has an English and Arabic label, a `price` (shown on the product page and in the WhatsApp message when that size is picked; empty uses the product `price`), and an `image` field for that size. Each size has a `soldOut` switch: when the customer picks that size, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
+| `price` | Shown on cards and the product page, with the currency from site settings. A number, or a range with a dash such as `120-150` (shown as "EGP 120.00 - 150.00"). | `formatPrice()` in `src/lib/format.ts` |
+| `sizes` | Size buttons on the product page. Each size has an English and Arabic label, a `price` (shown on the product page and in the WhatsApp message when that size is picked; empty uses the product `price`). Each size has a `soldOut` switch: when the customer picks that size, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
 | `scents` | Scent buttons on the product page (English and Arabic label each). The customer must pick one (the first is picked by default); the picked scent is added to the WhatsApp order message. Leave empty to hide the buttons. Each scent has a `soldOut` switch: when the customer picks that scent, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
 | `description` | English description on the product page. | `ProductDetail.tsx` |
 | `descriptionAr` | Arabic description. | `ProductDetail.tsx` |
 | `notes` | Scent notes, English. Shown in a box only when filled in. | `ProductDetail.tsx` |
 | `notesAr` | Scent notes, Arabic. | `ProductDetail.tsx` |
-| `image` | Card image of the product. Shown on the home page, and on the product page when no size is selected or the selected size has no image. | `ProductImage.tsx`, `ProductDetail.tsx` |
+| `image` | Card image of the product. Shown on the home page, and on the product page when the product has no `images`. | `ProductImage.tsx`, `ProductDetail.tsx` |
 
-Inside each size in `sizes`, the `images` field holds that size's photos (add as many as you like). When the customer picks the size, the product page shows them as a carousel, starting with the first; customers swipe or use the arrows and dots. Sizes without photos show the product `image`. The carousel is `src/components/ProductGallery.tsx`.
+The product's `images` field holds its photos (add as many as you like). The product page shows them as a carousel, starting with the first; customers swipe or use the arrows and dots. The photos stay the same whichever size or scent is picked. A product without photos shows its card `image`. The carousel is `src/components/ProductGallery.tsx`.
 | `orderUrl` | Custom link for the Order button. If empty, the button opens WhatsApp. | `ProductDetail.tsx` |
 
 ## Categories (`content/categories/*.json`)

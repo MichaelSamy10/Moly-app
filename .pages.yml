@@ -51,8 +51,8 @@ content:
               label: "{fields.label}"
               search: label
           - name: price
-            label: "Price"
-            type: number
+            label: "Price (a number, or a range with a dash, e.g. 120-150)"
+            type: string
             required: true
           - name: sizes
             label: "Sizes"
@@ -66,17 +66,17 @@ content:
                 label: "Size (Arabic)"
                 type: string
               - name: price
-                label: "Price for this size (leave empty to use the product price)"
-                type: number
-              - name: images
-                label: "Images for this size (shown as a carousel; the first is shown first)"
-                type: image
-                options:
-                  multiple: true
+                label: "Price for this size (a number or a range like 120-150; leave empty to use the product price)"
+                type: string
               - name: soldOut
                 label: "Sold out (when this size is picked, shows \"Sold out\" and disables the order button)"
                 type: boolean
                 default: false
+          - name: images
+            label: "Product images (shown as a carousel on the product page; the first is shown first)"
+            type: image
+            options:
+              multiple: true
           - name: scents
             label: "Scents (the customer must pick one; the first is picked by default. Leave empty to hide the scent buttons)"
             type: object

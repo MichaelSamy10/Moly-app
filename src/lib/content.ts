@@ -7,8 +7,8 @@ import { pick, type Lang } from "./i18n";
 
 // A size's photos, shown as a carousel on the product page.
 // soldOut: ticked in the CMS, picking this size shows "Sold out" and disables ordering.
-// price: this size's price; 0 means use the product price.
-export type Size = { en: string; ar: string; price: number; images: string[]; soldOut: boolean };
+// price: this size's price; empty means use the product price.
+export type Size = { en: string; ar: string; price: string; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
 // soldOut: ticked in the CMS, picking this scent shows "Sold out" and disables ordering.
@@ -25,8 +25,11 @@ export type Product = {
   name: string;
   nameAr: string;
   categories: string[];
-  price: number;
+  // Text so it can hold a range like "120-150".
+  price: string;
   sizes: Size[];
+  // Product page carousel; the same whichever size or scent is picked.
+  images: string[];
   // Optional: when empty, no scent buttons are shown.
   scents: Scent[];
   description: string;
@@ -114,16 +117,19 @@ export function categoryLabel(
   return pick(lang, c.label, c.labelAr);
 }
 
+// Prices were saved as numbers before they became text fields.
+function priceText(v: unknown): string {
+  return typeof v === "number" ? String(v) : typeof v === "string" ? v.trim() : "";
+}
+
 // The CMS drops empty fields when it saves, so fill in defaults and trim text here.
 function normalize(p: Partial<Product> & { category?: string }): Product {
   const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const sizes: Size[] = Array.isArray(p.sizes)
-    ? p.sizes.map((z: Partial<Size> & { image?: string }) => ({
+    ? p.sizes.map((z: Partial<Size>) => ({
         en: s(z.en),
         ar: s(z.ar),
-        // `images` is the list; older entries saved a single `image`.
-        images: (Array.isArray(z.images) ? z.images : [z.image]).map(s).filter(Boolean),
-        price: Number(z.price) || 0,
+        price: priceText(z.price),
         soldOut: z.soldOut === true,
       }))
     : [];
@@ -132,8 +138,9 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     name: s(p.name),
     nameAr: s(p.nameAr),
     categories: normalizeCategories(p),
-    price: Number(p.price) || 0,
+    price: priceText(p.price),
     sizes,
+    images: Array.isArray(p.images) ? p.images.map(s).filter(Boolean) : [],
     scents: Array.isArray(p.scents)
       ? p.scents
           .map((z: Partial<Scent>) => ({
@@ -158,7 +165,7 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
 // Newest first: the last product in the Pages CMS list shows first on the site,
 // so a product added at the bottom of the list appears at the top.
 export function getProducts(): Product[] {
-  return (productsFile.products as (Partial<Product> & { category?: string })[])
+  return (productsFile.products as unknown as (Partial<Product> & { category?: string })[])
     .map(normalize)
     .filter((p) => p.published && p.slug)
     .reverse();

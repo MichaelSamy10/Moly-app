@@ -16,13 +16,13 @@
           "en": "30 ml",
           "ar": "٣٠ مل",
           "price": 150,
-          "images": [
-            "/uploads/IMG-20261210-WA0017.jpg",
-            "/uploads/IMG-20261210-WA0019-1.jpg",
-            "/uploads/IMG-20261210-WA0020.jpg"
-          ],
           "soldOut": false
         }
+      ],
+      "images": [
+        "/uploads/IMG-20261210-WA0017.jpg",
+        "/uploads/IMG-20261210-WA0019-1.jpg",
+        "/uploads/IMG-20261210-WA0020.jpg"
       ],
       "scents": [
         {
@@ -100,12 +100,12 @@
         {
           "en": "8 ml",
           "ar": "٨ مل",
-          "images": [
-            "/uploads/IMG-20261210-WA0026.jpg",
-            "/uploads/IMG-20261211-WA0032.jpg"
-          ],
           "soldOut": false
         }
+      ],
+      "images": [
+        "/uploads/IMG-20261210-WA0026.jpg",
+        "/uploads/IMG-20261211-WA0032.jpg"
       ],
       "scents": [
         {
