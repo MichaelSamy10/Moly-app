@@ -2,7 +2,7 @@
   "products": [
     {
       "published": true,
-      "new": true,
+      "new": false,
       "dateAdded": "2026-12-11",
       "name": "Body oil ",
       "nameAr": "زيت للجسم",
@@ -87,7 +87,7 @@
     },
     {
       "published": true,
-      "new": true,
+      "new": false,
       "dateAdded": "2026-12-11",
       "name": "Musk oil",
       "nameAr": "زيت مسك خام",
