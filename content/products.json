@@ -135,6 +135,30 @@
       ],
       "price": 400,
       "image": "/uploads/FB_IMG_1796678958498.jpg"
+    },
+    {
+      "published": true,
+      "new": true,
+      "dateAdded": "2026-12-11",
+      "name": "Body oil",
+      "nameAr": "زيت للجسم",
+      "slug": "body-oil",
+      "categories": [
+        "oil perfumes"
+      ],
+      "price": 150,
+      "sizes": [
+        {
+          "en": "30 ml",
+          "ar": "٣٠ مل",
+          "images": [
+            "/uploads/IMG-20261210-WA0017.jpg",
+            "/uploads/IMG-20261210-WA0019-1.jpg",
+            "/uploads/IMG-20261210-WA0020.jpg"
+          ]
+        }
+      ],
+      "image": "/uploads/IMG-20261210-WA0019-1.jpg"
     }
   ]
 }
