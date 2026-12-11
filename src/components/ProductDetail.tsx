@@ -23,10 +23,7 @@ export function ProductDetail({
   whatsappNumber: string;
 }) {
   const { lang, t } = useApp();
-  // Start on the first size that is not sold out (or the first size when all are).
-  const [sizeIdx, setSizeIdx] = useState(() =>
-    Math.max(0, p.sizes.findIndex((s) => !s.soldOut)),
-  );
+  const [sizeIdx, setSizeIdx] = useState(0);
   // No scent is picked until the customer taps one; tapping it again clears it.
   const [scentIdx, setScentIdx] = useState<number | null>(null);
 
@@ -110,10 +107,8 @@ export function ProductDetail({
                     role="tab"
                     type="button"
                     aria-selected={i === sizeIdx}
-                    disabled={p.sizes[i].soldOut}
-                    title={p.sizes[i].soldOut ? t.soldOut : undefined}
                     onClick={() => setSizeIdx(i)}
-                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:line-through disabled:opacity-40 ${
+                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
                       i === sizeIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
@@ -140,7 +135,7 @@ export function ProductDetail({
                     disabled={p.scents[i].soldOut}
                     title={p.scents[i].soldOut ? t.soldOut : undefined}
                     onClick={() => setScentIdx(i === scentIdx ? null : i)}
-                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:line-through disabled:opacity-40 ${
+                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40 ${
                       i === scentIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"

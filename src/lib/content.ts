@@ -6,7 +6,7 @@ import contactFile from "../../content/contact.json";
 import { pick, type Lang } from "./i18n";
 
 // A size's photos, shown as a carousel on the product page.
-// soldOut: ticked in the CMS, the size's button is disabled.
+// soldOut: ticked in the CMS, picking this size shows "Sold out" and disables ordering.
 export type Size = { en: string; ar: string; images: string[]; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
@@ -151,8 +151,7 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
     new: p.new === true,
-    // Sold out when ticked, or when every size is sold out.
-    soldOut: p.soldOut === true || (sizes.length > 0 && sizes.every((z) => z.soldOut)),
+    soldOut: p.soldOut === true,
     dateAdded: s(p.dateAdded),
   };
 }

@@ -75,7 +75,7 @@ content:
                 options:
                   multiple: true
               - name: soldOut
-                label: "Sold out (this size's button is disabled)"
+                label: "Sold out (when this size is picked, shows \"Sold out\" and disables the order button)"
                 type: boolean
                 default: false
           - name: scents
