@@ -84,6 +84,49 @@
       "description": "Body oil deeply moisturizes the skin, locks moisture inside it, and gives it a soft texture and a healthy glow, especially when applied right after showering on damp skin.",
       "descriptionAr": "زيت الجسم يرطّب البشرة بعمق، يحبس الرطوبة داخل الجلد، ويمنحه ملمسًا ناعمًا ولمعانًا صحيًا، خاصة عند وضعه بعد الاستحمام مباشرة على بشرة ندية.",
       "image": "/uploads/IMG-20261210-WA0019-1.jpg"
+    },
+    {
+      "published": true,
+      "new": true,
+      "dateAdded": "2026-12-11",
+      "name": "Musk oil",
+      "nameAr": "زيت مسك خام",
+      "slug": "musk-oil",
+      "categories": [
+        "perfume"
+      ],
+      "price": 120,
+      "sizes": [
+        {
+          "en": "8 ml",
+          "ar": "٨ مل",
+          "images": [
+            "/uploads/IMG-20261210-WA0026.jpg",
+            "/uploads/IMG-20261211-WA0032.jpg"
+          ],
+          "soldOut": false
+        }
+      ],
+      "scents": [
+        {
+          "en": "Musk Pomegranate",
+          "ar": "Musk Pomegranate",
+          "soldOut": false
+        },
+        {
+          "en": "Musk candy",
+          "ar": "Musk candy",
+          "soldOut": false
+        },
+        {
+          "en": "Musk Powder",
+          "ar": "Musk Powder",
+          "soldOut": false
+        }
+      ],
+      "description": "100% Pure Perfume Oil – Alcohol-Free, a concentrated formula offering long-lasting wear all day while staying gentle on your skin without dryness or irritation.\nFeatures: 100% pure oil, 0% alcohol, long-lasting scent with just one drop, and a convenient travel-friendly size.\nHow to Use: Apply a small drop to pulse points (wrists, behind the ears, neck) and let it blend with your body heat.",
+      "descriptionAr": "زيت عطري خام 100% بدون كحول، تركيز نقي بثبات عالي يدوم طوال اليوم ولطيف على البشرة دون جفاف أو اسمرار.\nالمميزات: زيت خام 100%، 0% كحول، ثبات طويل بنقطة واحدة، حجم عملي مناسب للحقيبة.\nطريقة الاستخدام: ضعي قطرة على مناطق النبض (المعصمين، خلف الأذن، الرقبة) واتركيها تتفاعل مع حرارة جسمك.",
+      "image": "/uploads/IMG-20261210-WA0026.jpg"
     }
   ]
 }
