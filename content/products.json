@@ -214,12 +214,18 @@
       "categories": [
         "perfumes"
       ],
-      "price": "100-190",
+      "price": "100-180",
       "sizes": [
         {
           "en": "15 ml",
-          "ar": "١٥ مل ",
+          "ar": "15 مل ",
           "price": "100",
+          "soldOut": false
+        },
+        {
+          "en": "30 ml",
+          "ar": "30 مل",
+          "price": "180",
           "soldOut": false
         }
       ],
