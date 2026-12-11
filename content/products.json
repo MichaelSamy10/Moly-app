@@ -115,6 +115,59 @@
       "notes": "Scents for women: Khamrah, vanilla Powder, coconut, Scandal, Roses Vanille, Strawberry Pound Cake, Yara Candy, Libre, Kayali Vanilla 28, Eternity Air, Don\n\nScents for men: Khamrah, Sauvage, YSL, Don",
       "notesAr": "روائح للنساء: Khamrah, vanilla Powder, coconut, Scandal, Roses Vanille, Strawberry Pound Cake, Yara Candy, Libre, Kayali Vanilla 28, Eternity Air, Don\n\nروائح للرجال: Khamrah, Sauvage, YSL, Don",
       "image": "/uploads/IMG-20261211-WA0019.jpg"
+    },
+    {
+      "published": true,
+      "new": true,
+      "dateAdded": "2026-12-11",
+      "name": "Perfume",
+      "nameAr": "عطر",
+      "slug": "perfume",
+      "categories": [
+        "perfumes"
+      ],
+      "price": "260-375",
+      "sizes": [
+        {
+          "en": "50 ml",
+          "ar": "٥٠ مل",
+          "price": "260",
+          "soldOut": false
+        },
+        {
+          "en": "100 ml",
+          "ar": "١٠٠ مل",
+          "price": "375",
+          "soldOut": false
+        }
+      ],
+      "images": [
+        "/uploads/Perfume/IMG-20261211-WA0022.jpg",
+        "/uploads/Perfume/IMG-20261211-WA0015.jpg",
+        "/uploads/Perfume/IMG-20261211-WA0028.jpg",
+        "/uploads/Perfume/IMG-20261211-WA0026.jpg",
+        "/uploads/Perfume/IMG-20261211-WA0021.jpg"
+      ],
+      "scents": [
+        {
+          "en": "Khamrah",
+          "soldOut": false
+        },
+        {
+          "en": "Vanilla powder",
+          "soldOut": false
+        },
+        {
+          "en": "Coconut",
+          "soldOut": false
+        },
+        {
+          "soldOut": false
+        }
+      ],
+      "description": "An elevated fragrance crafted for over 24-hour longevity, thoughtfully formulated to remain gentle and safe on sensitive skin for effortless all-day wear.",
+      "descriptionAr": "عطر بتركيبة متطورة تمنحك ثباتًا يدوم لأكثر من 24 ساعة، مع مراعاة أعلى معايير الأمان واللطف على البشرة الحساسة لتجربة عطرية متوازنة ومريحة طوال اليوم.",
+      "image": "/uploads/Perfume/IMG-20261211-WA0028.jpg"
     }
   ]
 }
