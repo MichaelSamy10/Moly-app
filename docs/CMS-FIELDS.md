@@ -8,7 +8,7 @@ Editors change these in Pages CMS. The settings live in `.pages.yml`, and the va
 
 ## Products (`content/products.json`)
 
-Each item in the list is one product. The home page shows products in the same order as this list ("Featured"), so drag a product to the top to show it first.
+Each item in the list is one product. The home page shows products in reverse order of this list: the last product in the CMS shows first. A product you add at the bottom of the list appears at the top of the site. To move a product higher on the site, drag it lower in the CMS.
 
 | Field | What it does on the site | Change it in code |
 |---|---|---|

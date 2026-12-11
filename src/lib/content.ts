@@ -135,10 +135,13 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
   };
 }
 
+// Newest first: the last product in the Pages CMS list shows first on the site,
+// so a product added at the bottom of the list appears at the top.
 export function getProducts(): Product[] {
   return (productsFile.products as (Partial<Product> & { category?: string })[])
     .map(normalize)
-    .filter((p) => p.published && p.slug);
+    .filter((p) => p.published && p.slug)
+    .reverse();
 }
 
 export function getProduct(slug: string): Product | undefined {
