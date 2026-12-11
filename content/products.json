@@ -20,6 +20,13 @@
             "/uploads/IMG-20261210-WA0026.jpg"
           ],
           "soldOut": true
+        },
+        {
+          "en": "12 ml",
+          "images": [
+            "/uploads/IMG-20261210-WA0017.jpg"
+          ],
+          "soldOut": false
         }
       ],
       "scents": [
