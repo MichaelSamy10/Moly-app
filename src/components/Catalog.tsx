@@ -155,6 +155,11 @@ export function Catalog({
                     {t.newBadge}
                   </span>
                 )}
+                {p.soldOut && (
+                  <span className="absolute end-3 top-3 z-1 rounded-full bg-ink px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-bg shadow-sm">
+                    {t.soldOut}
+                  </span>
+                )}
               </div>
               <span className="text-xs font-semibold uppercase tracking-[.14em] text-accent">
                 {categoryLabel(p, categories, lang)}

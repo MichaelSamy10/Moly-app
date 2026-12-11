@@ -24,6 +24,10 @@ content:
             label: "New (shows a \"New\" badge on the product card)"
             type: boolean
             default: true
+          - name: soldOut
+            label: "Sold out (shows a \"Sold out\" badge and disables the order button)"
+            type: boolean
+            default: false
           - name: dateAdded
             label: "Date added (new products start with today)"
             type: date
@@ -70,6 +74,10 @@ content:
                 type: image
                 options:
                   multiple: true
+              - name: soldOut
+                label: "Sold out (this size's button is disabled)"
+                type: boolean
+                default: false
           - name: scents
             label: "Scents (optional; leave empty to hide the scent buttons)"
             type: object
@@ -81,6 +89,10 @@ content:
               - name: ar
                 label: "Scent (Arabic)"
                 type: string
+              - name: soldOut
+                label: "Sold out (this scent's button is disabled)"
+                type: boolean
+                default: false
           - name: description
             label: "Description (English)"
             type: text

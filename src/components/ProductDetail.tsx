@@ -23,7 +23,10 @@ export function ProductDetail({
   whatsappNumber: string;
 }) {
   const { lang, t } = useApp();
-  const [sizeIdx, setSizeIdx] = useState(0);
+  // Start on the first size that is not sold out (or the first size when all are).
+  const [sizeIdx, setSizeIdx] = useState(() =>
+    Math.max(0, p.sizes.findIndex((s) => !s.soldOut)),
+  );
   // No scent is picked until the customer taps one; tapping it again clears it.
   const [scentIdx, setScentIdx] = useState<number | null>(null);
 
@@ -37,6 +40,8 @@ export function ProductDetail({
   const gallery = sizeImages.length > 0 ? sizeImages : p.image ? [p.image] : [];
   const priceText = formatPrice(p.price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
+  // Ordering is off when the product, or the size shown, is sold out.
+  const soldOut = p.soldOut || p.sizes[sizeIdx]?.soldOut === true;
 
   // Full product link for the WhatsApp message. Uses the website address from the CMS,
   // or the current site address when that is not set (empty on the server, so no mismatch).
@@ -84,7 +89,14 @@ export function ProductDetail({
           <h1 className="m-0 font-serif text-[clamp(36px,5vw,52px)] font-semibold leading-[1.05]">
             {name}
           </h1>
-          <p className="m-0 text-[28px] font-medium">{priceText}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="m-0 text-[28px] font-medium">{priceText}</p>
+            {soldOut && (
+              <span className="rounded-full bg-ink px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-bg">
+                {t.soldOut}
+              </span>
+            )}
+          </div>
 
           {sizes.length > 0 && (
             <div>
@@ -98,8 +110,10 @@ export function ProductDetail({
                     role="tab"
                     type="button"
                     aria-selected={i === sizeIdx}
+                    disabled={p.sizes[i].soldOut}
+                    title={p.sizes[i].soldOut ? t.soldOut : undefined}
                     onClick={() => setSizeIdx(i)}
-                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
+                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:line-through disabled:opacity-40 ${
                       i === sizeIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
@@ -123,8 +137,10 @@ export function ProductDetail({
                     key={label + i}
                     type="button"
                     aria-pressed={i === scentIdx}
+                    disabled={p.scents[i].soldOut}
+                    title={p.scents[i].soldOut ? t.soldOut : undefined}
                     onClick={() => setScentIdx(i === scentIdx ? null : i)}
-                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
+                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:line-through disabled:opacity-40 ${
                       i === scentIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
@@ -141,15 +157,26 @@ export function ProductDetail({
             {pick(lang, p.description, p.descriptionAr)}
           </p>
 
-          <a
-            href={orderUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[52px] items-center justify-center gap-2.5 self-start rounded-full bg-btn px-7 text-base font-semibold text-on-btn no-underline hover:text-on-btn hover:brightness-105"
-          >
-            <FaWhatsapp className="text-xl" />
-            {t.order}
-          </a>
+          {soldOut ? (
+            <button
+              type="button"
+              disabled
+              className="inline-flex min-h-[52px] cursor-not-allowed items-center justify-center gap-2.5 self-start rounded-full border-0 bg-btn px-7 text-base font-semibold text-on-btn opacity-50"
+            >
+              <FaWhatsapp className="text-xl" />
+              {t.order}
+            </button>
+          ) : (
+            <a
+              href={orderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2.5 self-start rounded-full bg-btn px-7 text-base font-semibold text-on-btn no-underline hover:text-on-btn hover:brightness-105"
+            >
+              <FaWhatsapp className="text-xl" />
+              {t.order}
+            </a>
+          )}
 
           {notes && (
             <div className="rounded-[20px] bg-surface px-[22px] py-5">

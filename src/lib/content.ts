@@ -6,10 +6,12 @@ import contactFile from "../../content/contact.json";
 import { pick, type Lang } from "./i18n";
 
 // A size's photos, shown as a carousel on the product page.
-export type Size = { en: string; ar: string; images: string[] };
+// soldOut: ticked in the CMS, the size's button is disabled.
+export type Size = { en: string; ar: string; images: string[]; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
-export type Scent = { en: string; ar: string };
+// soldOut: ticked in the CMS, the scent's button is disabled.
+export type Scent = { en: string; ar: string; soldOut: boolean };
 
 export type Category = {
   slug: string;
@@ -35,6 +37,8 @@ export type Product = {
   published: boolean;
   // Ticked in the CMS: shows a "New" badge on the product card.
   new: boolean;
+  // Ticked in the CMS: shows a "Sold out" badge and disables the order button.
+  soldOut: boolean;
   // yyyy-MM-dd, set in the CMS. Used by the "Newest first" sort.
   dateAdded: string;
 };
@@ -114,23 +118,29 @@ export function categoryLabel(
 // The CMS drops empty fields when it saves, so fill in defaults and trim text here.
 function normalize(p: Partial<Product> & { category?: string }): Product {
   const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const sizes: Size[] = Array.isArray(p.sizes)
+    ? p.sizes.map((z: Partial<Size> & { image?: string }) => ({
+        en: s(z.en),
+        ar: s(z.ar),
+        // `images` is the list; older entries saved a single `image`.
+        images: (Array.isArray(z.images) ? z.images : [z.image]).map(s).filter(Boolean),
+        soldOut: z.soldOut === true,
+      }))
+    : [];
   return {
     slug: s(p.slug),
     name: s(p.name),
     nameAr: s(p.nameAr),
     categories: normalizeCategories(p),
     price: Number(p.price) || 0,
-    sizes: Array.isArray(p.sizes)
-      ? p.sizes.map((z: Partial<Size> & { image?: string }) => ({
-          en: s(z.en),
-          ar: s(z.ar),
-          // `images` is the list; older entries saved a single `image`.
-          images: (Array.isArray(z.images) ? z.images : [z.image]).map(s).filter(Boolean),
-        }))
-      : [],
+    sizes,
     scents: Array.isArray(p.scents)
       ? p.scents
-          .map((z: Partial<Scent>) => ({ en: s(z.en), ar: s(z.ar) }))
+          .map((z: Partial<Scent>) => ({
+            en: s(z.en),
+            ar: s(z.ar),
+            soldOut: z.soldOut === true,
+          }))
           .filter((z) => z.en || z.ar)
       : [],
     description: s(p.description),
@@ -141,6 +151,8 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
     new: p.new === true,
+    // Sold out when ticked, or when every size is sold out.
+    soldOut: p.soldOut === true || (sizes.length > 0 && sizes.every((z) => z.soldOut)),
     dateAdded: s(p.dateAdded),
   };
 }
