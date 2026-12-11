@@ -3,6 +3,7 @@
     {
       "published": true,
       "new": false,
+      "dateAdded": "2026-12-10",
       "name": "Musk oil",
       "nameAr": "زيت المسك الخام",
       "slug": "musk-oil",
@@ -24,6 +25,7 @@
     {
       "published": true,
       "new": false,
+      "dateAdded": "2026-12-07",
       "name": "Lilac Dream Candle",
       "nameAr": "شمعة حلم الليلك",
       "slug": "lilac-dream-candle",
@@ -45,6 +47,7 @@
     {
       "published": true,
       "new": false,
+      "dateAdded": "2026-12-07",
       "name": "Honey Bloom Candle",
       "nameAr": "شمعة زهرة العسل",
       "slug": "honey-bloom-candle",
@@ -66,6 +69,7 @@
     {
       "published": true,
       "new": false,
+      "dateAdded": "2026-12-07",
       "name": "Plum Noir Perfume",
       "nameAr": "عطر البرقوق الداكن",
       "slug": "plum-noir-perfume",
@@ -91,6 +95,7 @@
     {
       "published": true,
       "new": false,
+      "dateAdded": "2026-12-07",
       "name": "Berry Milk Perfume",
       "nameAr": "عطر حليب التوت",
       "slug": "berry-milk-perfume",
@@ -123,6 +128,7 @@
     {
       "published": true,
       "new": true,
+      "dateAdded": "2026-12-07",
       "name": "Giveaways",
       "nameAr": "هدايا",
       "slug": "giveaways",

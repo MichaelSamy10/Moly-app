@@ -30,6 +30,8 @@ export type Product = {
   published: boolean;
   // Ticked in the CMS: shows a "New" badge on the product card.
   new: boolean;
+  // yyyy-MM-dd, set in the CMS. Used by the "Newest first" sort.
+  dateAdded: string;
 };
 
 // Footer icon: links to the profile.
@@ -129,6 +131,7 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     orderUrl: s(p.orderUrl),
     published: p.published !== false,
     new: p.new === true,
+    dateAdded: s(p.dateAdded),
   };
 }
 

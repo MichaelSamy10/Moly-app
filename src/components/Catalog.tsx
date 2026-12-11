@@ -12,7 +12,8 @@ import { formatPrice } from "@/lib/format";
 
 // "All" or a category slug from content/categories.json.
 type Cat = string;
-type Sort = "name" | "asc" | "desc";
+// featured: the order products have in Pages CMS. newest: by "Date added", newest first.
+type Sort = "featured" | "newest";
 
 const field =
   "min-h-12 rounded-full border border-field bg-input px-3.5 text-[15px] text-ink";
@@ -33,18 +34,18 @@ export function Catalog({
   const { lang, t } = useApp();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("All");
-  const [sort, setSort] = useState<Sort>("name");
+  const [sort, setSort] = useState<Sort>("featured");
   const [titleLoaded, setTitleLoaded] = useState(false);
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const catMatch = (p: Product) =>
       cat === "All" || p.categories.includes(cat);
-    const nm = (p: Product) => pick(lang, p.name, p.nameAr);
+    // Sorting is stable, so products with the same date (or none) keep their CMS order.
     const sorters = {
-      name: (a: Product, b: Product) => nm(a).localeCompare(nm(b), lang),
-      asc: (a: Product, b: Product) => a.price - b.price,
-      desc: (a: Product, b: Product) => b.price - a.price,
+      featured: () => 0,
+      newest: (a: Product, b: Product) =>
+        (b.dateAdded || "").localeCompare(a.dateAdded || ""),
     };
     return products
       .filter(
@@ -61,7 +62,7 @@ export function Catalog({
   const clearAll = () => {
     setQ("");
     setCat("All");
-    setSort("name");
+    setSort("featured");
   };
   // Category buttons come from the categories folder, so a new category gets its own button automatically.
   const cats: [Cat, string][] = [
@@ -128,11 +129,15 @@ export function Catalog({
           </button>
         ))}
         <div className="h-0 basis-full" />
-        {/* <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t.sortLabel} className={field}>
-          <option value="name">{t.sortName}</option>
-          <option value="asc">{t.sortAsc}</option>
-          <option value="desc">{t.sortDesc}</option>
-        </select> */}
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as Sort)}
+          aria-label={t.sortLabel}
+          className={`${field} cursor-pointer`}
+        >
+          <option value="featured">{t.sortFeatured}</option>
+          <option value="newest">{t.sortNewest}</option>
+        </select>
         {/* <button
           type="button"
           onClick={clearAll}

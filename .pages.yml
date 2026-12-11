@@ -24,6 +24,11 @@ content:
             label: "New (shows a \"New\" badge on the product card)"
             type: boolean
             default: true
+          - name: dateAdded
+            label: "Date added (for the \"Newest first\" sort; new products start with today)"
+            type: date
+            options:
+              format: yyyy-MM-dd
           - name: name
             label: "Name (English)"
             type: string

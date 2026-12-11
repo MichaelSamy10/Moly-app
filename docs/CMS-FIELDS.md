@@ -8,11 +8,12 @@ Editors change these in Pages CMS. The settings live in `.pages.yml`, and the va
 
 ## Products (`content/products.json`)
 
-Each item in the list is one product.
+Each item in the list is one product. The home page shows products in the same order as this list ("Featured"), so drag a product to the top to show it first. Customers can switch to "Newest first", which sorts by `dateAdded`.
 
 | Field | What it does on the site | Change it in code |
 |---|---|---|
 | `published` | Off hides the product everywhere, including its URL. | `getProducts()` in `src/lib/content.ts` |
+| `dateAdded` | Date the product was added. New products start with today. Used by the "Newest first" sort on the home page; products with the same date keep their CMS order. | `Catalog.tsx` |
 | `new` | On shows a small "New" badge on the product card. New products start with it on; turn it off when the product is no longer new. | `Catalog.tsx` (badge text: `newBadge` in `src/lib/i18n.ts`) |
 | `name` | English name on cards and the product page. | Shown in `Catalog.tsx` and `ProductDetail.tsx` |
 | `nameAr` | Arabic name, shown when the site is in Arabic. | Same as `name` |
