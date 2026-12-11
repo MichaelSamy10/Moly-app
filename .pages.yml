@@ -100,10 +100,10 @@ content:
             type: text
           - name: notes
             label: "Scent notes (English)"
-            type: string
+            type: text
           - name: notesAr
             label: "Scent notes (Arabic)"
-            type: string
+            type: text
           - name: image
             label: "Card image of product (shown on the home page)"
             type: image

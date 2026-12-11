@@ -176,7 +176,7 @@ export function ProductDetail({
               <p className="mb-1.5 mt-0 text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
                 {t.notes}
               </p>
-              <p className="m-0 text-base leading-[1.5]">{notes}</p>
+              <p className="m-0 whitespace-pre-line text-base leading-[1.5]">{notes}</p>
             </div>
           )}
         </div>
