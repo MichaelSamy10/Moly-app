@@ -8,6 +8,9 @@ import { pick, type Lang } from "./i18n";
 // A size's photos, shown as a carousel on the product page.
 export type Size = { en: string; ar: string; images: string[] };
 
+// An optional scent the customer can pick on the product page.
+export type Scent = { en: string; ar: string };
+
 export type Category = {
   slug: string;
   label: string;
@@ -21,6 +24,8 @@ export type Product = {
   categories: string[];
   price: number;
   sizes: Size[];
+  // Optional: when empty, no scent buttons are shown.
+  scents: Scent[];
   description: string;
   descriptionAr: string;
   notes: string;
@@ -122,6 +127,11 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
           // `images` is the list; older entries saved a single `image`.
           images: (Array.isArray(z.images) ? z.images : [z.image]).map(s).filter(Boolean),
         }))
+      : [],
+    scents: Array.isArray(p.scents)
+      ? p.scents
+          .map((z: Partial<Scent>) => ({ en: s(z.en), ar: s(z.ar) }))
+          .filter((z) => z.en || z.ar)
       : [],
     description: s(p.description),
     descriptionAr: s(p.descriptionAr),

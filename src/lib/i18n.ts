@@ -15,6 +15,7 @@ export const T = {
     clearFilters: "Clear filters",
     back: "← Back to all products",
     size: "Size",
+    scent: "Scent (optional)",
     notes: "Scent notes",
     navHome: "Home",
     navAbout: "About",
@@ -38,8 +39,8 @@ export const T = {
     notFoundMsg: "The page you are looking for does not exist.",
     goHome: "Go to home",
     count: (n: number) => (n === 1 ? "1 product" : `${n} products`),
-    orderMsg: (n: string, sz: string, pr: string, u: string) =>
-      `Hello, I'd like to order: ${n} (${sz}, ${pr})\n${u}`,
+    orderMsg: (n: string, details: string[], u: string) =>
+      `Hello, I'd like to order: ${n} (${details.filter(Boolean).join(", ")})\n${u}`,
   },
   ar: {
     searchPh: "ابحث بالاسم أو الفئة",
@@ -60,6 +61,7 @@ export const T = {
     clearFilters: "مسح الفلاتر",
     back: "→ الرجوع لجميع المنتجات",
     size: "الحجم",
+    scent: "الرائحة (اختياري)",
     notes: "نوتات العطر",
     navHome: "الرئيسية",
     navAbout: "من نحن",
@@ -83,8 +85,8 @@ export const T = {
     notFoundMsg: "الصفحة التي تبحث عنها غير موجودة.",
     goHome: "الذهاب للرئيسية",
     count: (n: number) => (n === 1 ? "منتج واحد" : `${n} منتجات`),
-    orderMsg: (n: string, sz: string, pr: string, u: string) =>
-      `مرحباً، أود طلب: ${n} (${sz}، ${pr})\n${u}`,
+    orderMsg: (n: string, details: string[], u: string) =>
+      `مرحباً، أود طلب: ${n} (${details.filter(Boolean).join("، ")})\n${u}`,
   },
 } as const;
 

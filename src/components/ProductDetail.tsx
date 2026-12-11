@@ -24,10 +24,14 @@ export function ProductDetail({
 }) {
   const { lang, t } = useApp();
   const [sizeIdx, setSizeIdx] = useState(0);
+  // No scent is picked until the customer taps one; tapping it again clears it.
+  const [scentIdx, setScentIdx] = useState<number | null>(null);
 
   const name = pick(lang, p.name, p.nameAr);
   const sizes = p.sizes.map((s) => pick(lang, s.en, s.ar));
   const activeSize = sizes[sizeIdx] ?? "";
+  const scents = p.scents.map((s) => pick(lang, s.en, s.ar));
+  const activeScent = scentIdx === null ? "" : (scents[scentIdx] ?? "");
   // The selected size's photos, or the product photo when that size has none.
   const sizeImages = p.sizes[sizeIdx]?.images ?? [];
   const gallery = sizeImages.length > 0 ? sizeImages : p.image ? [p.image] : [];
@@ -45,7 +49,11 @@ export function ProductDetail({
   const productUrl = `${base}/products/${p.slug}`;
 
   // A custom link set in the CMS wins; otherwise build a WhatsApp message.
-  const message = t.orderMsg(name, activeSize, priceText, productUrl);
+  const message = t.orderMsg(
+    name,
+    [activeSize, activeScent, priceText],
+    productUrl,
+  );
   const orderUrl =
     p.orderUrl ||
     `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
@@ -93,6 +101,31 @@ export function ProductDetail({
                     onClick={() => setSizeIdx(i)}
                     className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
                       i === sizeIdx
+                        ? "bg-accent text-on-accent"
+                        : "bg-transparent text-accent"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {scents.length > 0 && (
+            <div>
+              <p className="mb-2.5 mt-0 text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
+                {t.scent}
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {scents.map((label, i) => (
+                  <button
+                    key={label + i}
+                    type="button"
+                    aria-pressed={i === scentIdx}
+                    onClick={() => setScentIdx(i === scentIdx ? null : i)}
+                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
+                      i === scentIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
                     }`}

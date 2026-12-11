@@ -70,6 +70,17 @@ content:
                 type: image
                 options:
                   multiple: true
+          - name: scents
+            label: "Scents (optional; leave empty to hide the scent buttons)"
+            type: object
+            list: true
+            fields:
+              - name: en
+                label: "Scent (English)"
+                type: string
+              - name: ar
+                label: "Scent (Arabic)"
+                type: string
           - name: description
             label: "Description (English)"
             type: text
