@@ -20,6 +20,12 @@
           ]
         }
       ],
+      "scents": [
+        {
+          "en": "Musk",
+          "ar": "مسك"
+        }
+      ],
       "image": "/uploads/IMG-20261210-WA0026.jpg"
     },
     {
