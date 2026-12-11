@@ -110,13 +110,14 @@ export function ProductDetail({
                     type="button"
                     aria-selected={i === sizeIdx}
                     onClick={() => setSizeIdx(i)}
-                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
+                    className={`relative min-h-12 cursor-pointer overflow-hidden rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
                       i === sizeIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
-                    }`}
+                    } ${p.sizes[i].soldOut ? "opacity-60" : ""}`}
                   >
                     {label}
+                    {p.sizes[i].soldOut && <SoldOutLine label={t.soldOut} />}
                   </button>
                 ))}
               </div>
@@ -136,13 +137,14 @@ export function ProductDetail({
                     role="tab"
                     aria-selected={i === scentIdx}
                     onClick={() => setScentIdx(i)}
-                    className={`min-h-12 cursor-pointer rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
+                    className={`relative min-h-12 cursor-pointer overflow-hidden rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
                       i === scentIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
-                    }`}
+                    } ${p.scents[i].soldOut ? "opacity-60" : ""}`}
                   >
                     {label}
+                    {p.scents[i].soldOut && <SoldOutLine label={t.soldOut} />}
                   </button>
                 ))}
               </div>
@@ -185,5 +187,18 @@ export function ProductDetail({
         </div>
       </div>
     </main>
+  );
+}
+
+// Diagonal line across a sold-out size or scent button. The button can still be tapped.
+function SoldOutLine({ label }: { label: string }) {
+  return (
+    <>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top_right,transparent_calc(50%-0.75px),currentColor_50%,transparent_calc(50%+0.75px))]"
+      />
+      <span className="sr-only">{`, ${label}`}</span>
+    </>
   );
 }
