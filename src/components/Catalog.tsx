@@ -36,15 +36,14 @@ export function Catalog({
     const catMatch = (p: Product) =>
       cat === "All" || p.categories.includes(cat);
     // Products come in reverse Pages CMS order (see getProducts).
-    return products
-      .filter(
-        (p) =>
-          catMatch(p) &&
-          (!needle ||
-            `${p.name} ${p.nameAr} ${p.categories.map((c) => categoryLabel({ ...p, categories: [c] }, categories, lang)).join(" ")}`
-              .toLowerCase()
-              .includes(needle)),
-      );
+    return products.filter(
+      (p) =>
+        catMatch(p) &&
+        (!needle ||
+          `${p.name} ${p.nameAr} ${p.categories.map((c) => categoryLabel({ ...p, categories: [c] }, categories, lang)).join(" ")}`
+            .toLowerCase()
+            .includes(needle)),
+    );
   }, [products, categories, q, cat, lang]);
 
   const clearAll = () => {

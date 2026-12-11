@@ -5,11 +5,13 @@ import { pick } from "@/lib/i18n";
 import { useApp } from "./Providers";
 import { SocialIcon } from "./SocialIcon";
 
-export function Footer({ socials }: { socials: Social[] }) {
+export function Footer({ socials, year }: { socials: Social[]; year: number }) {
   const { lang, t } = useApp();
   return (
     <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line px-8 py-6 text-center text-sm text-muted max-md:px-5">
-      <p className="m-0">© 2026 ·{t.rights}</p>
+      <p className="m-0">
+        © {year} Moly by Tina - {t.rights}
+      </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         {socials.map((s) => (
           <a

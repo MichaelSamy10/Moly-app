@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { Cormorant_Garamond, DM_Sans, Noto_Naskh_Arabic, Tajawal } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -20,7 +21,15 @@ export const metadata: Metadata = {
 // Applies the saved theme/language before first paint to avoid a flash.
 const initScript = `try{var d=document.documentElement;if(localStorage.getItem('moly-theme')==='dark')d.dataset.theme='dark';if(localStorage.getItem('moly-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Cached so the year can be part of the prerendered HTML; it refreshes when the cache revalidates.
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const year = await getCurrentYear();
   return (
     <html
       lang="en"
@@ -34,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <Header siteName={site.siteName} logo={site.logo} />
           <div className="flex-1">{children}</div>
-          <Footer socials={site.socials} />
+          <Footer socials={site.socials} year={year} />
         </Providers>
       </body>
     </html>
