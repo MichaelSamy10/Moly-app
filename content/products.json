@@ -412,6 +412,22 @@
         "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
       ],
       "image": "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
+    },
+    {
+      "published": true,
+      "new": true,
+      "dateAdded": "2026-12-12",
+      "name": "Customized giveaways",
+      "nameAr": "هدايا مخصصة",
+      "slug": "customized-giveaways",
+      "categories": [
+        "giveaways"
+      ],
+      "images": [
+        "/uploads/Giveaways/Custom giveaways/IMG-20261212-WA0020.jpg",
+        "/uploads/Giveaways/Custom giveaways/IMG-20261212-WA0019.jpg"
+      ],
+      "image": "/uploads/Giveaways/Custom giveaways/IMG-20261212-WA0020.jpg"
     }
   ]
 }
