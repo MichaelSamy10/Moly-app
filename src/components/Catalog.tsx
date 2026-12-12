@@ -70,14 +70,14 @@ export function Catalog({
   }
 
   return (
-    <main className="mx-auto max-w-[1200px] px-6 pb-20 pt-10">
+    <main className="mx-auto max-w-[1200px] px-6 pb-20">
       <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
         <h1 className="m-0 min-w-0 flex-[1_1_320px] font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]">
           {titleOk ? (
-            <span className="relative inline-block max-w-full">
-              {!titleLoaded && (
-                <Skeleton className="h-[clamp(56px,8vw,96px)] w-[min(420px,80vw)]" />
-              )}
+            <span
+              className={`relative inline-block max-w-full ${titleLoaded ? "" : "h-40 min-w-40"}`}
+            >
+              {!titleLoaded && <Skeleton className="absolute inset-0" />}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 ref={markIfCached(setTitleLoaded, () => setTitleOk(false))}
@@ -97,7 +97,7 @@ export function Catalog({
         <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
       </div>
 
-      <div className="my-7 mb-9 flex flex-wrap items-center gap-3">
+      <div className="mb-9 flex flex-wrap items-center gap-3">
         <input
           type="search"
           value={q}
