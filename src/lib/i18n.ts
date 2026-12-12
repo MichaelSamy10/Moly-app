@@ -63,7 +63,7 @@ export const T = {
     back: "→ الرجوع لجميع المنتجات",
     size: "الحجم",
     scent: "الرائحة",
-    notes: "نوتات العطر",
+    notes: "ملاحظات للعطر",
     navHome: "الرئيسية",
     navAbout: "من نحن",
     navContact: "تواصل معنا",
