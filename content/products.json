@@ -396,6 +396,22 @@
       "description": "An elevated fragrance crafted for over 24-hour longevity, thoughtfully formulated to remain gentle and safe on sensitive skin for effortless all-day wear.",
       "descriptionAr": "عطر بتركيبة متطورة تمنحك ثباتًا يدوم لأكثر من 24 ساعة، مع مراعاة أعلى معايير الأمان واللطف على البشرة الحساسة لتجربة عطرية متوازنة ومريحة طوال اليوم.",
       "image": "/uploads/Perfume/IMG-20261211-WA0034.jpg"
+    },
+    {
+      "published": true,
+      "new": true,
+      "dateAdded": "2026-12-12",
+      "name": "Giveaways baby heaven (baptism)",
+      "slug": "giveaways-baby-heaven",
+      "categories": [
+        "giveaways"
+      ],
+      "images": [
+        "/uploads/Giveaways/IMG-20261212-WA0015.jpg",
+        "/uploads/Giveaways/IMG-20261212-WA0016.jpg",
+        "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
+      ],
+      "image": "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
     }
   ]
 }
