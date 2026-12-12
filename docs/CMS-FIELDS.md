@@ -14,7 +14,7 @@ Each product is one file, and each category is a folder named after the category
 
 To move a product to another category: Pages CMS can't move a file between folders, so create the product again in the other folder and delete the old one, or move the file on GitHub (for example rename `content/products/perfumes/body-oil.json` to `content/products/candles/body-oil.json`).
 
-The home page shows the newest products first, by `dateAdded`. Products with the same date are sorted by name. Create a new product inside its category folder: a product saved outside any folder only shows under "All".
+The site shows products in the same order as the Products list in Pages CMS: newest first by `dateAdded`, and products with the same date in file-name order. To move a product higher, give it a later `dateAdded`. Create a new product inside its category folder: a product saved outside any folder only shows under "All".
 
 | Field | What it does on the site | Change it in code |
 |---|---|---|

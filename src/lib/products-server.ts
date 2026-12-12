@@ -36,18 +36,20 @@ function readProduct(file: string): Product {
   return normalize(data, category);
 }
 
-// Every published product, newest first by "Date added". Products added on the
-// same day are sorted by name.
+// Every published product in the same order as the Products list in Pages CMS:
+// newest first by "Date added", and products added on the same day in file-name
+// order (the order Pages CMS keeps them in).
 export function getProducts(): Product[] {
   if (!fs.existsSync(PRODUCTS_DIR)) return [];
   return jsonFiles(PRODUCTS_DIR)
-    .map(readProduct)
-    .filter((p) => p.published && p.slug)
+    .map((file) => ({ file: path.relative(PRODUCTS_DIR, file), product: readProduct(file) }))
+    .filter(({ product: p }) => p.published && p.slug)
     .sort(
       (a, b) =>
-        (b.dateAdded || "").localeCompare(a.dateAdded || "") ||
-        a.name.localeCompare(b.name),
-    );
+        (b.product.dateAdded || "").localeCompare(a.product.dateAdded || "") ||
+        (a.file < b.file ? -1 : a.file > b.file ? 1 : 0),
+    )
+    .map(({ product }) => product);
 }
 
 export function getProduct(slug: string): Product | undefined {
