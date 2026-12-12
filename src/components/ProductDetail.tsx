@@ -24,24 +24,35 @@ export function ProductDetail({
 }) {
   const { lang, t } = useApp();
   const [sizeIdx, setSizeIdx] = useState(0);
-  // When the product has scents, one is required; the first is picked by default.
-  const [scentIdx, setScentIdx] = useState(0);
+  // The customer can pick several scents; at least one stays picked (the first by default).
+  const [scentIdxs, setScentIdxs] = useState<number[]>([0]);
+  const toggleScent = (i: number) =>
+    setScentIdxs((cur) =>
+      cur.includes(i)
+        ? cur.length > 1
+          ? cur.filter((x) => x !== i)
+          : cur
+        : [...cur, i].sort((a, b) => a - b),
+    );
 
   const name = pick(lang, p.name, p.nameAr);
   const sizes = p.sizes.map((s) => pick(lang, s.en, s.ar));
   const activeSize = sizes[sizeIdx] ?? "";
   const scents = p.scents.map((s) => pick(lang, s.en, s.ar));
-  const activeScent = scents[scentIdx] ?? "";
+  const activeScent = scentIdxs
+    .map((i) => scents[i])
+    .filter(Boolean)
+    .join(" + ");
   // The product's photos, or the card photo when it has none. Size and scent don't change them.
   const gallery = p.images.length > 0 ? p.images : p.image ? [p.image] : [];
   // The picked size's price, or the product price when the size has none.
   const price = p.sizes[sizeIdx]?.price || p.price;
   const priceText = formatPrice(price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
-  // Ordering is off when the picked size or scent is sold out.
+  // Ordering is off when the picked size or any picked scent is sold out.
   const soldOut =
     p.sizes[sizeIdx]?.soldOut === true ||
-    p.scents[scentIdx]?.soldOut === true;
+    scentIdxs.some((i) => p.scents[i]?.soldOut === true);
 
   // Full product link for the WhatsApp message. Uses the website address from the CMS,
   // or the current site address when that is not set (empty on the server, so no mismatch).
@@ -124,16 +135,15 @@ export function ProductDetail({
               <p className="mb-2.5 mt-0 text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
                 {t.scent}
               </p>
-              <div role="tablist" className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2.5">
                 {scents.map((label, i) => (
                   <button
                     key={label + i}
                     type="button"
-                    role="tab"
-                    aria-selected={i === scentIdx}
-                    onClick={() => setScentIdx(i)}
+                    aria-pressed={scentIdxs.includes(i)}
+                    onClick={() => toggleScent(i)}
                     className={`relative min-h-12 cursor-pointer overflow-hidden rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
-                      i === scentIdx
+                      scentIdxs.includes(i)
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
                     } ${p.scents[i].soldOut ? "opacity-60" : ""}`}

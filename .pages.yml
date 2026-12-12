@@ -78,7 +78,7 @@ content:
             options:
               multiple: true
           - name: scents
-            label: "Scents (the customer must pick one; the first is picked by default. Leave empty to hide the scent buttons)"
+            label: "Scents (the customer picks one or more; the first is picked by default. Leave empty to hide the scent buttons)"
             type: object
             list: true
             fields:
