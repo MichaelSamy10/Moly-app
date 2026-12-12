@@ -401,22 +401,6 @@
       "published": true,
       "new": false,
       "dateAdded": "2026-12-12",
-      "name": "Baby Heaven’s Baptism Giveaways",
-      "slug": "giveaways-baby-heaven",
-      "categories": [
-        "giveaways"
-      ],
-      "images": [
-        "/uploads/Giveaways/IMG-20261212-WA0015.jpg",
-        "/uploads/Giveaways/IMG-20261212-WA0016.jpg",
-        "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
-      ],
-      "image": "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
-    },
-    {
-      "published": true,
-      "new": false,
-      "dateAdded": "2026-12-12",
       "name": "Customized giveaways",
       "nameAr": "هدايا مخصصة",
       "slug": "customized-giveaways",
@@ -444,6 +428,22 @@
         "/uploads/Giveaways/Back to school/IMG-20261212-WA0028.jpg"
       ],
       "image": "/uploads/Giveaways/Back to school/IMG-20261212-WA0025.jpg"
+    },
+    {
+      "published": true,
+      "new": false,
+      "dateAdded": "2026-12-12",
+      "name": "Baby Heaven’s Baptism Giveaways",
+      "slug": "giveaways-baby-heaven",
+      "categories": [
+        "giveaways"
+      ],
+      "images": [
+        "/uploads/Giveaways/IMG-20261212-WA0015.jpg",
+        "/uploads/Giveaways/IMG-20261212-WA0016.jpg",
+        "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
+      ],
+      "image": "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
     },
     {
       "published": true,
