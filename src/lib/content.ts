@@ -25,7 +25,7 @@ export type Product = {
   name: string;
   nameAr: string;
   categories: string[];
-  // Text so it can hold a range like "120-150".
+  // Optional. Text so it can hold a range like "120-150"; empty when not set.
   price: string;
   sizes: Size[];
   // Product page carousel; the same whichever size or scent is picked.
@@ -169,6 +169,24 @@ export function getProducts(): Product[] {
     .map(normalize)
     .filter((p) => p.published && p.slug)
     .reverse();
+}
+
+// Price shown on the product card. The product price when set; otherwise the
+// lowest to highest size price ("120-150"); empty when neither is set.
+export function cardPrice(p: Product): string {
+  if (p.price) return p.price;
+  const nums = p.sizes
+    .flatMap((z) => z.price.split(/[-–]/))
+    .map((x) => Number(x.trim().replace(/,/g, "")))
+    .filter((n) => isPrice(n));
+  if (nums.length === 0) return "";
+  const lo = Math.min(...nums);
+  const hi = Math.max(...nums);
+  return lo === hi ? String(lo) : `${lo}-${hi}`;
+}
+
+function isPrice(n: number) {
+  return Number.isFinite(n) && n > 0;
 }
 
 export function getProduct(slug: string): Product | undefined {

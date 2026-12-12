@@ -51,9 +51,8 @@ content:
               label: "{fields.label}"
               search: label
           - name: price
-            label: "Price (a number, or a range with a dash, e.g. 120-150)"
+            label: "Price (optional: a number, or a range with a dash, e.g. 120-150. Leave empty to use the size prices, or show \"Price on request\")"
             type: string
-            required: true
           - name: sizes
             label: "Sizes"
             type: object

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/content";
-import { categoryLabel } from "@/lib/content";
+import { cardPrice, categoryLabel } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
@@ -170,7 +170,7 @@ export function Catalog({
                 {name}
               </span>
               <span className="text-base font-medium text-ink">
-                {formatPrice(p.price, currency, t.priceOnRequest)}
+                {formatPrice(cardPrice(p), currency, t.priceOnRequest)}
               </span>
             </Link>
           );
