@@ -13,7 +13,7 @@ export function Header({ siteName, logo }: { siteName: string; logo: string }) {
   const { lang, theme, t, toggleLang, toggleTheme } = useApp();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [logoOk, setLogoOk] = useState(true);
+  const [logoOk, setLogoOk] = useState(Boolean(logo));
   const [logoLoaded, setLogoLoaded] = useState(false);
 
   const items = [
@@ -31,7 +31,7 @@ export function Header({ siteName, logo }: { siteName: string; logo: string }) {
             {!logoLoaded && <Skeleton className="absolute inset-0" />}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              ref={markIfCached(setLogoLoaded)}
+              ref={markIfCached(setLogoLoaded, () => setLogoOk(false))}
               src={logo}
               alt={siteName}
               className={`block h-14 w-auto transition-opacity duration-300 ${logoLoaded ? "opacity-100" : "opacity-0"}`}

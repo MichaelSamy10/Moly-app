@@ -30,6 +30,8 @@ export function Catalog({
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("All");
   const [titleLoaded, setTitleLoaded] = useState(false);
+  // When the title image is missing or fails to load, show the site name instead.
+  const [titleOk, setTitleOk] = useState(Boolean(titleImage));
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -71,21 +73,26 @@ export function Catalog({
     <main className="mx-auto max-w-[1200px] px-6 pb-20 pt-10">
       <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
         <h1 className="m-0 min-w-0 flex-[1_1_320px] font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]">
-          <span className="relative inline-block max-w-full">
-            {!titleLoaded && (
-              <Skeleton className="h-[clamp(56px,8vw,96px)] w-[min(420px,80vw)]" />
-            )}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              ref={markIfCached(setTitleLoaded)}
-              src={titleImage}
-              alt={siteName}
-              onLoad={() => setTitleLoaded(true)}
-              className={`block max-h-40 w-auto max-w-full object-contain transition-opacity duration-300 ${
-                titleLoaded ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          </span>
+          {titleOk ? (
+            <span className="relative inline-block max-w-full">
+              {!titleLoaded && (
+                <Skeleton className="h-[clamp(56px,8vw,96px)] w-[min(420px,80vw)]" />
+              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                ref={markIfCached(setTitleLoaded, () => setTitleOk(false))}
+                src={titleImage}
+                alt={siteName}
+                onLoad={() => setTitleLoaded(true)}
+                onError={() => setTitleOk(false)}
+                className={`block max-h-40 w-auto max-w-full object-contain transition-opacity duration-300 ${
+                  titleLoaded ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            </span>
+          ) : (
+            siteName.split(" ")[0]
+          )}
         </h1>
         <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
       </div>

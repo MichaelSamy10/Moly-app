@@ -10,8 +10,14 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 // Ref callback for a CMS image. If the image finished loading before React
 // attached its onLoad handler (for example from the browser cache), mark it loaded.
-export function markIfCached(setLoaded: (v: boolean) => void) {
+// If it already failed and `setFailed` is given, mark it failed.
+export function markIfCached(
+  setLoaded: (v: boolean) => void,
+  setFailed?: () => void,
+) {
   return (el: HTMLImageElement | null) => {
-    if (el?.complete && el.naturalWidth > 0) setLoaded(true);
+    if (!el?.complete) return;
+    if (el.naturalWidth > 0) setLoaded(true);
+    else setFailed?.();
   };
 }
