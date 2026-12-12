@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/ProductDetail";
-import { getProduct, getProducts, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import { getProduct, getProducts } from "@/lib/products-server";
 import { getCategories } from "@/lib/categories-server";
 
 export function generateStaticParams() {

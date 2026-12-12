@@ -7,9 +7,6 @@
       "name": "Body oil ",
       "nameAr": "زيت للجسم",
       "slug": "body-oil",
-      "categories": [
-        "perfumes"
-      ],
       "price": "150",
       "sizes": [
         {
@@ -89,9 +86,6 @@
       "name": "Musk oil",
       "nameAr": "زيت مسك خام",
       "slug": "musk-oil",
-      "categories": [
-        "perfumes"
-      ],
       "price": "120",
       "sizes": [
         {
@@ -132,9 +126,6 @@
       "name": "Perfume oil",
       "nameAr": "زيت عطر خام",
       "slug": "perfume-oil",
-      "categories": [
-        "perfumes"
-      ],
       "price": "60",
       "sizes": [
         {
@@ -227,9 +218,6 @@
       "name": "Perfume",
       "nameAr": "عطر",
       "slug": "perfume",
-      "categories": [
-        "perfumes"
-      ],
       "price": "260",
       "sizes": [
         {
@@ -315,9 +303,6 @@
       "name": "Small Perfume",
       "nameAr": "عطر صغير",
       "slug": "perfume-1",
-      "categories": [
-        "perfumes"
-      ],
       "price": "100",
       "sizes": [
         {
@@ -396,72 +381,6 @@
       "description": "An elevated fragrance crafted for over 24-hour longevity, thoughtfully formulated to remain gentle and safe on sensitive skin for effortless all-day wear.",
       "descriptionAr": "عطر بتركيبة متطورة تمنحك ثباتًا يدوم لأكثر من 24 ساعة، مع مراعاة أعلى معايير الأمان واللطف على البشرة الحساسة لتجربة عطرية متوازنة ومريحة طوال اليوم.",
       "image": "/uploads/Perfume/IMG-20261211-WA0034.jpg"
-    },
-    {
-      "published": true,
-      "new": false,
-      "dateAdded": "2026-12-12",
-      "name": "Customized giveaways",
-      "nameAr": "هدايا مخصصة",
-      "slug": "customized-giveaways",
-      "categories": [
-        "giveaways"
-      ],
-      "images": [
-        "/uploads/Giveaways/Custom giveaways/IMG-20261212-WA0020.jpg",
-        "/uploads/Giveaways/Custom giveaways/IMG-20261212-WA0019.jpg"
-      ],
-      "image": "/uploads/Giveaways/Custom giveaways/IMG-20261212-WA0020.jpg"
-    },
-    {
-      "published": true,
-      "new": false,
-      "dateAdded": "2026-12-12",
-      "name": "Back to school",
-      "slug": "backToSchool",
-      "categories": [
-        "giveaways"
-      ],
-      "images": [
-        "/uploads/Giveaways/Back to school/IMG-20261212-WA0025.jpg",
-        "/uploads/Giveaways/Back to school/IMG-20261212-WA0027.jpg",
-        "/uploads/Giveaways/Back to school/IMG-20261212-WA0028.jpg"
-      ],
-      "image": "/uploads/Giveaways/Back to school/IMG-20261212-WA0025.jpg"
-    },
-    {
-      "published": true,
-      "new": false,
-      "dateAdded": "2026-12-12",
-      "name": "Baby Heaven’s Baptism Giveaways",
-      "slug": "giveaways-baby-heaven",
-      "categories": [
-        "giveaways"
-      ],
-      "images": [
-        "/uploads/Giveaways/IMG-20261212-WA0015.jpg",
-        "/uploads/Giveaways/IMG-20261212-WA0016.jpg",
-        "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
-      ],
-      "image": "/uploads/Giveaways/IMG-20261212-WA0017.jpg"
-    },
-    {
-      "published": true,
-      "new": false,
-      "dateAdded": "2026-12-12",
-      "name": "Mayan's Baby Shower Giveaways",
-      "slug": "giveaways-baby-mayan",
-      "categories": [
-        "giveaways"
-      ],
-      "images": [
-        "/uploads/Giveaways/Baby mayan/IMG-20261212-WA0033.jpg",
-        "/uploads/Giveaways/Baby mayan/IMG-20261212-WA0035.jpg",
-        "/uploads/Giveaways/Baby mayan/IMG-20261212-WA0036.jpg",
-        "/uploads/Giveaways/Baby mayan/IMG-20261212-WA0031.jpg",
-        "/uploads/Giveaways/Baby mayan/IMG-20261212-WA0034.jpg"
-      ],
-      "image": "/uploads/Giveaways/Baby mayan/IMG-20261212-WA0036.jpg"
     }
   ]
 }

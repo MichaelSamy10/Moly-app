@@ -1,5 +1,6 @@
 import { Catalog } from "@/components/Catalog";
-import { getProducts, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import { getProducts } from "@/lib/products-server";
 import { getCategories } from "@/lib/categories-server";
 
 export default function Home() {

@@ -1,5 +1,5 @@
 // All editable content lives in /content/*.json (edited through the CMS).
-import productsFile from "../../content/products.json";
+// Products are read from content/products/ by products-server.ts.
 import siteFile from "../../content/site.json";
 import aboutFile from "../../content/about.json";
 import contactFile from "../../content/contact.json";
@@ -89,22 +89,6 @@ export const site = siteFile as Site;
 export const about = aboutFile as TextPageContent;
 export const contact = contactFile as ContactContent;
 
-// Accepts the new `categories` list, and the older single `category` value ("Candle"/"Perfume").
-function normalizeCategories(
-  p: Partial<Product> & { category?: string },
-): string[] {
-  const legacy =
-    p.category === "Perfume"
-      ? "perfumes"
-      : p.category === "Candle"
-        ? "candles"
-        : "";
-  const list = Array.isArray(p.categories) ? p.categories : [];
-  const slugs = list.map((c) => String(c).trim().toLowerCase()).filter(Boolean);
-  if (legacy && !slugs.includes(legacy)) slugs.unshift(legacy);
-  return [...new Set(slugs)];
-}
-
 // Name of the first category a product belongs to, in the current language.
 export function categoryLabel(
   product: Product,
@@ -123,7 +107,8 @@ function priceText(v: unknown): string {
 }
 
 // The CMS drops empty fields when it saves, so fill in defaults and trim text here.
-function normalize(p: Partial<Product> & { category?: string }): Product {
+// category: the slug of the category file the product was saved in.
+export function normalize(p: Partial<Product>, category: string): Product {
   const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const sizes: Size[] = Array.isArray(p.sizes)
     ? p.sizes.map((z: Partial<Size>) => ({
@@ -137,7 +122,7 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
     slug: s(p.slug),
     name: s(p.name),
     nameAr: s(p.nameAr),
-    categories: normalizeCategories(p),
+    categories: [category],
     price: priceText(p.price),
     sizes,
     images: Array.isArray(p.images) ? p.images.map(s).filter(Boolean) : [],
@@ -162,15 +147,6 @@ function normalize(p: Partial<Product> & { category?: string }): Product {
   };
 }
 
-// Newest first: the last product in the Pages CMS list shows first on the site,
-// so a product added at the bottom of the list appears at the top.
-export function getProducts(): Product[] {
-  return (productsFile.products as unknown as (Partial<Product> & { category?: string })[])
-    .map(normalize)
-    .filter((p) => p.published && p.slug)
-    .reverse();
-}
-
 // Price shown on the product card. The product price when set; otherwise the
 // lowest to highest size price ("120-150"); empty when neither is set.
 export function cardPrice(p: Product): string {
@@ -187,8 +163,4 @@ export function cardPrice(p: Product): string {
 
 function isPrice(n: number) {
   return Number.isFinite(n) && n > 0;
-}
-
-export function getProduct(slug: string): Product | undefined {
-  return getProducts().find((p) => p.slug === slug);
 }

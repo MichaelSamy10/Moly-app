@@ -37,7 +37,7 @@ export function Catalog({
     const needle = q.trim().toLowerCase();
     const catMatch = (p: Product) =>
       cat === "All" || p.categories.includes(cat);
-    // Products come in reverse Pages CMS order (see getProducts).
+    // Products come newest first (see getProducts in products-server.ts).
     return products.filter(
       (p) =>
         catMatch(p) &&

@@ -6,19 +6,28 @@ Editors change these in Pages CMS. The settings live in `.pages.yml`, and the va
 
 ---
 
-## Products (`content/products.json`)
+## Products (`content/products/<category>.json`)
 
-Each item in the list is one product. The home page shows products in reverse order of this list: the last product in the CMS shows first. A product you add at the bottom of the list appears at the top of the site. To move a product higher on the site, drag it lower in the CMS.
+Products are split by category. Each category has its own page in Pages CMS (Perfumes, Candles, Giveaways), saved to its own file named after the category slug: `content/products/perfumes.json`, `content/products/candles.json`, `content/products/giveaways.json`. A product belongs to the category of the page it is saved in; there is no category field to pick.
+
+All category pages use the same product form, defined once under `components` → `product` in `.pages.yml`. A field added there shows up in every category.
+
+The home page shows the newest products first, by `dateAdded`. Products with the same date keep the category order (from the **Category order** page) and, within a category, the reverse of the CMS list: the last product in the list shows first. To move a product higher on the site, drag it lower in its category's list.
+
+**Adding a new category** takes two steps:
+1. In Pages CMS, add the category on the **Categories** page (its slug, English and Arabic name) and add it to **Category order**.
+2. In `.pages.yml`, copy one of the category entries (for example `perfumes`) and change `name`, `label` and `path` to the new slug, e.g. `path: content/products/skin-care.json`. Pages CMS creates the file when you first save a product there. Until then the category has no products page in the CMS.
+
+To move a product to another category, cut it from one category's list and add it to the other's.
 
 | Field | What it does on the site | Change it in code |
 |---|---|---|
-| `published` | Off hides the product everywhere, including its URL. | `getProducts()` in `src/lib/content.ts` |
-| `dateAdded` | Date the product was added. New products start with today. Not shown on the site at the moment. | `src/lib/content.ts` |
+| `published` | Off hides the product everywhere, including its URL. | `getProducts()` in `src/lib/products-server.ts` |
+| `dateAdded` | Date the product was added. New products start with today. Not shown on the site; the home page lists the newest first. | `getProducts()` in `src/lib/products-server.ts` |
 | `new` | On shows a small "New" badge on the product card. New products start with it on; turn it off when the product is no longer new. | `Catalog.tsx` (badge text: `newBadge` in `src/lib/i18n.ts`) |
 | `name` | English name on cards and the product page. | Shown in `Catalog.tsx` and `ProductDetail.tsx` |
 | `nameAr` | Arabic name, shown when the site is in Arabic. | Same as `name` |
 | `slug` | Part of the product URL: `/products/<slug>`. Use lowercase letters and dashes only. | Used as the page key in `src/app/products/[slug]/page.tsx` |
-| `categories` | Which categories the product appears under. Pick one or more from the dropdown. | `normalizeCategories()` and `categoryLabel()` in `src/lib/content.ts` |
 | `price` | Optional. Shown on cards and the product page, with the currency from site settings. A number, or a range with a dash such as `120-150` (shown as "EGP 120.00 - 150.00"). When empty, the card shows the lowest to highest size price, and "Price on request" when no size has a price either. | `formatPrice()` in `src/lib/format.ts` |
 | `sizes` | Size buttons on the product page. Each size has an English and Arabic label, a `price` (shown on the product page and in the WhatsApp message when that size is picked; empty uses the product `price`). Each size has a `soldOut` switch: when the customer picks that size, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
 | `scents` | Scent buttons on the product page (English and Arabic label each). The customer picks one or more (the first is picked by default); the picked scents are added to the WhatsApp order message. Leave empty to hide the buttons. Each scent has a `soldOut` switch: when the customer picks that scent, a "Sold out" badge shows and the order button is disabled. | `ProductDetail.tsx` |
@@ -35,7 +44,7 @@ The product's `images` field holds its photos (add as many as you like). The pro
 
 Each category is one file, and each file is one category button on the catalog page. A new category needs a new file, which Pages CMS creates for you.
 
-The order of the buttons is set on the **Category order** page (`content/category-order.json`): drag the categories into the order you want and save. When you add a new category, also add it there; until you do, it shows after the others, sorted by name. The order is kept separately because the Products category dropdown can only read from this folder of files, and Pages CMS can't drag-reorder files in a folder.
+The order of the buttons is set on the **Category order** page (`content/category-order.json`): drag the categories into the order you want and save. When you add a new category, also add it there; until you do, it shows after the others, sorted by name. The order is kept separately because Pages CMS can't drag-reorder files in a folder.
 
 | Field | What it does | Change it in code |
 |---|---|---|
@@ -88,13 +97,13 @@ One file with the contact buttons. Its own entry in Pages CMS. Each button opens
 
 ## Adding a new field (example: a "material" field on products)
 
-1. **`.pages.yml`**: add the field under `products` → `fields`:
+1. **`.pages.yml`**: add the field under `components` → `product` → `fields` (every category page uses it):
    ```yaml
    - name: material
      label: "Material (English)"
      type: string
    ```
-2. **`content/products.json`**: add `"material": "..."` to the products you want. Pages CMS does this when an editor saves.
+2. **`content/products/*.json`**: add `"material": "..."` to the products you want. Pages CMS does this when an editor saves.
 3. **`src/lib/content.ts`**: add `material: string;` to the `Product` type, and `material: s(p.material),` to `normalize()`. The normalize step fills in a blank value for products saved without the field.
 4. **Component**: show it where you want, for example in `ProductDetail.tsx`: `{p.material && <p>{p.material}</p>}`.
 
