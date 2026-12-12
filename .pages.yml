@@ -4,12 +4,24 @@ media:
   input: public/uploads
   output: /uploads
 
-# One product's form. Every category page below uses it, so a field added here
-# shows up in all categories.
-components:
-  product:
-    type: object
-    label: Product
+content:
+  # One folder per category: the folder name is the category slug (e.g. perfumes).
+  # A new folder (the "New folder" button) is a new category on the site.
+  - name: products
+    label: "Products (one folder per category)"
+    type: collection
+    path: content/products
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      primary: name
+      fields: [name, price, published, new, dateAdded]
+      sort: [dateAdded, name]
+      search: [name, nameAr, slug]
+      foldersFirst: true
+      default:
+        sort: dateAdded
+        order: desc
     fields:
       - name: published
         label: "Published (visible on site)"
@@ -94,40 +106,6 @@ components:
       - name: orderUrl
         label: "Custom order link (leave empty to use WhatsApp)"
         type: string
-
-content:
-  - name: perfumes
-    label: Perfumes
-    type: file
-    path: content/products/perfumes.json
-    format: json
-    fields:
-      - name: products
-        label: "Perfumes products"
-        component: product
-        list: true
-
-  - name: candles
-    label: Candles
-    type: file
-    path: content/products/candles.json
-    format: json
-    fields:
-      - name: products
-        label: "Candles products"
-        component: product
-        list: true
-
-  - name: giveaways
-    label: Giveaways
-    type: file
-    path: content/products/giveaways.json
-    format: json
-    fields:
-      - name: products
-        label: "Giveaways products"
-        component: product
-        list: true
 
   - name: categories
     label: Categories

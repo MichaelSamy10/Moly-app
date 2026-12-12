@@ -5,7 +5,7 @@ All content and links are plain JSON files, so a CMS can edit them:
 
 | File | What it controls |
 |---|---|
-| `content/products/<category>.json` | Products, one file per category (e.g. `perfumes.json`): names, prices, sizes, descriptions, images, order link, published on/off |
+| `content/products/<category>/` | Products, one file each, in a folder per category (e.g. `perfumes/body-oil.json`): names, prices, sizes, descriptions, images, order link, published on/off |
 | `content/site.json` | Site name, logo, currency, WhatsApp number, About / Contact text, **all social links** |
 | `public/uploads/` | Uploaded images (put your logo here as `moly-logo.png`) |
 | `.pages.yml` | Tells the CMS (Pages CMS) which forms to show |

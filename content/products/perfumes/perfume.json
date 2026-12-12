@@ -1,0 +1,85 @@
+{
+  "published": true,
+  "new": false,
+  "dateAdded": "2026-12-11",
+  "name": "Perfume",
+  "nameAr": "عطر",
+  "slug": "perfume",
+  "price": "260",
+  "sizes": [
+    {
+      "en": "50 ml",
+      "ar": "50 مل",
+      "price": "260",
+      "soldOut": false
+    },
+    {
+      "en": "100 ml",
+      "ar": "100 مل",
+      "price": "450",
+      "soldOut": false
+    }
+  ],
+  "images": [
+    "/uploads/Perfume/IMG-20261211-WA0022.jpg",
+    "/uploads/Perfume/IMG-20261211-WA0015.jpg",
+    "/uploads/Perfume/IMG-20261211-WA0028.jpg"
+  ],
+  "scents": [
+    {
+      "en": "Khamrah",
+      "soldOut": false
+    },
+    {
+      "en": "Vanilla powder",
+      "soldOut": false
+    },
+    {
+      "en": "Coconut",
+      "soldOut": false
+    },
+    {
+      "en": "Scandal",
+      "soldOut": false
+    },
+    {
+      "en": "Roses vanille",
+      "soldOut": false
+    },
+    {
+      "en": "Straweberry pound cake",
+      "soldOut": false
+    },
+    {
+      "en": "Yara candy",
+      "soldOut": false
+    },
+    {
+      "en": "Libre",
+      "soldOut": false
+    },
+    {
+      "en": "Kayali vanilla 28",
+      "soldOut": false
+    },
+    {
+      "en": "Eternity air",
+      "soldOut": false
+    },
+    {
+      "en": "Don",
+      "soldOut": false
+    },
+    {
+      "en": "Sauvage",
+      "soldOut": false
+    },
+    {
+      "en": "YSL",
+      "soldOut": false
+    }
+  ],
+  "description": "An elevated fragrance crafted for over 24-hour longevity, thoughtfully formulated to remain gentle and safe on sensitive skin for effortless all-day wear.",
+  "descriptionAr": "عطر بتركيبة متطورة تمنحك ثباتًا يدوم لأكثر من 24 ساعة، مع مراعاة أعلى معايير الأمان واللطف على البشرة الحساسة لتجربة عطرية متوازنة ومريحة طوال اليوم.",
+  "image": "/uploads/Perfume/IMG-20261211-WA0028.jpg"
+}

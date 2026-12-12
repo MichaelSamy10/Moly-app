@@ -6,19 +6,15 @@ Editors change these in Pages CMS. The settings live in `.pages.yml`, and the va
 
 ---
 
-## Products (`content/products/<category>.json`)
+## Products (`content/products/<category>/<product>.json`)
 
-Products are split by category. Each category has its own page in Pages CMS (Perfumes, Candles, Giveaways), saved to its own file named after the category slug: `content/products/perfumes.json`, `content/products/candles.json`, `content/products/giveaways.json`. A product belongs to the category of the page it is saved in; there is no category field to pick.
+Each product is one file, and each category is a folder named after the category slug: `content/products/perfumes/body-oil.json`. In Pages CMS, open **Products** to see the category folders; open a folder to see its products. A product belongs to the category of the folder it is saved in; there is no category field to pick.
 
-All category pages use the same product form, defined once under `components` → `product` in `.pages.yml`. A field added there shows up in every category.
+**Adding a new category:** in **Products**, click **New folder** and type the category slug in lowercase with dashes (e.g. `skin-care`), then add products inside it. The site gets a button for it automatically, named after the folder ("Skin care"). To give it a proper English and Arabic name, add it on the **Categories** page with the same slug, and drag it into place on **Category order**. Pages CMS keeps an empty folder by saving a `.gitkeep` file in it.
 
-The home page shows the newest products first, by `dateAdded`. Products with the same date keep the category order (from the **Category order** page) and, within a category, the reverse of the CMS list: the last product in the list shows first. To move a product higher on the site, drag it lower in its category's list.
+To move a product to another category: Pages CMS can't move a file between folders, so create the product again in the other folder and delete the old one, or move the file on GitHub (for example rename `content/products/perfumes/body-oil.json` to `content/products/candles/body-oil.json`).
 
-**Adding a new category** takes two steps:
-1. In Pages CMS, add the category on the **Categories** page (its slug, English and Arabic name) and add it to **Category order**.
-2. In `.pages.yml`, copy one of the category entries (for example `perfumes`) and change `name`, `label` and `path` to the new slug, e.g. `path: content/products/skin-care.json`. Pages CMS creates the file when you first save a product there. Until then the category has no products page in the CMS.
-
-To move a product to another category, cut it from one category's list and add it to the other's.
+The home page shows the newest products first, by `dateAdded`. Products with the same date are sorted by name. Create a new product inside its category folder: a product saved outside any folder only shows under "All".
 
 | Field | What it does on the site | Change it in code |
 |---|---|---|
@@ -42,7 +38,7 @@ The product's `images` field holds its photos (add as many as you like). The pro
 
 ## Categories (`content/categories/*.json`)
 
-Each category is one file, and each file is one category button on the catalog page. A new category needs a new file, which Pages CMS creates for you.
+Each category is one file, and each file is one category button on the catalog page. A product folder without a file here still gets a button, named after the folder.
 
 The order of the buttons is set on the **Category order** page (`content/category-order.json`): drag the categories into the order you want and save. When you add a new category, also add it there; until you do, it shows after the others, sorted by name. The order is kept separately because Pages CMS can't drag-reorder files in a folder.
 
@@ -97,13 +93,13 @@ One file with the contact buttons. Its own entry in Pages CMS. Each button opens
 
 ## Adding a new field (example: a "material" field on products)
 
-1. **`.pages.yml`**: add the field under `components` → `product` → `fields` (every category page uses it):
+1. **`.pages.yml`**: add the field under `products` → `fields`:
    ```yaml
    - name: material
      label: "Material (English)"
      type: string
    ```
-2. **`content/products/*.json`**: add `"material": "..."` to the products you want. Pages CMS does this when an editor saves.
+2. **`content/products/<category>/*.json`**: add `"material": "..."` to the products you want. Pages CMS does this when an editor saves.
 3. **`src/lib/content.ts`**: add `material: string;` to the `Product` type, and `material: s(p.material),` to `normalize()`. The normalize step fills in a blank value for products saved without the field.
 4. **Component**: show it where you want, for example in `ProductDetail.tsx`: `{p.material && <p>{p.material}</p>}`.
 

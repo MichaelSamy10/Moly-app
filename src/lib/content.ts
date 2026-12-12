@@ -107,7 +107,7 @@ function priceText(v: unknown): string {
 }
 
 // The CMS drops empty fields when it saves, so fill in defaults and trim text here.
-// category: the slug of the category file the product was saved in.
+// category: the slug of the category folder the product is saved in ("" for none).
 export function normalize(p: Partial<Product>, category: string): Product {
   const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const sizes: Size[] = Array.isArray(p.sizes)
@@ -122,7 +122,7 @@ export function normalize(p: Partial<Product>, category: string): Product {
     slug: s(p.slug),
     name: s(p.name),
     nameAr: s(p.nameAr),
-    categories: [category],
+    categories: category ? [category] : [],
     price: priceText(p.price),
     sizes,
     images: Array.isArray(p.images) ? p.images.map(s).filter(Boolean) : [],
