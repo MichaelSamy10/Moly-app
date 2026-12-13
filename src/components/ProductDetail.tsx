@@ -24,8 +24,24 @@ export function ProductDetail({
 }) {
   const { lang, t } = useApp();
   const [sizeIdx, setSizeIdx] = useState(0);
-  // The customer can pick several scents; at least one stays picked (the first by default).
-  const [scentIdxs, setScentIdxs] = useState<number[]>([0]);
+  // Scents are shown in groups: for women, for men, then any with no group chosen in the CMS.
+  // Each group keeps the CMS order; i is the scent's place in p.scents.
+  const scentGroups = (
+    [
+      { key: "women", title: t.scentWomen },
+      { key: "men", title: t.scentMen },
+      { key: "", title: t.scent },
+    ] as const
+  )
+    .map((g) => ({
+      ...g,
+      items: p.scents.map((s, i) => ({ s, i })).filter(({ s }) => s.gender === g.key),
+    }))
+    .filter((g) => g.items.length > 0);
+  // The customer can pick several scents; at least one stays picked (the first shown by default).
+  const [scentIdxs, setScentIdxs] = useState<number[]>(() =>
+    scentGroups.length > 0 ? [scentGroups[0].items[0].i] : [],
+  );
   const toggleScent = (i: number) =>
     setScentIdxs((cur) =>
       cur.includes(i)
@@ -130,15 +146,15 @@ export function ProductDetail({
             </div>
           )}
 
-          {scents.length > 0 && (
-            <div>
+          {scentGroups.map((g) => (
+            <div key={g.key || "other"}>
               <p className="mb-2.5 mt-0 text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
-                {t.scent}
+                {g.title}
               </p>
               <div className="flex flex-wrap gap-2.5">
-                {scents.map((label, i) => (
+                {g.items.map(({ s, i }) => (
                   <button
-                    key={label + i}
+                    key={scents[i] + i}
                     type="button"
                     aria-pressed={scentIdxs.includes(i)}
                     onClick={() => toggleScent(i)}
@@ -146,15 +162,15 @@ export function ProductDetail({
                       scentIdxs.includes(i)
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
-                    } ${p.scents[i].soldOut ? "opacity-60" : ""}`}
+                    } ${s.soldOut ? "opacity-60" : ""}`}
                   >
-                    {label}
-                    {p.scents[i].soldOut && <SoldOutLine label={t.soldOut} />}
+                    {scents[i]}
+                    {s.soldOut && <SoldOutLine label={t.soldOut} />}
                   </button>
                 ))}
               </div>
             </div>
-          )}
+          ))}
 
           <p className="m-0 whitespace-pre-line text-[17px] leading-[1.6]">
             {pick(lang, p.description, p.descriptionAr)}

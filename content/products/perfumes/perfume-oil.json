@@ -36,54 +36,67 @@
   "scents": [
     {
       "en": "Khamrah",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "vanilla Powder",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "coconut",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Scandal",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Roses Vanille",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Strawberry Pound Cake",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Yara Candy ",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Libre",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Kayali Vanilla 28 ",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Eternity Air",
+      "gender": "men",
       "soldOut": false
     },
     {
       "en": "Don",
+      "gender": "men",
       "soldOut": false
     },
     {
       "en": "Sauvage",
+      "gender": "men",
       "soldOut": false
     },
     {
       "en": "YSL",
+      "gender": "men",
       "soldOut": false
     }
   ],

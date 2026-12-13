@@ -21,16 +21,19 @@
     {
       "en": "Musk Pomegranate",
       "ar": "Musk Pomegranate",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Musk candy",
       "ar": "Musk candy",
+      "gender": "women",
       "soldOut": false
     },
     {
       "en": "Musk Powder",
       "ar": "Musk Powder",
+      "gender": "women",
       "soldOut": false
     }
   ],

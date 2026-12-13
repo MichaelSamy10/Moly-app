@@ -84,6 +84,15 @@ content:
           - name: ar
             label: "Scent (Arabic)"
             type: string
+          - name: gender
+            label: "For (groups the scent under \"For women\" or \"For men\" on the product page)"
+            type: select
+            options:
+              values:
+                - value: women
+                  label: Women
+                - value: men
+                  label: Men
           - name: soldOut
             label: "Sold out (when this scent is picked, shows \"Sold out\" and disables the order button)"
             type: boolean

@@ -12,7 +12,10 @@ export type Size = { en: string; ar: string; price: string; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
 // soldOut: ticked in the CMS, picking this scent shows "Sold out" and disables ordering.
-export type Scent = { en: string; ar: string; soldOut: boolean };
+// gender: "women" or "men" groups the scent under "For women" or "For men" on the product page;
+// empty (not chosen in the CMS) shows it in a plain "Scent" group after them.
+export type ScentGender = "women" | "men" | "";
+export type Scent = { en: string; ar: string; soldOut: boolean; gender: ScentGender };
 
 export type Category = {
   slug: string;
@@ -132,6 +135,7 @@ export function normalize(p: Partial<Product>, category: string): Product {
             en: s(z.en),
             ar: s(z.ar),
             soldOut: z.soldOut === true,
+            gender: (z.gender === "women" || z.gender === "men" ? z.gender : "") as ScentGender,
           }))
           .filter((z) => z.en || z.ar)
       : [],
