@@ -36,7 +36,7 @@ npm run build    # must pass before pushing
 
 ## Rules
 
-- **Git:** the owner edits content in Pages CMS all the time, so fetch `main` before starting and again before pushing. Work on a `claude/<topic>` branch and push it; merge into `main` only when the owner says so, because `main` deploys the live site. This session's GitHub access cannot delete remote branches: ask the owner to delete merged ones at https://github.com/MichaelSamy10/moly-app/branches.
+- **Git: work directly on `main`, no branches** (the owner's choice). The owner edits content in Pages CMS all the time, so fetch `main` before starting and again before pushing, and rebase onto it if it moved. `main` deploys the live site, so run `npm run lint` and `npm run build`, and check the change in a browser where it affects the page, before pushing. Old `claude/*` branches on GitHub are left over from before; this session's GitHub access cannot delete remote branches, so the owner deletes them at https://github.com/MichaelSamy10/moly-app/branches.
 - **CMS field names must match** in `.pages.yml`, the JSON in `content/`, and the TypeScript types in `src/lib/content.ts`. See [docs/CMS-FIELDS.md](docs/CMS-FIELDS.md) for adding a field.
 - **Quote `.pages.yml` labels** that contain commas or colons, and check the file still parses as YAML after editing.
 - **The CMS drops empty fields when it saves.** Code reading content must accept missing values; `normalize()` in `src/lib/content.ts` fills in defaults.
