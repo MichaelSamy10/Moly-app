@@ -2,6 +2,8 @@
 
 Editors change these in Pages CMS. The settings live in `.pages.yml`, and the values are saved to the JSON files in `content/`.
 
+This is the field-by-field reference. For how each feature works as a whole, see the feature docs listed in [CLAUDE.md](../CLAUDE.md) (`docs/features/`).
+
 **Rule:** a field's name must match in three places: `.pages.yml` (the form), the JSON file (the saved value), and `src/lib/content.ts` (the code type). Labels are free text and can be changed in `.pages.yml` only.
 
 ---
