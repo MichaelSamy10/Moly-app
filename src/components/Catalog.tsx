@@ -99,7 +99,7 @@ export function Catalog({
 
   return (
     <main className="mx-auto max-w-[1200px] px-6 pb-20">
-      <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <h1 className="m-0 min-w-0 flex-[1_1_320px] font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]">
           {titleOk ? (
             <span
@@ -122,30 +122,9 @@ export function Catalog({
             siteName.split(" ")[0]
           )}
         </h1>
-        <div className="flex items-center gap-3 max-sm:w-full max-sm:justify-between">
-          <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
-          {/* Phones only: one or two products per row. */}
-          <div className="flex gap-1 sm:hidden">
-            {([1, 2] as const).map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => saveCols(c)}
-                aria-pressed={cols === c}
-                aria-label={c === 1 ? t.oneCol : t.twoCols}
-                title={c === 1 ? t.oneCol : t.twoCols}
-                className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border-0 ${
-                  cols === c ? "bg-surface text-ink" : "bg-transparent text-muted"
-                }`}
-              >
-                <ColsIcon cols={c} />
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
-      <div className="mb-9 flex flex-wrap items-center gap-3">
+      <div className="mb-6 flex flex-wrap items-center gap-3">
         <input
           type="search"
           value={q}
@@ -177,6 +156,29 @@ export function Catalog({
         >
           {t.clearAll}
         </button> */}
+      </div>
+
+      {/* Product count, and on phones the one/two per row buttons, right above the products. */}
+      <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
+        <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
+        {/* Phones only: one or two products per row. */}
+        <div className="flex gap-1 sm:hidden">
+          {([1, 2] as const).map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => saveCols(c)}
+              aria-pressed={cols === c}
+              aria-label={c === 1 ? t.oneCol : t.twoCols}
+              title={c === 1 ? t.oneCol : t.twoCols}
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border-0 ${
+                cols === c ? "bg-surface text-ink" : "bg-transparent text-muted"
+              }`}
+            >
+              <ColsIcon cols={c} />
+            </button>
+          ))}
+        </div>
       </div>
 
       {list.length === 0 && (
