@@ -14,4 +14,5 @@ The page HTML is prerendered in English; the saved language is applied in the br
 ## Light and dark mode
 
 - The sun/moon button in the header switches theme, saved as `moly-theme` (`light` or `dark`) and applied as `data-theme="dark"` on `<html>`.
+- The other saved browser setting is the phone grid (`moly-cols`, see [catalog.md](catalog.md)).
 - Colors are CSS variables in `src/app/globals.css` (`bg`, `ink`, `accent`, `surface`, `btn`, …) with a dark set under `:root[data-theme="dark"]`. Use those Tailwind color names, not fixed colors, so both themes work.

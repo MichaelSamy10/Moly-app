@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import type { Category, Product } from "@/lib/content";
 import { cardPrice, categoryLabel } from "@/lib/content";
 import { pick } from "@/lib/i18n";
@@ -12,6 +12,32 @@ import { formatPrice } from "@/lib/format";
 
 // "All" or a category slug from content/categories.json.
 type Cat = string;
+
+// Phones only: 1 or 2 products per row, picked with the buttons next to the
+// product count (2 by default). Saved in the browser so it stays when they come back.
+// Tablets and computers always fit as many 220px-wide cards per row as there is room for.
+type Cols = 1 | 2;
+const COLS_KEY = "moly-cols";
+const colsListeners = new Set<() => void>();
+const subscribeCols = (cb: () => void) => {
+  colsListeners.add(cb);
+  return () => {
+    colsListeners.delete(cb);
+  };
+};
+const readCols = (): Cols => {
+  try {
+    return localStorage.getItem(COLS_KEY) === "1" ? 1 : 2;
+  } catch {
+    return 2;
+  }
+};
+const saveCols = (c: Cols) => {
+  try {
+    localStorage.setItem(COLS_KEY, String(c));
+  } catch {}
+  colsListeners.forEach((l) => l());
+};
 
 export function Catalog({
   products,
@@ -32,6 +58,8 @@ export function Catalog({
   const [titleLoaded, setTitleLoaded] = useState(false);
   // When the title image is missing or fails to load, show the site name instead.
   const [titleOk, setTitleOk] = useState(Boolean(titleImage));
+  const cols = useSyncExternalStore<Cols>(subscribeCols, readCols, () => 2);
+  const two = cols === 2;
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -94,7 +122,27 @@ export function Catalog({
             siteName.split(" ")[0]
           )}
         </h1>
-        <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
+        <div className="flex items-center gap-3 max-sm:w-full max-sm:justify-between">
+          <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
+          {/* Phones only: one or two products per row. */}
+          <div className="flex gap-1 sm:hidden">
+            {([1, 2] as const).map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => saveCols(c)}
+                aria-pressed={cols === c}
+                aria-label={c === 1 ? t.oneCol : t.twoCols}
+                title={c === 1 ? t.oneCol : t.twoCols}
+                className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border-0 ${
+                  cols === c ? "bg-surface text-ink" : "bg-transparent text-muted"
+                }`}
+              >
+                <ColsIcon cols={c} />
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="mb-9 flex flex-wrap items-center gap-3">
@@ -146,7 +194,11 @@ export function Catalog({
         </div>
       )}
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-x-6 gap-y-7">
+      <div
+        className={`grid sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] sm:gap-x-6 sm:gap-y-7 ${
+          two ? "grid-cols-2 gap-x-3 gap-y-6" : "grid-cols-1 gap-y-7"
+        }`}
+      >
         {list.map((p) => {
           const name = pick(lang, p.name, p.nameAr);
           return (
@@ -163,13 +215,21 @@ export function Catalog({
                   </span>
                 )}
               </div>
-              <span className="text-xs font-semibold uppercase tracking-[.14em] text-accent">
+              <span
+                className={`font-semibold uppercase text-accent sm:text-xs sm:tracking-[.14em] ${
+                  two ? "text-[11px] tracking-[.1em]" : "text-xs tracking-[.14em]"
+                }`}
+              >
                 {categoryLabel(p, categories, lang)}
               </span>
-              <span className="line-clamp-2 font-serif text-2xl font-semibold leading-[1.15] text-ink">
+              <span
+                className={`line-clamp-2 font-serif font-semibold leading-[1.15] text-ink sm:text-2xl ${
+                  two ? "text-xl" : "text-2xl"
+                }`}
+              >
                 {name}
               </span>
-              <span className="text-base font-medium text-ink">
+              <span className={`font-medium text-ink sm:text-base ${two ? "text-sm" : "text-base"}`}>
                 {formatPrice(cardPrice(p), currency, t.priceOnRequest)}
               </span>
             </Link>
@@ -177,5 +237,23 @@ export function Catalog({
         })}
       </div>
     </main>
+  );
+}
+
+// Icon for the products-per-row buttons: one big square, or four small ones.
+function ColsIcon({ cols }: { cols: 1 | 2 }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      {cols === 1 ? (
+        <rect x="3" y="3" width="14" height="14" rx="2.5" />
+      ) : (
+        <>
+          <rect x="2.5" y="2.5" width="6" height="6" rx="1.5" />
+          <rect x="11.5" y="2.5" width="6" height="6" rx="1.5" />
+          <rect x="2.5" y="11.5" width="6" height="6" rx="1.5" />
+          <rect x="11.5" y="11.5" width="6" height="6" rx="1.5" />
+        </>
+      )}
+    </svg>
   );
 }

@@ -9,6 +9,8 @@
 - **Search box:** matches the English name, the Arabic name and the category names, ignoring case.
 - **Category buttons:** "All" first, then one per category in the order from [categories.md](categories.md). One category is selected at a time.
 - **Product grid:** one card per product, in the order from [products.md](products.md).
+  - **Phones** (narrower than 640px): **two products per row** by default. Two buttons next to the product count (a square and a 2×2 grid icon) switch between one and two per row. The choice is saved in the browser (`localStorage` key `moly-cols`, `1` or `2`), so it stays when the visitor comes back. In two columns the card text is a little smaller. Button labels: `oneCol`/`twoCols` in `src/lib/i18n.ts`.
+  - **Tablets and computers:** as many cards per row as fit (each at least 220px wide). The buttons are hidden.
 - **No matches:** a "No products match your search" box with a "Clear filters" button that resets the search and category.
 - **No products at all:** a "Coming soon" message instead of the page.
 

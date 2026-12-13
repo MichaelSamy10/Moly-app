@@ -39,6 +39,8 @@ export const T = {
     notFoundTitle: "Page not found",
     notFoundMsg: "The page you are looking for does not exist.",
     goHome: "Go to home",
+    oneCol: "One product per row",
+    twoCols: "Two products per row",
     count: (n: number) => (n === 1 ? "1 product" : `${n} products`),
     orderMsg: (n: string, details: string[], u: string) =>
       `Hello, I'd like to order: ${n} (${details.filter(Boolean).join(", ")})\n${u}`,
@@ -86,6 +88,8 @@ export const T = {
     notFoundTitle: "الصفحة غير موجودة",
     notFoundMsg: "الصفحة التي تبحث عنها غير موجودة.",
     goHome: "الذهاب للرئيسية",
+    oneCol: "منتج واحد في كل صف",
+    twoCols: "منتجان في كل صف",
     count: (n: number) => (n === 1 ? "منتج واحد" : `${n} منتجات`),
     orderMsg: (n: string, details: string[], u: string) =>
       `مرحباً، أود طلب: ${n} (${details.filter(Boolean).join("، ")})\n${u}`,
