@@ -4,7 +4,7 @@ export type Lang = "en" | "ar";
 export type OrderInfo = {
   name: string;
   category: string;
-  size: string;
+  sizes: string[];
   women: string[];
   men: string[];
   other: string[];
@@ -68,11 +68,11 @@ export const T = {
         "",
         `🛍️ *${o.name}*`,
         !!o.category && `🏷️ Category: ${o.category}`,
-        !!o.size && `📏 Size: ${o.size}`,
+        o.sizes.length > 0 && `📏 ${o.sizes.length > 1 ? "Sizes" : "Size"}: ${o.sizes.join(", ")}`,
         o.women.length > 0 && `🌸 Women's scents: ${o.women.join(", ")}`,
         o.men.length > 0 && `🌿 Men's scents: ${o.men.join(", ")}`,
         o.other.length > 0 && `🌸 Scent: ${o.other.join(", ")}`,
-        !!o.price && `💰 Price: ${o.price}`,
+        !!o.price && `💰 ${o.sizes.length > 1 ? "Total" : "Price"}: ${o.price}`,
         "",
         `🔗 ${o.url}`,
         "",
@@ -134,11 +134,11 @@ export const T = {
         "",
         `🛍️ *${o.name}*`,
         !!o.category && `🏷️ الفئة: ${o.category}`,
-        !!o.size && `📏 الحجم: ${o.size}`,
+        o.sizes.length > 0 && `📏 ${o.sizes.length > 1 ? "الأحجام" : "الحجم"}: ${o.sizes.join("، ")}`,
         o.women.length > 0 && `🌸 روائح للنساء: ${o.women.join("، ")}`,
         o.men.length > 0 && `🌿 روائح للرجال: ${o.men.join("، ")}`,
         o.other.length > 0 && `🌸 الرائحة: ${o.other.join("، ")}`,
-        !!o.price && `💰 السعر: ${o.price}`,
+        !!o.price && `💰 ${o.sizes.length > 1 ? "الإجمالي" : "السعر"}: ${o.price}`,
         "",
         `🔗 ${o.url}`,
         "",
