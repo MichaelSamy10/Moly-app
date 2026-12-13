@@ -1,5 +1,23 @@
 export type Lang = "en" | "ar";
 
+// What goes into the WhatsApp order message (see orderMsg below). Empty parts are left out.
+export type OrderInfo = {
+  shop: string;
+  name: string;
+  category: string;
+  size: string;
+  women: string[];
+  men: string[];
+  other: string[];
+  price: string;
+  url: string;
+};
+
+// Joins the message lines. A missing detail is false and is left out; "" is a blank line
+// between sections.
+const orderLines = (lines: (string | false)[]) =>
+  lines.filter((l): l is string => l !== false).join("\n");
+
 export const T = {
   en: {
     searchPh: "Search by name or category",
@@ -44,8 +62,23 @@ export const T = {
     oneCol: "One product per row",
     twoCols: "Two products per row",
     count: (n: number) => (n === 1 ? "1 product" : `${n} products`),
-    orderMsg: (n: string, details: string[], u: string) =>
-      `Hello, I'd like to order: ${n} (${details.filter(Boolean).join(", ")})\n${u}`,
+    orderMsg: (o: OrderInfo) =>
+      orderLines([
+        `Hello ${o.shop} 👋`,
+        "I'd like to order:",
+        "",
+        `🛍️ *${o.name}*`,
+        !!o.category && `🏷️ Category: ${o.category}`,
+        !!o.size && `📏 Size: ${o.size}`,
+        o.women.length > 0 && `🌸 Women's scents: ${o.women.join(", ")}`,
+        o.men.length > 0 && `🌿 Men's scents: ${o.men.join(", ")}`,
+        o.other.length > 0 && `🌸 Scent: ${o.other.join(", ")}`,
+        !!o.price && `💰 Price: ${o.price}`,
+        "",
+        `🔗 ${o.url}`,
+        "",
+        "Thank you! 💜",
+      ]),
   },
   ar: {
     searchPh: "ابحث بالاسم أو الفئة",
@@ -95,8 +128,23 @@ export const T = {
     oneCol: "منتج واحد في كل صف",
     twoCols: "منتجان في كل صف",
     count: (n: number) => (n === 1 ? "منتج واحد" : `${n} منتجات`),
-    orderMsg: (n: string, details: string[], u: string) =>
-      `مرحباً، أود طلب: ${n} (${details.filter(Boolean).join("، ")})\n${u}`,
+    orderMsg: (o: OrderInfo) =>
+      orderLines([
+        `مرحباً ${o.shop} 👋`,
+        "أود طلب:",
+        "",
+        `🛍️ *${o.name}*`,
+        !!o.category && `🏷️ الفئة: ${o.category}`,
+        !!o.size && `📏 الحجم: ${o.size}`,
+        o.women.length > 0 && `🌸 روائح للنساء: ${o.women.join("، ")}`,
+        o.men.length > 0 && `🌿 روائح للرجال: ${o.men.join("، ")}`,
+        o.other.length > 0 && `🌸 الرائحة: ${o.other.join("، ")}`,
+        !!o.price && `💰 السعر: ${o.price}`,
+        "",
+        `🔗 ${o.url}`,
+        "",
+        "شكراً لكم! 💜",
+      ]),
   },
 } as const;
 

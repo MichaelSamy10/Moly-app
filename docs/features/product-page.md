@@ -20,6 +20,24 @@ Each size and scent has a `soldOut` switch in the CMS. A sold-out option still s
 ## Order button
 
 - If the product has a **Custom order link** (`orderUrl`), the button opens it.
-- Otherwise it opens WhatsApp (`https://wa.me/<whatsappNumber>`) with a message built by `orderMsg` in `src/lib/i18n.ts`: the product name, the picked size, the picked scents, the price text, and the product's link. Example: `Hello, I'd like to order: Body oil (50 ml, Vanilla, EGP 150.00)` followed by the URL on a new line. The message is in the site's current language.
+- Otherwise it opens WhatsApp (`https://wa.me/<whatsappNumber>`) with a message built by `orderMsg` in `src/lib/i18n.ts`, in the site's current language. One detail per line, with WhatsApp bold (`*...*`) for the product name; a line is left out when that detail is empty (no sizes, no scents in that group, no category). Example:
+
+  ```
+  Hello Moly by Tina 👋
+  I'd like to order:
+
+  🛍️ *Perfume*
+  🏷️ Category: Perfumes
+  📏 Size: 50 ml
+  🌸 Women's scents: Khamrah, Libre
+  🌿 Men's scents: Sauvage
+  💰 Price: EGP 260.00
+
+  🔗 https://moly-app.vercel.app/products/perfume
+
+  Thank you! 💜
+  ```
+
+  The shop name is `siteName` from site settings. Picked scents are listed by their CMS group (women, men, then "Scent" for any with no group).
 - The link uses `siteUrl` from site settings, or the current address when that is empty.
 - The WhatsApp number comes from `whatsappNumber` in `content/site.json` (digits only, with country code).

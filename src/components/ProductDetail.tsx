@@ -15,12 +15,14 @@ export function ProductDetail({
   currency,
   siteUrl,
   whatsappNumber,
+  siteName,
 }: {
   product: Product;
   categories: Category[];
   currency: string;
   siteUrl: string;
   whatsappNumber: string;
+  siteName: string;
 }) {
   const { lang, t } = useApp();
   const [sizeIdx, setSizeIdx] = useState(0);
@@ -55,10 +57,6 @@ export function ProductDetail({
   const sizes = p.sizes.map((s) => pick(lang, s.en, s.ar));
   const activeSize = sizes[sizeIdx] ?? "";
   const scents = p.scents.map((s) => pick(lang, s.en, s.ar));
-  const activeScent = scentIdxs
-    .map((i) => scents[i])
-    .filter(Boolean)
-    .join(" + ");
   // The product's photos, or the card photo when it has none. Size and scent don't change them.
   const gallery = p.images.length > 0 ? p.images : p.image ? [p.image] : [];
   // The picked size's price, or the product price when the size has none.
@@ -80,12 +78,21 @@ export function ProductDetail({
   const base = (siteUrl || currentOrigin).replace(/\/$/, "");
   const productUrl = `${base}/products/${p.slug}`;
 
-  // A custom link set in the CMS wins; otherwise build a WhatsApp message.
-  const message = t.orderMsg(
+  // A custom link set in the CMS wins; otherwise build a WhatsApp message (orderMsg in i18n.ts).
+  // The picked scents are listed by group: for women, for men, then any with no group.
+  const pickedIn = (g: string) =>
+    scentIdxs.filter((i) => p.scents[i]?.gender === g).map((i) => scents[i]);
+  const message = t.orderMsg({
+    shop: siteName,
     name,
-    [activeSize, activeScent, priceText],
-    productUrl,
-  );
+    category: categoryLabel(p, categories, lang),
+    size: activeSize,
+    women: pickedIn("women"),
+    men: pickedIn("men"),
+    other: pickedIn(""),
+    price: priceText,
+    url: productUrl,
+  });
   const orderUrl =
     p.orderUrl ||
     `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
