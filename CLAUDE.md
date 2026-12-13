@@ -20,6 +20,7 @@ This file is the entry point. **Before changing a feature, read its file below. 
 | Language (English/Arabic) and light/dark mode | [docs/features/language-and-theme.md](docs/features/language-and-theme.md) | `src/lib/i18n.ts`, `src/components/Providers.tsx` |
 | Header, footer, logo and social icons | [docs/features/header-footer.md](docs/features/header-footer.md) | `Header.tsx`, `Footer.tsx`, `SocialIcon.tsx` |
 | About and Contact pages | [docs/features/about-contact.md](docs/features/about-contact.md) | `src/components/TextPage.tsx` |
+| Security headers and account safety | [docs/features/security.md](docs/features/security.md) | `next.config.ts` |
 | Pages CMS setup and rules | [docs/features/pages-cms.md](docs/features/pages-cms.md) | `.pages.yml` |
 | Every CMS field, one by one | [docs/CMS-FIELDS.md](docs/CMS-FIELDS.md) | |
 
