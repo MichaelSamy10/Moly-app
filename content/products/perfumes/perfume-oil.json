@@ -81,7 +81,7 @@
     },
     {
       "en": "Eternity Air",
-      "gender": "men",
+      "gender": "women",
       "soldOut": false
     },
     {
@@ -96,6 +96,16 @@
     },
     {
       "en": "YSL",
+      "gender": "men",
+      "soldOut": false
+    },
+    {
+      "en": "Don",
+      "gender": "women",
+      "soldOut": false
+    },
+    {
+      "en": "Khamrah",
       "gender": "men",
       "soldOut": false
     }
