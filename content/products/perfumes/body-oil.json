@@ -66,8 +66,13 @@
       "soldOut": false
     },
     {
+      "en": "Don",
+      "gender": "women",
+      "soldOut": false
+    },
+    {
       "en": "Eternity Air",
-      "gender": "men",
+      "gender": "women",
       "soldOut": false
     },
     {
