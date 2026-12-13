@@ -6,7 +6,8 @@ import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
 
 // Carousel of the product's photos on the product page. Swipe on touch screens,
-// use the arrows, or tap a thumbnail in the row underneath (the row scrolls
+// use the arrows (the back arrow is disabled on the first photo, the next arrow
+// on the last; it doesn't wrap around), or tap a thumbnail in the row underneath (the row scrolls
 // sideways when there are many). With one photo it shows just that photo.
 export function ProductGallery({
   images,
@@ -28,7 +29,8 @@ export function ProductGallery({
   const goTo = (i: number) => {
     const el = track.current;
     if (!el) return;
-    const next = (i + slides.length) % slides.length;
+    // The carousel has a start and an end: it doesn't wrap around.
+    const next = Math.min(Math.max(i, 0), slides.length - 1);
     const sign = getComputedStyle(el).direction === "rtl" ? -1 : 1;
     el.scrollTo({ left: sign * next * el.clientWidth, behavior: "smooth" });
   };
@@ -51,7 +53,9 @@ export function ProductGallery({
   }, [idx]);
 
   const arrow =
-    "absolute top-1/2 z-1 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-bg/85 text-ink shadow-sm backdrop-blur hover:bg-bg";
+    "absolute top-1/2 z-1 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-bg/85 text-ink shadow-sm backdrop-blur hover:bg-bg disabled:cursor-default disabled:opacity-40 disabled:hover:bg-bg/85";
+  const atStart = idx === 0;
+  const atEnd = idx === slides.length - 1;
 
   return (
     <div>
@@ -77,6 +81,7 @@ export function ProductGallery({
             <button
               type="button"
               onClick={() => goTo(idx - 1)}
+              disabled={atStart}
               aria-label={t.prevImage}
               className={`${arrow} start-3`}
             >
@@ -85,6 +90,7 @@ export function ProductGallery({
             <button
               type="button"
               onClick={() => goTo(idx + 1)}
+              disabled={atEnd}
               aria-label={t.nextImage}
               className={`${arrow} end-3`}
             >
