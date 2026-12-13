@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Skeleton, markIfCached } from "./Skeleton";
 
 // Shows the CMS image when there is one; a pulsing skeleton while it loads;
-// otherwise the striped placeholder with a label.
+// otherwise the striped placeholder with a label (no label: just the stripes).
 export function ProductImage({ src, alt, label, zoom }: { src?: string; alt: string; label: string; zoom?: boolean }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -30,7 +30,7 @@ export function ProductImage({ src, alt, label, zoom }: { src?: string; alt: str
             zoom ? "group-hover:scale-[1.03]" : ""
           }`}
         />
-      ) : (
+      ) : label ? (
         <span
           className={`rounded-lg bg-chip px-2.5 py-1.5 text-center text-[13px] text-accent transition-transform duration-400 ${
             zoom ? "group-hover:scale-[1.03]" : ""
@@ -38,7 +38,7 @@ export function ProductImage({ src, alt, label, zoom }: { src?: string; alt: str
         >
           {label}
         </span>
-      )}
+      ) : null}
     </div>
   );
 }

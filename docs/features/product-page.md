@@ -5,7 +5,7 @@
 ## What it shows
 
 - **Back link** to all products.
-- **Photo carousel** (`ProductGallery.tsx`): the product's `images`, or its card `image` when it has none. Swipe on touch screens, or use the arrows and dots. Works right to left in Arabic. The photos don't change with the picked size or scent.
+- **Photo carousel** (`ProductGallery.tsx`): the product's `images`, or its card `image` when it has none. Swipe on touch screens, use the arrows, or tap a thumbnail in the row of small photos underneath. The current thumbnail is outlined and dimmed ones are the others; the row scrolls sideways when there are many photos and keeps the current one in the middle. With one photo there are no arrows or thumbnails. Works right to left in Arabic. The photos don't change with the picked size or scent. (The row of thumbnails replaced a row of dots, which got too long for products with 10+ photos.)
 - **Category name, product name, price.** The price is the picked size's price, or the product price (see [prices.md](prices.md)).
 - **Sizes** (`sizes`): buttons, one picked at a time (the first by default). Hidden when the product has no sizes.
 - **Scents** (`scents`): buttons; the customer can pick several, and at least one stays picked (the first by default). Hidden when the product has no scents.

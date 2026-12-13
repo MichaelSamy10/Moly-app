@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
 
-// Carousel of a size's photos on the product page. Swipe on touch screens,
-// or use the arrows and dots. With one photo it shows just that photo.
+// Carousel of the product's photos on the product page. Swipe on touch screens,
+// use the arrows, or tap a thumbnail in the row underneath (the row scrolls
+// sideways when there are many). With one photo it shows just that photo.
 export function ProductGallery({
   images,
   alt,
@@ -18,6 +19,7 @@ export function ProductGallery({
 }) {
   const { t } = useApp();
   const track = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
   const slides = images.length > 0 ? images : [""];
   const many = slides.length > 1;
@@ -36,6 +38,17 @@ export function ProductGallery({
     if (!el || el.clientWidth === 0) return;
     setIdx(Math.round(Math.abs(el.scrollLeft) / el.clientWidth));
   };
+
+  // Keep the current thumbnail in view: scroll the thumbnail row (only the row,
+  // not the page) so it sits in the middle. Relative scrolling works in Arabic too.
+  useEffect(() => {
+    const row = strip.current;
+    const thumb = row?.children[idx] as HTMLElement | undefined;
+    if (!row || !thumb) return;
+    const r = row.getBoundingClientRect();
+    const b = thumb.getBoundingClientRect();
+    row.scrollBy({ left: b.left + b.width / 2 - (r.left + r.width / 2), behavior: "smooth" });
+  }, [idx]);
 
   const arrow =
     "absolute top-1/2 z-1 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-bg/85 text-ink shadow-sm backdrop-blur hover:bg-bg";
@@ -82,7 +95,10 @@ export function ProductGallery({
       </div>
 
       {many && (
-        <div className="mt-3 flex justify-center gap-2">
+        <div
+          ref={strip}
+          className="mt-3 flex gap-2.5 overflow-x-auto overscroll-x-contain px-0.5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {slides.map((src, i) => (
             <button
               key={src + i}
@@ -90,13 +106,13 @@ export function ProductGallery({
               onClick={() => goTo(i)}
               aria-label={t.showImage(i + 1)}
               aria-current={i === idx}
-              className="flex h-6 w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0"
+              className={`aspect-[4/5] w-16 shrink-0 cursor-pointer overflow-hidden rounded-xl border-0 bg-transparent p-0 transition ${
+                i === idx
+                  ? "opacity-100 ring-2 ring-accent ring-offset-2 ring-offset-bg"
+                  : "opacity-60 hover:opacity-100"
+              }`}
             >
-              <span
-                className={`block h-2 rounded-full transition-all ${
-                  i === idx ? "w-5 bg-accent" : "w-2 bg-line"
-                }`}
-              />
+              <ProductImage src={src || undefined} alt="" label="" />
             </button>
           ))}
         </div>
