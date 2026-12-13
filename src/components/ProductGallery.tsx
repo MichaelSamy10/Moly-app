@@ -100,10 +100,12 @@ export function ProductGallery({
         )}
       </div>
 
+      {/* Room around the thumbnails for the current one's outline (ring + offset = 4px), so the row
+          doesn't cut it off; -mx keeps the thumbnails lined up with the big photo. */}
       {many && (
         <div
           ref={strip}
-          className="mt-3 flex gap-2.5 overflow-x-auto overscroll-x-contain px-0.5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="-mx-1.5 mt-1.5 flex gap-2.5 overflow-x-auto overscroll-x-contain p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {slides.map((src, i) => (
             <button
