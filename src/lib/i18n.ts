@@ -2,7 +2,6 @@ export type Lang = "en" | "ar";
 
 // What goes into the WhatsApp order message (see orderMsg below). Empty parts are left out.
 export type OrderInfo = {
-  shop: string;
   name: string;
   category: string;
   size: string;
@@ -64,7 +63,7 @@ export const T = {
     count: (n: number) => (n === 1 ? "1 product" : `${n} products`),
     orderMsg: (o: OrderInfo) =>
       orderLines([
-        `Hello ${o.shop} 👋`,
+        "Hello Moly 👋",
         "I'd like to order:",
         "",
         `🛍️ *${o.name}*`,
@@ -130,7 +129,7 @@ export const T = {
     count: (n: number) => (n === 1 ? "منتج واحد" : `${n} منتجات`),
     orderMsg: (o: OrderInfo) =>
       orderLines([
-        `مرحباً ${o.shop} 👋`,
+        "مرحباً Moly 👋",
         "أود طلب:",
         "",
         `🛍️ *${o.name}*`,

@@ -15,14 +15,12 @@ export function ProductDetail({
   currency,
   siteUrl,
   whatsappNumber,
-  siteName,
 }: {
   product: Product;
   categories: Category[];
   currency: string;
   siteUrl: string;
   whatsappNumber: string;
-  siteName: string;
 }) {
   const { lang, t } = useApp();
   const [sizeIdx, setSizeIdx] = useState(0);
@@ -83,7 +81,6 @@ export function ProductDetail({
   const pickedIn = (g: string) =>
     scentIdxs.filter((i) => p.scents[i]?.gender === g).map((i) => scents[i]);
   const message = t.orderMsg({
-    shop: siteName,
     name,
     category: categoryLabel(p, categories, lang),
     size: activeSize,

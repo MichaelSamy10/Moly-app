@@ -23,7 +23,7 @@ Each size and scent has a `soldOut` switch in the CMS. A sold-out option still s
 - Otherwise it opens WhatsApp (`https://wa.me/<whatsappNumber>`) with a message built by `orderMsg` in `src/lib/i18n.ts`, in the site's current language. One detail per line, with WhatsApp bold (`*...*`) for the product name; a line is left out when that detail is empty (no sizes, no scents in that group, no category). Example:
 
   ```
-  Hello Moly by Tina 👋
+  Hello Moly 👋
   I'd like to order:
 
   🛍️ *Perfume*
@@ -38,6 +38,6 @@ Each size and scent has a `soldOut` switch in the CMS. A sold-out option still s
   Thank you! 💜
   ```
 
-  The shop name is `siteName` from site settings. Picked scents are listed by their CMS group (women, men, then "Scent" for any with no group).
+  The greeting is always "Hello Moly" ("مرحباً Moly" in Arabic), written in `orderMsg`. Picked scents are listed by their CMS group (women, men, then "Scent" for any with no group).
 - The link uses `siteUrl` from site settings, or the current address when that is empty.
 - The WhatsApp number comes from `whatsappNumber` in `content/site.json` (digits only, with country code).

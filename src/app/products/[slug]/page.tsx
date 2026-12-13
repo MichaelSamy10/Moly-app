@@ -33,7 +33,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       currency={site.currency}
       siteUrl={site.siteUrl}
       whatsappNumber={site.whatsappNumber}
-      siteName={site.siteName}
     />
   );
 }
