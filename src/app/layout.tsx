@@ -5,12 +5,15 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { site } from "@/lib/content";
 
 const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["500", "600", "700"] });
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
 const naskh = Noto_Naskh_Arabic({ variable: "--font-naskh", subsets: ["arabic"], weight: ["500", "600", "700"] });
 const tajawal = Tajawal({ variable: "--font-tajawal", subsets: ["arabic"], weight: ["400", "500", "700"] });
+
+const gaId = site.googleAnalyticsId?.trim() ?? "";
 
 export const metadata: Metadata = {
   title: { default: site.siteName, template: `%s · ${site.siteName}` },
@@ -46,6 +49,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Footer socials={site.socials} year={year} />
         </Providers>
       </body>
+      {/* Visits, page views and product clicks, only when a Measurement ID is set in the CMS. */}
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

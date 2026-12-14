@@ -9,6 +9,7 @@ import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
 import { Skeleton, markIfCached } from "./Skeleton";
 import { formatPrice } from "@/lib/format";
+import { track } from "@/lib/analytics";
 
 // "All" or a category slug from content/categories.json.
 type Cat = string;
@@ -207,6 +208,7 @@ export function Catalog({
             <Link
               key={p.slug}
               href={`/products/${p.slug}`}
+              onClick={() => track("product_click", p.name)}
               className="group flex min-w-0 flex-col gap-2.5 no-underline"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-[22px]">

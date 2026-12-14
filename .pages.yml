@@ -171,6 +171,9 @@ content:
       - name: whatsappNumber
         label: "WhatsApp number with country code, digits only (e.g. 201234567890)"
         type: string
+      - name: googleAnalyticsId
+        label: "Google Analytics Measurement ID (starts with G-, e.g. G-AB12CD34EF). Leave empty to turn analytics off"
+        type: string
       - name: catalogTitleImage
         label: "Home title image (shown as the home page heading)"
         type: image

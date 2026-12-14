@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { categoryLabel, type Category, type Product } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { formatPrice } from "@/lib/format";
+import { track } from "@/lib/analytics";
 import { useApp } from "./Providers";
 import { ProductGallery } from "./ProductGallery";
 
@@ -222,6 +223,7 @@ export function ProductDetail({
           ) : (
             <a
               href={orderUrl}
+              onClick={() => track("order_click", p.name)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[52px] items-center justify-center gap-2.5 self-start rounded-full bg-btn px-7 text-base font-semibold text-on-btn no-underline hover:text-on-btn hover:brightness-105"

@@ -15,6 +15,8 @@ Set in `next.config.ts` (`headers()`), on every page:
 | `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()` | The site can't ask for the camera, microphone, location or payments. |
 | `Strict-Transport-Security: max-age=63072000; includeSubDomains` | Browsers always use HTTPS. |
 
+Google Analytics (see [analytics.md](analytics.md)) loads a script from Google; the policy doesn't restrict scripts, so it needs no change here.
+
 If a new feature needs something these block (for example embedding the site in another page, or asking for location), change the header here first.
 
 ## Accounts

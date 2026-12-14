@@ -72,6 +72,8 @@ export type Site = {
   siteUrl: string;
   currency: string;
   whatsappNumber: string;
+  // Google Analytics Measurement ID (G-...). Empty: no analytics on the site.
+  googleAnalyticsId?: string;
   // Image shown as the home page heading (required in the CMS).
   catalogTitleImage: string;
   socials: Social[];
