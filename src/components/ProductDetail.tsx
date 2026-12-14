@@ -24,8 +24,7 @@ export function ProductDetail({
   whatsappNumber: string;
 }) {
   const { lang, t } = useApp();
-  // The customer can pick several sizes, like scents; at least one stays picked (the first by default).
-  const [sizeIdxs, setSizeIdxs] = useState<number[]>([0]);
+  const [sizeIdx, setSizeIdx] = useState(0);
   // Scents are shown in groups: for women, for men, then any with no group chosen in the CMS.
   // Each group keeps the CMS order; i is the scent's place in p.scents.
   const scentGroups = (
@@ -37,65 +36,35 @@ export function ProductDetail({
   )
     .map((g) => ({
       ...g,
-      items: p.scents
-        .map((s, i) => ({ s, i }))
-        .filter(({ s }) => s.gender === g.key),
+      items: p.scents.map((s, i) => ({ s, i })).filter(({ s }) => s.gender === g.key),
     }))
     .filter((g) => g.items.length > 0);
   // The customer can pick several scents; at least one stays picked (the first shown by default).
   const [scentIdxs, setScentIdxs] = useState<number[]>(() =>
     scentGroups.length > 0 ? [scentGroups[0].items[0].i] : [],
   );
-  // Tapping a picked option unpicks it, unless it is the last one picked.
-  const toggle = (cur: number[], i: number) =>
-    cur.includes(i)
-      ? cur.length > 1
-        ? cur.filter((x) => x !== i)
-        : cur
-      : [...cur, i].sort((a, b) => a - b);
-  const toggleScent = (i: number) => setScentIdxs((cur) => toggle(cur, i));
-  const toggleSize = (i: number) => setSizeIdxs((cur) => toggle(cur, i));
+  const toggleScent = (i: number) =>
+    setScentIdxs((cur) =>
+      cur.includes(i)
+        ? cur.length > 1
+          ? cur.filter((x) => x !== i)
+          : cur
+        : [...cur, i].sort((a, b) => a - b),
+    );
 
   const name = pick(lang, p.name, p.nameAr);
   const sizes = p.sizes.map((s) => pick(lang, s.en, s.ar));
+  const activeSize = sizes[sizeIdx] ?? "";
   const scents = p.scents.map((s) => pick(lang, s.en, s.ar));
   // The product's photos, or the card photo when it has none. Size and scent don't change them.
   const gallery = p.images.length > 0 ? p.images : p.image ? [p.image] : [];
-  // Each picked size's price, or the product price when the size has none. With several
-  // sizes picked the page shows their total; if a price isn't a plain number (a range or
-  // text), the prices are listed with "+" instead.
-  const sizePrice = (i: number) => p.sizes[i]?.price || p.price;
-  const pickedSizes = p.sizes.length > 0 ? sizeIdxs : [];
-  const priceText = (() => {
-    if (pickedSizes.length <= 1)
-      return formatPrice(
-        sizePrice(pickedSizes[0] ?? 0),
-        currency,
-        t.priceOnRequest,
-      );
-    const nums = pickedSizes.map((i) =>
-      Number(sizePrice(i).replace(/,/g, "").trim()),
-    );
-    if (nums.every((n) => n > 0))
-      return formatPrice(
-        String(nums.reduce((a, b) => a + b, 0)),
-        currency,
-        t.priceOnRequest,
-      );
-    return pickedSizes
-      .map((i) => formatPrice(sizePrice(i), currency, t.priceOnRequest))
-      .join(" + ");
-  })();
-  // For the WhatsApp message: each picked size, with its own price when several are picked.
-  const sizeLines = pickedSizes.map((i) =>
-    pickedSizes.length > 1
-      ? `${sizes[i]} (${formatPrice(sizePrice(i), currency, t.priceOnRequest)})`
-      : sizes[i],
-  );
+  // The picked size's price, or the product price when the size has none.
+  const price = p.sizes[sizeIdx]?.price || p.price;
+  const priceText = formatPrice(price, currency, t.priceOnRequest);
   const notes = pick(lang, p.notes, p.notesAr);
-  // Ordering is off when any picked size or scent is sold out.
+  // Ordering is off when the picked size or any picked scent is sold out.
   const soldOut =
-    sizeIdxs.some((i) => p.sizes[i]?.soldOut === true) ||
+    p.sizes[sizeIdx]?.soldOut === true ||
     scentIdxs.some((i) => p.scents[i]?.soldOut === true);
 
   // Full product link for the WhatsApp message. Uses the website address from the CMS,
@@ -115,7 +84,7 @@ export function ProductDetail({
   const message = t.orderMsg({
     name,
     category: categoryLabel(p, categories, lang),
-    sizes: sizeLines,
+    size: activeSize,
     women: pickedIn("women"),
     men: pickedIn("men"),
     other: pickedIn(""),
@@ -160,15 +129,16 @@ export function ProductDetail({
               <p className="mb-2.5 mt-0 text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
                 {t.size}
               </p>
-              <div className="flex flex-wrap gap-2.5">
+              <div role="tablist" className="flex flex-wrap gap-2.5">
                 {sizes.map((label, i) => (
                   <button
                     key={label + i}
+                    role="tab"
                     type="button"
-                    aria-pressed={sizeIdxs.includes(i)}
-                    onClick={() => toggleSize(i)}
+                    aria-selected={i === sizeIdx}
+                    onClick={() => setSizeIdx(i)}
                     className={`relative min-h-12 cursor-pointer overflow-hidden rounded-full border border-accent px-[22px] text-[15px] font-semibold ${
-                      sizeIdxs.includes(i)
+                      i === sizeIdx
                         ? "bg-accent text-on-accent"
                         : "bg-transparent text-accent"
                     } ${p.sizes[i].soldOut ? "opacity-60" : ""}`}
@@ -238,9 +208,7 @@ export function ProductDetail({
               <p className="mb-1.5 mt-0 text-[13px] font-semibold uppercase tracking-[.14em] text-accent">
                 {t.notes}
               </p>
-              <p className="m-0 whitespace-pre-line text-base leading-[1.5]">
-                {notes}
-              </p>
+              <p className="m-0 whitespace-pre-line text-base leading-[1.5]">{notes}</p>
             </div>
           )}
         </div>

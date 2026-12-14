@@ -18,7 +18,7 @@ Older products saved prices as numbers; `priceText()` in `src/lib/content.ts` co
 `price` is not required in `.pages.yml`. A product can have:
 
 - **A product price:** shown on its card, and on its page unless the picked size has its own price.
-- **Size prices only:** each size in `sizes` can have a `price`. On the product page, the picked size's price shows, or the product price when that size has none. The customer can pick several sizes: the page then shows the total of their prices (each size's price, or the product price for a size without one). If any of those prices is a range or text rather than a plain number, the prices are listed with "+" instead of added up.
+- **Size prices only:** each size in `sizes` can have a `price`. On the product page, the picked size's price shows, or the product price when that size has none.
 - **No price at all:** "Price on request".
 
 ## Card price
