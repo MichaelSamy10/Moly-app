@@ -17,5 +17,5 @@ Both events carry `product_name`: always the product's English name, so English 
 ## Where the owner sees it (analytics.google.com)
 
 - **Visitors:** Reports → Realtime (now), Reports → Engagement → Overview.
-- **Most viewed products:** Reports → Engagement → Pages and screens (each product page is listed by its title).
+- **Most viewed products:** Reports → Engagement → Pages and screens (each product page is listed by its title, which is just the product name; before 14 December 2026 it was "<name> · Moly by Tina", so older rows show that).
 - **Most clicked products / most ordered:** Reports → Engagement → Events → `product_click` or `order_click`. To see the clicks per product, register `product_name` once: Admin → Custom definitions → Create custom dimension (name "Product", scope Event, event parameter `product_name`). Data shows from then on, with up to a day's delay in normal reports.

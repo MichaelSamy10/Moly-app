@@ -1,6 +1,6 @@
 # Product page
 
-`src/app/products/[slug]/page.tsx` builds one static page per published product (`generateStaticParams()` from `getProducts()`) and renders `ProductDetail` (`src/components/ProductDetail.tsx`). An unknown or unpublished slug shows the 404 page (`NotFoundView.tsx`). The page title and share image come from the product's name, description and card image.
+`src/app/products/[slug]/page.tsx` builds one static page per published product (`generateStaticParams()` from `getProducts()`) and renders `ProductDetail` (`src/components/ProductDetail.tsx`). An unknown or unpublished slug shows the 404 page (`NotFoundView.tsx`). The page title is just the product's name (no shop name after it, so Google Analytics lists product pages by name; see [analytics.md](analytics.md)); link previews use "<name> · <site name>", the description and the card image.
 
 ## What it shows
 

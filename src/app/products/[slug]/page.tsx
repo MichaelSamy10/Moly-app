@@ -16,9 +16,14 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const p = getProduct(slug);
   if (!p) return { title: "Not found" };
   return {
-    title: p.name,
+    // Just the product name (no " · Moly by Tina"), so Google Analytics lists products by name.
+    // Link previews (WhatsApp, Instagram) still show the shop name.
+    title: { absolute: p.name },
     description: p.description,
-    openGraph: p.image ? { images: [p.image] } : undefined,
+    openGraph: {
+      title: `${p.name} · ${site.siteName}`,
+      ...(p.image ? { images: [p.image] } : {}),
+    },
   };
 }
 
