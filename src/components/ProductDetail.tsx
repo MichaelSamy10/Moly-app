@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { categoryLabel, type Category, type Product } from "@/lib/content";
@@ -24,6 +25,7 @@ export function ProductDetail({
   whatsappNumber: string;
 }) {
   const { lang, t } = useApp();
+  const router = useRouter();
   const [sizeIdx, setSizeIdx] = useState(0);
   // Scents are shown in groups: for women, for men, then any with no group chosen in the CMS.
   // Each group keeps the CMS order; i is the scent's place in p.scents.
@@ -99,6 +101,20 @@ export function ProductDetail({
     <main className="mx-auto max-w-[1200px] px-6 pb-20 pt-8">
       <Link
         href="/"
+        onClick={(e) => {
+          // Opened from a product card: go back like the phone's back button, so the home
+          // page returns to the same place with the same category, search and order.
+          // Otherwise (a shared link, a new tab) it opens the home page as usual.
+          let fromCard = false;
+          try {
+            fromCard = sessionStorage.getItem("moly-back") === p.slug;
+            sessionStorage.removeItem("moly-back");
+          } catch {}
+          if (fromCard && window.history.length > 1) {
+            e.preventDefault();
+            router.back();
+          }
+        }}
         className="inline-flex min-h-11 items-center text-[15px] font-semibold text-accent no-underline"
       >
         {t.back}

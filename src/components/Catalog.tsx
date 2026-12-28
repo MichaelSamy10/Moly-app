@@ -228,7 +228,13 @@ export function Catalog({
             <Link
               key={p.slug}
               href={`/products/${p.slug}`}
-              onClick={() => track("product_click", p.name)}
+              onClick={() => {
+                track("product_click", p.name);
+                // Lets the product page's Back link go back here, to the same place (see ProductDetail).
+                try {
+                  sessionStorage.setItem("moly-back", p.slug);
+                } catch {}
+              }}
               className="group flex min-w-0 flex-col gap-2.5 no-underline"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-[22px]">
