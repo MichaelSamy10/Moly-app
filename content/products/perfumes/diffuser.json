@@ -1,9 +1,9 @@
 {
-  "published": false,
+  "published": true,
   "new": true,
-  "dateAdded": "2026-12-15",
-  "name": "Diffuser",
-  "nameAr": "فواحات",
+  "dateAdded": "2026-12-28",
+  "name": "Oil Diffuser Bottle",
+  "nameAr": "زجاجة فواحة زيت ",
   "slug": "diffuser",
   "price": "150",
   "images": [
@@ -11,5 +11,7 @@
     "/uploads/Perfume/IMG-20261215-WA0009.jpg",
     "/uploads/Perfume/IMG-20261215-WA0010.jpg"
   ],
+  "description": "Dual-use fragrance diffuser for cars and wardrobes. Open the bottle, remove the safety seal, close tightly, shake, and hang for instant scent diffusion in seconds.",
+  "descriptionAr": "فواحة عطرية متعددة الاستخدام للسيارة والدولاب. تمنحك انتشاراً سريعاً للعطر في لحظات بمجرد فتح العبوة، إزالة ختم الأمان، إغلاقها بإحكام، رجّها، وتعليقها في المكان المناسب.",
   "image": "/uploads/Perfume/IMG-20261215-WA0008.jpg"
 }
