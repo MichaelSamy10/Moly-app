@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   title: { default: site.siteName, template: `%s · ${site.siteName}` },
   description: "Handmade candles and perfumes. Browse the full collection and prices.",
   ...(site.siteUrl ? { metadataBase: new URL(site.siteUrl) } : {}),
+  // Proves to Google Search Console that this site is ours (code set in the CMS site settings).
+  ...(site.googleVerification?.trim() ? { verification: { google: site.googleVerification.trim() } } : {}),
 };
 
 // Applies the saved theme/language before first paint to avoid a flash.

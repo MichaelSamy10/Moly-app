@@ -74,6 +74,8 @@ export type Site = {
   whatsappNumber: string;
   // Google Analytics Measurement ID (G-...). Empty: no analytics on the site.
   googleAnalyticsId?: string;
+  // Google Search Console "HTML tag" verification code (the content="..." part). Optional.
+  googleVerification?: string;
   // Image shown as the home page heading (required in the CMS).
   catalogTitleImage: string;
   socials: Social[];
