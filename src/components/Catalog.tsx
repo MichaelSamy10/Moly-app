@@ -10,6 +10,7 @@ import { ProductImage } from "./ProductImage";
 import { Skeleton, markIfCached } from "./Skeleton";
 import { formatPrice } from "@/lib/format";
 import { track } from "@/lib/analytics";
+import { FaArrowDownWideShort, FaArrowUpWideShort } from "react-icons/fa6";
 
 // "All" or a category slug from content/categories.json.
 type Cat = string;
@@ -62,12 +63,14 @@ export function Catalog({
   const cols = useSyncExternalStore<Cols>(subscribeCols, readCols, () => 2);
   const two = cols === 2;
 
+  // Newest first (by Date added in the CMS) or oldest first; not saved, starts at newest.
+  const [oldestFirst, setOldestFirst] = useState(false);
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const catMatch = (p: Product) =>
       cat === "All" || p.categories.includes(cat);
     // Products come newest first (see getProducts in products-server.ts).
-    return products.filter(
+    const shown = products.filter(
       (p) =>
         catMatch(p) &&
         (!needle ||
@@ -75,7 +78,12 @@ export function Catalog({
             .toLowerCase()
             .includes(needle)),
     );
-  }, [products, categories, q, cat, lang]);
+    // Oldest first: sort by date only; the sort is stable, so products with the same
+    // date keep their Pages CMS order.
+    return oldestFirst
+      ? [...shown].sort((a, b) => (a.dateAdded || "").localeCompare(b.dateAdded || ""))
+      : shown;
+  }, [products, categories, q, cat, lang, oldestFirst]);
 
   const clearAll = () => {
     setQ("");
@@ -162,23 +170,34 @@ export function Catalog({
       {/* Product count, and on phones the one/two per row buttons, right above the products. */}
       <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
         <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
-        {/* Phones only: one or two products per row. */}
-        <div className="flex gap-1 sm:hidden">
-          {([1, 2] as const).map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => saveCols(c)}
-              aria-pressed={cols === c}
-              aria-label={c === 1 ? t.oneCol : t.twoCols}
-              title={c === 1 ? t.oneCol : t.twoCols}
-              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border-0 ${
-                cols === c ? "bg-surface text-ink" : "bg-transparent text-muted"
-              }`}
-            >
-              <ColsIcon cols={c} />
-            </button>
-          ))}
+        <div className="flex items-center gap-2">
+          {/* Newest / oldest first: one button, each tap switches. */}
+          <button
+            type="button"
+            onClick={() => setOldestFirst((v) => !v)}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-transparent px-4 text-sm font-semibold text-accent"
+          >
+            {oldestFirst ? <FaArrowUpWideShort aria-hidden /> : <FaArrowDownWideShort aria-hidden />}
+            {oldestFirst ? t.oldest : t.newest}
+          </button>
+          {/* Phones only: one or two products per row. */}
+          <div className="flex gap-1 sm:hidden">
+            {([1, 2] as const).map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => saveCols(c)}
+                aria-pressed={cols === c}
+                aria-label={c === 1 ? t.oneCol : t.twoCols}
+                title={c === 1 ? t.oneCol : t.twoCols}
+                className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border-0 ${
+                  cols === c ? "bg-surface text-ink" : "bg-transparent text-muted"
+                }`}
+              >
+                <ColsIcon cols={c} />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
