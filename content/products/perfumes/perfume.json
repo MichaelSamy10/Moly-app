@@ -5,18 +5,18 @@
   "name": "Perfume",
   "nameAr": "عطر",
   "slug": "perfume",
-  "price": "260",
+  "price": "259",
   "sizes": [
     {
       "en": "50 ml",
       "ar": "50 مل",
-      "price": "260",
+      "price": "259",
       "soldOut": false
     },
     {
       "en": "100 ml",
       "ar": "100 مل",
-      "price": "450",
+      "price": "449",
       "soldOut": false
     }
   ],
