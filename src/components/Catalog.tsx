@@ -171,14 +171,15 @@ export function Catalog({
       <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
         <p className="m-0 text-[15px] text-muted">{t.count(list.length)}</p>
         <div className="flex items-center gap-2">
-          {/* Newest / oldest first: one button, each tap switches. */}
+          {/* Newest / oldest first: one button, each tap switches. It names what a tap gives:
+              "Oldest first" while the newest are shown, "Newest first" while the oldest are. */}
           <button
             type="button"
             onClick={() => setOldestFirst((v) => !v)}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-transparent px-4 text-sm font-semibold text-accent"
           >
-            {oldestFirst ? <FaArrowUpWideShort aria-hidden /> : <FaArrowDownWideShort aria-hidden />}
-            {oldestFirst ? t.oldest : t.newest}
+            {oldestFirst ? <FaArrowDownWideShort aria-hidden /> : <FaArrowUpWideShort aria-hidden />}
+            {oldestFirst ? t.newest : t.oldest}
           </button>
           {/* Phones only: one or two products per row. */}
           <div className="flex gap-1 sm:hidden">
