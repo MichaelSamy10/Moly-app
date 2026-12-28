@@ -4,16 +4,16 @@
   "dateAdded": "2026-12-14",
   "name": "Bubble candle",
   "slug": "bubble-candle",
-  "price": "120",
+  "price": "119",
   "sizes": [
     {
       "en": "S",
-      "price": "120",
+      "price": "119",
       "soldOut": false
     },
     {
       "en": "L",
-      "price": "220",
+      "price": "219",
       "soldOut": false
     }
   ],
