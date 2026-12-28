@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { markReturn } from "@/lib/return-place";
 import { useState, useSyncExternalStore } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { categoryLabel, type Category, type Product } from "@/lib/content";
@@ -102,15 +103,11 @@ export function ProductDetail({
       <Link
         href="/"
         onClick={(e) => {
-          // Opened from a product card: go back like the phone's back button, so the home
-          // page returns to the same place with the same category, search and order.
-          // Otherwise (a shared link, a new tab) it opens the home page as usual.
-          let fromCard = false;
-          try {
-            fromCard = sessionStorage.getItem("moly-back") === p.slug;
-            sessionStorage.removeItem("moly-back");
-          } catch {}
-          if (fromCard && window.history.length > 1) {
+          // Opened from a product card: go back like the phone's back button, and the
+          // home page puts back the same place, category, search and order itself
+          // (see lib/return-place.ts). Otherwise (a shared link, a new tab) it opens
+          // the home page as usual.
+          if (markReturn(p.slug) && window.history.length > 1) {
             e.preventDefault();
             router.back();
           }

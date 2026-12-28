@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Category, Product } from "@/lib/content";
 import { cardPrice, categoryLabel } from "@/lib/content";
 import { pick } from "@/lib/i18n";
@@ -10,6 +10,7 @@ import { ProductImage } from "./ProductImage";
 import { Skeleton, markIfCached } from "./Skeleton";
 import { formatPrice } from "@/lib/format";
 import { track } from "@/lib/analytics";
+import { savePlace, scrollBackTo, takeReturn } from "@/lib/return-place";
 import { FaArrowDownWideShort, FaArrowUpWideShort } from "react-icons/fa6";
 
 // "All" or a category slug from content/categories.json.
@@ -65,6 +66,19 @@ export function Catalog({
 
   // Newest first (by Date added in the CMS) or oldest first; not saved, starts at newest.
   const [oldestFirst, setOldestFirst] = useState(false);
+
+  // Coming back with "Back to all products": restore the category, search, order
+  // and scroll position saved when the card was tapped (see lib/return-place.ts).
+  useEffect(() => {
+    const place = takeReturn();
+    if (!place) return;
+    requestAnimationFrame(() => {
+      setCat(place.cat);
+      setQ(place.q);
+      setOldestFirst(place.oldestFirst);
+      scrollBackTo(place.y);
+    });
+  }, []);
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const catMatch = (p: Product) =>
@@ -230,10 +244,8 @@ export function Catalog({
               href={`/products/${p.slug}`}
               onClick={() => {
                 track("product_click", p.name);
-                // Lets the product page's Back link go back here, to the same place (see ProductDetail).
-                try {
-                  sessionStorage.setItem("moly-back", p.slug);
-                } catch {}
+                // Lets the product page's Back link return here, to the same place.
+                savePlace({ slug: p.slug, y: window.scrollY, cat, q, oldestFirst });
               }}
               className="group flex min-w-0 flex-col gap-2.5 no-underline"
             >
