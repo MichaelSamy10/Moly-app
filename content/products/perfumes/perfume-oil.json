@@ -10,19 +10,19 @@
     {
       "en": "3 ml",
       "ar": "3 مل",
-      "price": "60",
+      "price": "59",
       "soldOut": false
     },
     {
       "en": "6 ml",
       "ar": "6 مل",
-      "price": "80",
+      "price": "79",
       "soldOut": false
     },
     {
       "en": "8 ml",
       "ar": "8 مل",
-      "price": "100",
+      "price": "99",
       "soldOut": false
     }
   ],
