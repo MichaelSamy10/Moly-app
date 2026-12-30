@@ -1,19 +1,15 @@
-# Database (being built for the admin dashboard)
+# Database and content
 
-The owner is moving from Pages CMS to an admin dashboard at `/admin`. Plan, in order:
-
-1. Database and photo storage, content copied in. **Database done**; photo storage (Vercel Blob) not connected yet.
-2. Passkey (fingerprint) login and admin invites. **Done**: see [admin.md](admin.md).
-3. Dashboard pages: products, then categories and scents, then About, Contact and site settings.
-4. Switch the site to read the database, then retire Pages CMS.
-
-**Until step 4 the site still reads `content/` and Pages CMS is where content is edited.** The database is only a copy.
+The site's content lives in the database and is edited in the admin dashboard at `/admin`. It replaced Pages CMS.
 
 ## Parts
 
-- Prisma Postgres (Vercel Storage, free plan), connected to Production and Preview. Variable used: `DATABASE_URL`.
+- Prisma Postgres (Vercel Storage, free plan). Variable used: `DATABASE_URL`.
+- Vercel Blob store `moly-photos` (public): photos uploaded in the dashboard. Photos uploaded earlier stay in `public/uploads/`.
 - `prisma/schema.prisma`: tables `Product`, `Category`, `Setting` (`site`, `about`, `contact`). Fields match `src/lib/content.ts`; change both together and add a migration (`npx prisma migrate dev --name <what>` with `DATABASE_URL` set to a local database).
-- The client is generated into `src/generated/prisma` (not committed) by `prisma generate`.
-- `scripts/db-build.mjs`, run by `npm run build`: on a **production** build only, applies migrations and runs `scripts/sync-content.ts`, which **replaces** the database content with the content files. A database error only prints "database: NOT updated" and the build goes on.
+- `src/lib/store.ts` `getContent()`: what the public pages read. Cached; every dashboard save calls `updateTag("content")`, so changes show at once.
+- `scripts/db-build.mjs`, run by `npm run build`, on **production** builds only: applies migrations, then `scripts/import-content.ts`, which moved the files in `content/` into the database **once** (it writes an `imported` setting and does nothing afterwards). A database error stops the build and the old version stays live.
 
-**At step 4, remove the sync from the build first**, or it would overwrite the dashboard's edits.
+## The `content/` folder
+
+No longer read by the live site. It is the old copy from Pages CMS, and it is still what local development shows when `DATABASE_URL` is not set.

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/TextPage";
-import { contact } from "@/lib/content";
+import { getContent } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Contact us" };
 
-export default function Contact() {
+export default async function Contact() {
+  const { contact } = await getContent();
   return <ContactPage socials={contact.socials} />;
 }

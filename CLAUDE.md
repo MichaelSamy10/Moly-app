@@ -4,7 +4,7 @@
 
 Catalog website for handmade candles, perfumes and giveaways. Customers browse products and order through WhatsApp; there is no cart or payment. Next.js 16 (App Router, Cache Components) with Tailwind CSS 4, in English and Arabic (right to left), light and dark mode. The live site is https://moly-app.vercel.app, deployed by Vercel from `main`.
 
-All content is JSON in `content/`, edited by the owner in Pages CMS (https://app.pagescms.org). The CMS form is defined in `.pages.yml`. Every CMS save is a commit on `main`.
+All content lives in a database and is edited by the owner in the admin dashboard at `/admin`. Pages CMS was retired; `content/` and `.pages.yml` are its old files and the live site does not read them.
 
 ## Start here
 
@@ -22,10 +22,10 @@ This file is the entry point. **Before changing a feature, read its file below. 
 | About and Contact pages | [docs/features/about-contact.md](docs/features/about-contact.md) | `src/components/TextPage.tsx` |
 | Analytics: visits, product clicks, order clicks (Google Analytics) | [docs/features/analytics.md](docs/features/analytics.md) | `src/lib/analytics.ts`, `src/app/layout.tsx` |
 | Google search: sitemap, robots.txt, Search Console verification | [docs/features/search-engines.md](docs/features/search-engines.md) | `src/app/sitemap.ts`, `src/app/robots.ts` |
-| Database (being built for the admin dashboard) | [docs/features/database.md](docs/features/database.md) | `prisma/`, `scripts/` |
-| Admin dashboard: fingerprint sign-in, invites (content editing not built yet) | [docs/features/admin.md](docs/features/admin.md) | `src/app/admin/`, `src/lib/admin/` |
+| Database and content | [docs/features/database.md](docs/features/database.md) | `prisma/`, `src/lib/store.ts` |
+| Admin dashboard: fingerprint sign-in, invites, editing content | [docs/features/admin.md](docs/features/admin.md) | `src/app/admin/`, `src/components/admin/` |
 | Security headers and account safety | [docs/features/security.md](docs/features/security.md) | `next.config.ts` |
-| Pages CMS setup and rules | [docs/features/pages-cms.md](docs/features/pages-cms.md) | `.pages.yml` |
+| Pages CMS (retired, kept for reference) | [docs/features/pages-cms.md](docs/features/pages-cms.md) | `.pages.yml` |
 | Every CMS field, one by one | [docs/CMS-FIELDS.md](docs/CMS-FIELDS.md) | |
 
 ## Commands
@@ -42,13 +42,13 @@ npm run build    # must pass before pushing
 ## Rules
 
 - **Ask the owner before starting any change** (explain what you will do first). **Once a change is done and tested, push it to `main` without asking again** (the owner's choice).
-- **Git: work directly on `main`, no branches** (the owner's choice). The owner edits content in Pages CMS all the time, so fetch `main` before starting and again before pushing, and rebase onto it if it moved. `main` deploys the live site, so run `npm run lint` and `npm run build`, and check the change in a browser where it affects the page, before pushing. Old `claude/*` branches on GitHub are left over from before; this session's GitHub access cannot delete remote branches, so the owner deletes them at https://github.com/MichaelSamy10/moly-app/branches.
-- **CMS field names must match** in `.pages.yml`, the JSON in `content/`, and the TypeScript types in `src/lib/content.ts`. See [docs/CMS-FIELDS.md](docs/CMS-FIELDS.md) for adding a field.
+- **Git: work directly on `main`, no branches** (the owner's choice). Fetch `main` before starting and again before pushing, and rebase onto it if it moved. `main` deploys the live site, so run `npm run lint` and `npm run build`, and check the change in a browser where it affects the page, before pushing. Old `claude/*` branches on GitHub are left over from before; this session's GitHub access cannot delete remote branches, so the owner deletes them at https://github.com/MichaelSamy10/moly-app/branches.
+- **Field names must match** in `prisma/schema.prisma`, the types in `src/lib/content.ts` and the dashboard forms in `src/components/admin/`.
 - **Quote `.pages.yml` labels** that contain commas or colons, and check the file still parses as YAML after editing.
-- **The CMS drops empty fields when it saves.** Code reading content must accept missing values; `normalize()` in `src/lib/content.ts` fills in defaults.
+- Read content through `getContent()` in `src/lib/store.ts`; `normalize()` in `src/lib/content.ts` fills in defaults.
 - **Product folders are category slugs.** `content/products/<slug>/` must match a category's `slug`. See [categories.md](docs/features/categories.md).
-- **The site lists products in the same order as Pages CMS.** If you change sorting in one place, change the other. See [products.md](docs/features/products.md).
-- **Text on buttons and labels** lives in `src/lib/i18n.ts` (English and Arabic), not in the CMS. Add both languages.
-- **Images** uploaded in the CMS go to `public/uploads/` and are referenced as `/uploads/...`.
-- **The owner is not a developer.** Explain changes in plain words and say what they will see in the CMS and on the site.
+- **The site and the dashboard list products newest first** (date added). If you change sorting in one place, change the other. See [products.md](docs/features/products.md).
+- **Text on buttons and labels** lives in `src/lib/i18n.ts` (English and Arabic), not in the dashboard. Add both languages.
+- **Images** uploaded in the dashboard go to Vercel Blob; older ones are in `public/uploads/` (`/uploads/...`).
+- **The owner is not a developer.** Explain changes in plain words and say what they will see in the dashboard and on the site.
 - `docs/Moly-Admin-Guide.pdf` is an older guide for the owner. It predates the product folders and may be out of date.

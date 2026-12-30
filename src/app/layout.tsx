@@ -7,22 +7,23 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PublicOnly } from "@/components/PublicOnly";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { site } from "@/lib/content";
+import { getContent } from "@/lib/store";
 
 const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["500", "600", "700"] });
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
 const naskh = Noto_Naskh_Arabic({ variable: "--font-naskh", subsets: ["arabic"], weight: ["500", "600", "700"] });
 const tajawal = Tajawal({ variable: "--font-tajawal", subsets: ["arabic"], weight: ["400", "500", "700"] });
 
-const gaId = site.googleAnalyticsId?.trim() ?? "";
-
-export const metadata: Metadata = {
-  title: { default: site.siteName, template: `%s · ${site.siteName}` },
-  description: "Handmade candles and perfumes. Browse the full collection and prices.",
-  ...(site.siteUrl ? { metadataBase: new URL(site.siteUrl) } : {}),
-  // Proves to Google Search Console that this site is ours (code set in the CMS site settings).
-  ...(site.googleVerification?.trim() ? { verification: { google: site.googleVerification.trim() } } : {}),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getContent();
+  return {
+    title: { default: site.siteName, template: `%s · ${site.siteName}` },
+    description: "Handmade candles and perfumes. Browse the full collection and prices.",
+    ...(site.siteUrl ? { metadataBase: new URL(site.siteUrl) } : {}),
+    // Proves to Google Search Console that this site is ours (code set in the site settings).
+    ...(site.googleVerification?.trim() ? { verification: { google: site.googleVerification.trim() } } : {}),
+  };
+}
 
 // Applies the saved theme/language before first paint to avoid a flash.
 const initScript = `try{var d=document.documentElement;if(localStorage.getItem('moly-theme')==='dark')d.dataset.theme='dark';if(localStorage.getItem('moly-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}`;
@@ -36,6 +37,8 @@ async function getCurrentYear() {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const year = await getCurrentYear();
+  const { site } = await getContent();
+  const gaId = site.googleAnalyticsId?.trim() ?? "";
   return (
     <html
       lang="en"
@@ -56,7 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </PublicOnly>
         </Providers>
       </body>
-      {/* Visits, page views and product clicks, only when a Measurement ID is set in the CMS. */}
+      {/* Visits, page views and product clicks, only when a Measurement ID is set in the site settings. */}
       {gaId && (
         <PublicOnly>
           <GoogleAnalytics gaId={gaId} />

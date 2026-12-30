@@ -4,7 +4,7 @@ Catalog website for handmade candles, perfumes and giveaways: customers browse p
 Next.js 16 (App Router) + Tailwind CSS. English / Arabic (right to left), light / dark mode.
 Live site: https://moly-app.vercel.app
 
-All content is plain JSON in `content/`, edited in Pages CMS:
+Content is edited in the admin dashboard at `/admin` and stored in a database (see [docs/features/database.md](docs/features/database.md)). The old Pages CMS files, not read by the live site:
 
 | File | What it controls |
 |---|---|
@@ -26,13 +26,9 @@ npm run lint
 npm run build
 ```
 
-## Edit with the CMS
+## Edit content
 
-1. Go to https://app.pagescms.org, sign in with GitHub and open this repo.
-2. Edit **Products** (one folder per category), **Categories**, **Category order**, **Site settings and links**, **About page** or **Contact page**, then Save. Each save is a commit on `main`.
-3. Vercel rebuilds automatically and the site updates in about a minute.
-
-To add a category, click **New folder** in **Products** and name it with the category slug (lowercase, dashes), e.g. `skin-care`. See [docs/features/categories.md](docs/features/categories.md).
+Open `/admin` on the website and sign in with your fingerprint.
 
 ## Notes
 

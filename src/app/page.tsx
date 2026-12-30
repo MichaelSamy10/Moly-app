@@ -1,13 +1,12 @@
 import { Catalog } from "@/components/Catalog";
-import { site } from "@/lib/content";
-import { getProducts } from "@/lib/products-server";
-import { getCategories } from "@/lib/categories-server";
+import { getContent } from "@/lib/store";
 
-export default function Home() {
+export default async function Home() {
+  const { products, categories, site } = await getContent();
   return (
     <Catalog
-      products={getProducts()}
-      categories={getCategories()}
+      products={products}
+      categories={categories}
       siteName={site.siteName}
       titleImage={site.catalogTitleImage?.trim()}
       currency={site.currency}

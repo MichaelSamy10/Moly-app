@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ProductDetail } from "@/components/ProductDetail";
-import { site } from "@/lib/content";
-import { getProduct, getProducts } from "@/lib/products-server";
-import { getCategories } from "@/lib/categories-server";
+import { getContent } from "@/lib/store";
 
-export function generateStaticParams() {
-  const all = getProducts();
+export async function generateStaticParams() {
+  const all = (await getContent()).products;
   // Cache Components needs at least one param; the placeholder 404s via notFound().
   return all.length ? all.map((p) => ({ slug: p.slug })) : [{ slug: "__none__" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProduct(slug);
+  const { products, site } = await getContent();
+  const p = products.find((x) => x.slug === slug);
   if (!p) return { title: "Not found" };
   return {
     // Just the product name (no " · Moly by Tina"), so Google Analytics lists products by name.
@@ -27,14 +27,24 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   };
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
+// The Suspense lets a product added after the site was built get its page on first visit.
+export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <Product params={params} />
+    </Suspense>
+  );
+}
+
+async function Product({ params }: Pick<PageProps<"/products/[slug]">, "params">) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const { products, categories, site } = await getContent();
+  const product = products.find((x) => x.slug === slug);
   if (!product) notFound();
   return (
     <ProductDetail
       product={product}
-      categories={getCategories()}
+      categories={categories}
       currency={site.currency}
       siteUrl={site.siteUrl}
       whatsappNumber={site.whatsappNumber}

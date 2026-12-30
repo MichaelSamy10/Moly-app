@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
     ];
   },
   partialPrefetching: true,
+  // Photo uploads from the admin dashboard (shrunk in the browser first).
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   turbopack: {
     rules: {
       "*.css": {

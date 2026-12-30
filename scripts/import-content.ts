@@ -1,7 +1,6 @@
-// Copies the content files (edited in Pages CMS) into the database, replacing what
-// is there. Runs on every production build while Pages CMS is still where content is
-// edited. REMOVE from the build when the admin dashboard takes over, or it would
-// overwrite the dashboard's edits. See docs/features/database.md.
+// One-time move of the content files (formerly edited in Pages CMS) into the database.
+// After it has run once it does nothing, so it never overwrites dashboard edits.
+// See docs/features/database.md.
 import fs from "node:fs";
 import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -25,6 +24,13 @@ function productFiles(dir: string): string[] {
 }
 
 async function main() {
+  const db = new PrismaClient({
+    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
+  });
+  if (await db.setting.findUnique({ where: { key: "imported" } })) {
+    console.log("database: content already moved, nothing to copy");
+    return db.$disconnect();
+  }
   const seen = new Set<string>();
   const products = productFiles(PRODUCTS_DIR).flatMap((file, position) => {
     const parts = path.relative(PRODUCTS_DIR, file).split(path.sep);
@@ -45,9 +51,7 @@ async function main() {
     value: json(path.join(process.cwd(), "content", `${key}.json`)),
   }));
 
-  const db = new PrismaClient({
-    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
-  });
+  settings.push({ key: "imported", value: new Date().toISOString() });
   try {
     await db.$transaction([
       db.product.deleteMany(),
@@ -57,7 +61,7 @@ async function main() {
       db.product.createMany({ data: products }),
       db.setting.createMany({ data: settings }),
     ]);
-    console.log(`database: copied ${products.length} products, ${categories.length} categories`);
+    console.log(`database: moved ${products.length} products, ${categories.length} categories`);
   } finally {
     await db.$disconnect();
   }
