@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PublicOnly } from "@/components/PublicOnly";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 import { getContent } from "@/lib/store";
 
 const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["500", "600", "700"] });
@@ -56,6 +57,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex-1">{children}</div>
           <PublicOnly>
             <Footer year={year} />
+            {/* Visitors and page views in Vercel (project → Analytics). */}
+            <Analytics />
           </PublicOnly>
         </Providers>
       </body>

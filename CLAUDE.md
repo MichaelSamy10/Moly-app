@@ -20,7 +20,7 @@ This file is the entry point. **Before changing a feature, read its file below. 
 | Language (English/Arabic) and light/dark mode | [docs/features/language-and-theme.md](docs/features/language-and-theme.md) | `src/lib/i18n.ts`, `src/components/Providers.tsx` |
 | Header, footer, logo and social icons | [docs/features/header-footer.md](docs/features/header-footer.md) | `Header.tsx`, `Footer.tsx`, `SocialIcon.tsx` |
 | About and Contact pages | [docs/features/about-contact.md](docs/features/about-contact.md) | `src/components/TextPage.tsx` |
-| Analytics: visits, product clicks, order clicks (Google Analytics) | [docs/features/analytics.md](docs/features/analytics.md) | `src/lib/analytics.ts`, `src/app/layout.tsx` |
+| Analytics: visits, product clicks, order clicks (Google Analytics); visits also in Vercel Web Analytics | [docs/features/analytics.md](docs/features/analytics.md) | `src/lib/analytics.ts`, `src/app/layout.tsx` |
 | Google search: sitemap, robots.txt, Search Console verification | [docs/features/search-engines.md](docs/features/search-engines.md) | `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Database and content | [docs/features/database.md](docs/features/database.md) | `prisma/`, `src/lib/store.ts` |
 | Admin dashboard: fingerprint sign-in, invites, editing content | [docs/features/admin.md](docs/features/admin.md) | `src/app/admin/`, `src/components/admin/` |
