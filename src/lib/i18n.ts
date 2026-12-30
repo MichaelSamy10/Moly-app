@@ -9,6 +9,8 @@ export type OrderInfo = {
   men: string[];
   other: string[];
   price: string;
+  // Price before sale, shown crossed out after the price; empty when not on sale.
+  priceBefore: string;
   url: string;
 };
 
@@ -51,6 +53,8 @@ export const T = {
     priceOnRequest: "Price on request",
     comingSoon: "Coming soon",
     newBadge: "New",
+    saleBadge: "Sale",
+    priceBeforeLabel: "Price before sale",
     soldOut: "Sold out",
     prevImage: "Previous image",
     nextImage: "Next image",
@@ -74,7 +78,7 @@ export const T = {
         o.women.length > 0 && `🌸 Women's scents: ${o.women.join(", ")}`,
         o.men.length > 0 && `🌿 Men's scents: ${o.men.join(", ")}`,
         o.other.length > 0 && `🌸 Scent: ${o.other.join(", ")}`,
-        !!o.price && `💰 Price: ${o.price}`,
+        !!o.price && `💰 Price: ${o.price}${o.priceBefore ? ` (instead of ~${o.priceBefore}~)` : ""}`,
         "",
         `🔗 ${o.url}`,
         "",
@@ -119,6 +123,8 @@ export const T = {
     priceOnRequest: "السعر عند الطلب",
     comingSoon: "قريباً",
     newBadge: "جديد",
+    saleBadge: "خصم",
+    priceBeforeLabel: "السعر قبل الخصم",
     soldOut: "نفدت الكمية",
     prevImage: "الصورة السابقة",
     nextImage: "الصورة التالية",
@@ -142,7 +148,7 @@ export const T = {
         o.women.length > 0 && `🌸 روائح للنساء: ${o.women.join("، ")}`,
         o.men.length > 0 && `🌿 روائح للرجال: ${o.men.join("، ")}`,
         o.other.length > 0 && `🌸 الرائحة: ${o.other.join("، ")}`,
-        !!o.price && `💰 السعر: ${o.price}`,
+        !!o.price && `💰 السعر: ${o.price}${o.priceBefore ? ` (بدلاً من ~${o.priceBefore}~)` : ""}`,
         "",
         `🔗 ${o.url}`,
         "",

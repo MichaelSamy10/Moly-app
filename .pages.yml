@@ -50,6 +50,9 @@ content:
       - name: price
         label: "Price (optional: a number, or a range with a dash, e.g. 120-150. Leave empty to use the size prices, or show \"Price on request\")"
         type: string
+      - name: priceBefore
+        label: "Price before sale (optional: when filled and higher than the price, a \"Sale\" badge shows and this price is shown crossed out. Leave empty for no sale)"
+        type: string
       - name: sizes
         label: "Sizes"
         type: object
@@ -63,6 +66,9 @@ content:
             type: string
           - name: price
             label: "Price for this size (a number or a range like 120-150; leave empty to use the product price)"
+            type: string
+          - name: priceBefore
+            label: "Price before sale for this size (optional; leave empty for no sale on this size)"
             type: string
           - name: soldOut
             label: "Sold out (when this size is picked, shows \"Sold out\" and disables the order button)"

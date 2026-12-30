@@ -21,6 +21,16 @@ Older products saved prices as numbers; `priceText()` in `src/lib/content.ts` co
 - **Size prices only:** each size in `sizes` can have a `price`. On the product page, the picked size's price shows, or the product price when that size has none.
 - **No price at all:** "Price on request".
 
+## Sale price (price before sale)
+
+Optional `priceBefore` on the product and on each size (CMS: "Price before sale"). Helpers in `src/lib/content.ts`:
+
+- `salePrice(price, before)`: the sale shows only when both are numbers (or ranges) and the price before sale is **higher** than the price (lowest numbers compared). Otherwise it is ignored, so a typo can't show a wrong sale.
+- **Product page** (`sizePriceBefore(p, i)`): for the picked size. A size with its own price uses its own price before sale, or the product's when the size costs the same as the product price. A size without a price uses the product price, with the size's price before sale or else the product's. Shows the price, the price before sale crossed out, and a "Sale" badge (`saleBadge` in `i18n.ts`, Arabic "خصم").
+- **Card** (`cardPriceBefore(p)`): crossed-out price next to the card price, matching `cardPrice()`. `onSale(p)` shows the "Sale" badge on the photo (next to "New") when the product or any size is on sale.
+- **WhatsApp message:** the price line adds "(instead of ~EGP 150.00~)", which WhatsApp shows crossed out.
+- Colours: `--sale` / `--onSale` in `src/app/globals.css` (light and dark).
+
 ## Card price
 
 The product card on the home page uses `cardPrice(p)` in `src/lib/content.ts`:

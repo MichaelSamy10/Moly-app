@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Category, Product } from "@/lib/content";
-import { cardPrice, categoryLabel } from "@/lib/content";
+import { cardPrice, cardPriceBefore, categoryLabel, onSale } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { useApp } from "./Providers";
 import { ProductImage } from "./ProductImage";
@@ -251,9 +251,18 @@ export function Catalog({
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-[22px]">
                 <ProductImage src={p.image} alt={name} label={t.shot} zoom />
-                {p.new && (
-                  <span className="absolute start-3 top-3 z-1 rounded-full bg-btn px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-on-btn shadow-sm">
-                    {t.newBadge}
+                {(p.new || onSale(p)) && (
+                  <span className="absolute start-3 top-3 z-1 flex flex-wrap gap-1.5">
+                    {p.new && (
+                      <span className="rounded-full bg-btn px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-on-btn shadow-sm">
+                        {t.newBadge}
+                      </span>
+                    )}
+                    {onSale(p) && (
+                      <span className="rounded-full bg-sale px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-on-sale shadow-sm">
+                        {t.saleBadge}
+                      </span>
+                    )}
                   </span>
                 )}
               </div>
@@ -271,8 +280,14 @@ export function Catalog({
               >
                 {name}
               </span>
-              <span className={`font-medium text-ink sm:text-base ${two ? "text-sm" : "text-base"}`}>
-                {formatPrice(cardPrice(p), currency, t.priceOnRequest)}
+              <span className={`flex flex-wrap items-baseline gap-x-2 font-medium text-ink sm:text-base ${two ? "text-sm" : "text-base"}`}>
+                <span>{formatPrice(cardPrice(p), currency, t.priceOnRequest)}</span>
+                {cardPriceBefore(p) && (
+                  <s className={`font-normal text-muted sm:text-sm ${two ? "text-xs" : "text-sm"}`}>
+                    <span className="sr-only">{t.priceBeforeLabel}: </span>
+                    {formatPrice(cardPriceBefore(p), currency, "")}
+                  </s>
+                )}
               </span>
             </Link>
           );

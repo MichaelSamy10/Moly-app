@@ -8,7 +8,8 @@ import { pick, type Lang } from "./i18n";
 // A size's photos, shown as a carousel on the product page.
 // soldOut: ticked in the CMS, picking this size shows "Sold out" and disables ordering.
 // price: this size's price; empty means use the product price.
-export type Size = { en: string; ar: string; price: string; soldOut: boolean };
+// priceBefore: optional price before sale for this size (see salePrice below).
+export type Size = { en: string; ar: string; price: string; priceBefore: string; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
 // soldOut: ticked in the CMS, picking this scent shows "Sold out" and disables ordering.
@@ -30,6 +31,9 @@ export type Product = {
   categories: string[];
   // Optional. Text so it can hold a range like "120-150"; empty when not set.
   price: string;
+  // Optional price before sale. When set (and higher than the price), a "Sale" badge
+  // shows and this price is shown crossed out. See docs/features/prices.md.
+  priceBefore: string;
   sizes: Size[];
   // Product page carousel; the same whichever size or scent is picked.
   images: string[];
@@ -122,6 +126,7 @@ export function normalize(p: Partial<Product>, category: string): Product {
         en: s(z.en),
         ar: s(z.ar),
         price: priceText(z.price),
+        priceBefore: priceText(z.priceBefore),
         soldOut: z.soldOut === true,
       }))
     : [];
@@ -131,6 +136,7 @@ export function normalize(p: Partial<Product>, category: string): Product {
     nameAr: s(p.nameAr),
     categories: category ? [category] : [],
     price: priceText(p.price),
+    priceBefore: priceText(p.priceBefore),
     sizes,
     images: Array.isArray(p.images) ? p.images.map(s).filter(Boolean) : [],
     scents: Array.isArray(p.scents)
@@ -171,4 +177,52 @@ export function cardPrice(p: Product): string {
 
 function isPrice(n: number) {
   return Number.isFinite(n) && n > 0;
+}
+
+// The lowest number in a price ("120-150" → 120), or NaN.
+function low(price: string) {
+  const nums = price.split(/[-–]/).map((x) => Number(x.trim().replace(/,/g, "")));
+  return nums.some((n) => !isPrice(n)) ? NaN : Math.min(...nums);
+}
+
+// The price before sale to show crossed out, or "" when there is no sale: both prices
+// must be numbers (or ranges) and the price before sale higher than the price.
+export function salePrice(price: string, before: string): string {
+  return before && price && low(before) > low(price) ? before : "";
+}
+
+// Price before sale for the picked size on the product page (i: the size, -1 for none).
+// A size with its own price uses its own price before sale, or the product's when the
+// size costs the same as the product price. A size without a price uses the product
+// price, with the size's price before sale or else the product's.
+export function sizePriceBefore(p: Product, i: number): string {
+  const z = p.sizes[i];
+  if (z?.price) return salePrice(z.price, z.priceBefore || (z.price === p.price ? p.priceBefore : ""));
+  return salePrice(p.price, z?.priceBefore || p.priceBefore);
+}
+
+// Price before sale on the product card, matching cardPrice(): the product's price before
+// sale (or that of a size costing the same as the product price), or for size prices the lowest to highest of each size's price before sale (or its
+// price when it has none).
+export function cardPriceBefore(p: Product): string {
+  if (p.price)
+    return salePrice(
+      p.price,
+      p.priceBefore || p.sizes.find((z) => z.price === p.price && z.priceBefore)?.priceBefore || "",
+    );
+  if (!p.sizes.some((z) => z.priceBefore)) return "";
+  const nums = p.sizes
+    .filter((z) => z.price)
+    .flatMap((z) => (salePrice(z.price, z.priceBefore) || z.price).split(/[-–]/))
+    .map((x) => Number(x.trim().replace(/,/g, "")))
+    .filter((n) => isPrice(n));
+  if (nums.length === 0) return "";
+  const lo = Math.min(...nums);
+  const hi = Math.max(...nums);
+  return salePrice(cardPrice(p), lo === hi ? String(lo) : `${lo}-${hi}`);
+}
+
+// True when the product, or any of its sizes, has a price before sale: shows the "Sale" badge.
+export function onSale(p: Product): boolean {
+  return !!cardPriceBefore(p) || p.sizes.some((_, i) => !!sizePriceBefore(p, i));
 }

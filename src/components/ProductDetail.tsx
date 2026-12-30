@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { markReturn } from "@/lib/return-place";
 import { useState, useSyncExternalStore } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
-import { categoryLabel, type Category, type Product } from "@/lib/content";
+import { categoryLabel, sizePriceBefore, type Category, type Product } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { formatPrice } from "@/lib/format";
 import { track } from "@/lib/analytics";
@@ -64,6 +64,9 @@ export function ProductDetail({
   // The picked size's price, or the product price when the size has none.
   const price = p.sizes[sizeIdx]?.price || p.price;
   const priceText = formatPrice(price, currency, t.priceOnRequest);
+  // Price before sale for the picked size (crossed out, with a "Sale" badge); "" when none.
+  const before = sizePriceBefore(p, sizeIdx);
+  const beforeText = before ? formatPrice(before, currency, "") : "";
   const notes = pick(lang, p.notes, p.notesAr);
   // Ordering is off when the picked size or any picked scent is sold out.
   const soldOut =
@@ -92,6 +95,7 @@ export function ProductDetail({
     men: pickedIn("men"),
     other: pickedIn(""),
     price: priceText,
+    priceBefore: beforeText,
     url: productUrl,
   });
   const orderUrl =
@@ -130,6 +134,17 @@ export function ProductDetail({
           </h1>
           <div className="flex flex-wrap items-center gap-3">
             <p className="m-0 text-[28px] font-medium">{priceText}</p>
+            {beforeText && (
+              <>
+                <s className="text-lg text-muted">
+                  <span className="sr-only">{t.priceBeforeLabel}: </span>
+                  {beforeText}
+                </s>
+                <span className="rounded-full bg-sale px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-on-sale">
+                  {t.saleBadge}
+                </span>
+              </>
+            )}
             {soldOut && (
               <span className="rounded-full bg-ink px-3 py-1 text-xs font-semibold uppercase tracking-[.1em] text-bg">
                 {t.soldOut}
