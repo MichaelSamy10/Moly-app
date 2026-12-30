@@ -5,7 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import { normalize, type Product } from "../src/lib/content";
+import { normalize, type Product, type Scent } from "../src/lib/content";
+import { buildLibrary, mapScents, spelledLike } from "../src/lib/scents";
 import { getCategories } from "../src/lib/categories-server";
 import { PRODUCTS_DIR } from "../src/lib/products-server";
 
@@ -23,12 +24,30 @@ function productFiles(dir: string): string[] {
     .sort();
 }
 
+// Second one-time step: make the dashboard's scent list from the products, and give
+// products the list's spelling (merges "coconut" / "Coconut").
+async function makeScentList(db: PrismaClient) {
+  if (await db.setting.findUnique({ where: { key: "scents" } })) return;
+  const rows = await db.product.findMany({ select: { slug: true, scents: true } });
+  const products = rows.map((r) => ({ slug: r.slug, scents: r.scents as unknown as Scent[] }));
+  const library = buildLibrary(products);
+  const spell = spelledLike(library);
+  await db.$transaction([
+    ...products
+      .filter((p) => p.scents.length)
+      .map((p) => db.product.update({ where: { slug: p.slug }, data: { scents: mapScents(p.scents, spell) } })),
+    db.setting.create({ data: { key: "scents", value: library } }),
+  ]);
+  console.log(`database: made the scent list (${library.length} scents)`);
+}
+
 async function main() {
   const db = new PrismaClient({
     adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
   });
   if (await db.setting.findUnique({ where: { key: "imported" } })) {
     console.log("database: content already moved, nothing to copy");
+    await makeScentList(db);
     return db.$disconnect();
   }
   const seen = new Set<string>();
@@ -62,6 +81,7 @@ async function main() {
       db.setting.createMany({ data: settings }),
     ]);
     console.log(`database: moved ${products.length} products, ${categories.length} categories`);
+    await makeScentList(db);
   } finally {
     await db.$disconnect();
   }

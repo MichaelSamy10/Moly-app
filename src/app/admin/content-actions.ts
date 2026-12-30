@@ -7,7 +7,9 @@ import { put } from "@vercel/blob";
 import { updateTag } from "next/cache";
 import { currentAdmin } from "@/lib/admin/auth";
 import { db } from "@/lib/admin/db";
-import { normalize, type Product, type Site, type TextPageContent } from "@/lib/content";
+import { readScents } from "@/lib/admin/read";
+import { normalize, type Product, type Scent, type Site, type TextPageContent } from "@/lib/content";
+import { mapScents, scentKey, type LibraryScent } from "@/lib/scents";
 import { CONTENT_TAG } from "@/lib/store";
 
 type Result = { error?: string };
@@ -108,6 +110,56 @@ export async function saveSite(input: Site): Promise<Result> {
 export async function saveAbout(input: TextPageContent): Promise<Result> {
   if (!(await currentAdmin())) return { error: SIGN_IN };
   await saveSetting("about", { body: text(input.body), bodyAr: text(input.bodyAr) });
+  return {};
+}
+
+// The whole scent list. `was` is an entry's key before editing ("" for a new one):
+// products follow a rename, and lose a scent that is no longer in the list.
+export async function saveScents(list: (LibraryScent & { was: string })[]): Promise<Result> {
+  if (!(await currentAdmin())) return { error: SIGN_IN };
+  const rows = list.map((s) => ({
+    was: text(s.was),
+    en: text(s.en),
+    ar: text(s.ar),
+    gender: s.gender === "women" || s.gender === "men" ? s.gender : ("" as const),
+  }));
+  if (rows.some((s) => !s.en)) return { error: "Every scent needs an English name." };
+  if (new Set(rows.map(scentKey)).size !== rows.length) return { error: "The same scent is in the list twice." };
+
+  const renamed = new Map(rows.filter((r) => r.was).map((r) => [r.was, r]));
+  const removed = new Set((await readScents()).map(scentKey).filter((k) => !renamed.has(k)));
+  const products = await db().product.findMany({ select: { slug: true, scents: true } });
+  const updates = products.flatMap(({ slug, scents }) => {
+    const before = scents as unknown as Scent[];
+    const after = mapScents(before, (s) => {
+      const to = renamed.get(scentKey(s));
+      if (to) return { en: to.en, ar: to.ar, gender: to.gender, soldOut: s.soldOut };
+      return removed.has(scentKey(s)) ? null : s;
+    });
+    return JSON.stringify(after) === JSON.stringify(before) ? [] : [db().product.update({ where: { slug }, data: { scents: after } })];
+  });
+  const value = rows.map(({ en, ar, gender }) => ({ en, ar, gender }));
+  await db().$transaction([...updates, db().setting.upsert({ where: { key: "scents" }, create: { key: "scents", value }, update: { value } })]);
+  updateTag(CONTENT_TAG);
+  return {};
+}
+
+// Puts one scent on exactly these products (and takes it off the others).
+export async function setScentProducts(key: string, slugs: string[]): Promise<Result> {
+  if (!(await currentAdmin())) return { error: SIGN_IN };
+  const scent = (await readScents()).find((s) => scentKey(s) === key);
+  if (!scent) return { error: "That scent is no longer in the list." };
+  const chosen = new Set(slugs);
+  const products = await db().product.findMany({ select: { slug: true, scents: true } });
+  const updates = products.flatMap(({ slug, scents }) => {
+    const list = scents as unknown as Scent[];
+    const has = list.some((s) => scentKey(s) === key);
+    if (has === chosen.has(slug)) return [];
+    const next = has ? list.filter((s) => scentKey(s) !== key) : [...list, { ...scent, soldOut: false }];
+    return [db().product.update({ where: { slug }, data: { scents: next } })];
+  });
+  await db().$transaction(updates);
+  updateTag(CONTENT_TAG);
   return {};
 }
 

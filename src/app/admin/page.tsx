@@ -25,6 +25,7 @@ async function Home() {
       <nav className="flex flex-col gap-3">
         {[
           ["/admin/products", "Products"],
+          ["/admin/scents", "Scents"],
           ["/admin/categories", "Categories"],
           ["/admin/about", "About page"],
           ["/admin/settings", "Site settings"],

@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import { deleteProduct, saveProduct } from "@/app/admin/content-actions";
-import type { Category, Product, ScentGender } from "@/lib/content";
+import type { Category, Product } from "@/lib/content";
+import type { LibraryScent } from "@/lib/scents";
 import { Check, Field, List, Photos, useSave } from "./fields";
+import { ScentPicker } from "./ScentPicker";
 import { input, linkButton } from "./ui";
 
 // Today on the admin's phone, as yyyy-MM-dd.
 const today = () => new Date().toLocaleDateString("en-CA");
 
-export function ProductForm({ product, categories }: { product: Product | null; categories: Category[] }) {
+export function ProductForm({ product, categories, library }: { product: Product | null; categories: Category[]; library: LibraryScent[] }) {
   const [p, setP] = useState<Product & { category: string }>(() =>
     product
       ? { ...product, category: product.categories[0] ?? "" }
@@ -62,23 +64,7 @@ export function ProductForm({ product, categories }: { product: Product | null; 
           </>
         )}
       </List>
-      <List title="Scents" items={p.scents} onChange={(scents) => set({ scents })} add="Add scent" empty={{ en: "", ar: "", gender: "" as ScentGender, soldOut: false }}>
-        {(z, change) => (
-          <>
-            <Field label="Scent (English)" value={z.en} onChange={(en) => change({ en })} />
-            <Field label="Scent (Arabic)" value={z.ar} onChange={(ar) => change({ ar })} rtl />
-            <label className="flex flex-col gap-1.5 text-sm font-semibold">
-              For
-              <select value={z.gender} onChange={(e) => change({ gender: e.target.value as ScentGender })} className={`${input} font-normal`}>
-                <option value="">Everyone (plain list)</option>
-                <option value="women">Women</option>
-                <option value="men">Men</option>
-              </select>
-            </label>
-            <Check label="Sold out" checked={z.soldOut} onChange={(soldOut) => change({ soldOut })} />
-          </>
-        )}
-      </List>
+      <ScentPicker library={library} value={p.scents} onChange={(scents) => set({ scents })} />
       <Field label="Description (English)" multiline value={p.description} onChange={(description) => set({ description })} />
       <Field label="Description (Arabic)" multiline rtl value={p.descriptionAr} onChange={(descriptionAr) => set({ descriptionAr })} />
       <Field label="Scent notes (English)" multiline value={p.notes} onChange={(notes) => set({ notes })} />
