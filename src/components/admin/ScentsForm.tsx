@@ -4,49 +4,128 @@ import { useState } from "react";
 import { saveScents, setScentProducts } from "@/app/admin/content-actions";
 import type { ScentGender } from "@/lib/content";
 import { scentKey, type LibraryScent } from "@/lib/scents";
-import { Check, Field, List, useSave } from "./fields";
-import { input, linkButton } from "./ui";
+import { Check, Field, useSave } from "./fields";
+import { button, input, linkButton } from "./ui";
 
 type Row = LibraryScent & { was: string };
+type Save = (next: Row[]) => Promise<boolean>;
 
+const groups = [
+  { gender: "women", title: "Women", other: "men" },
+  { gender: "men", title: "Men", other: "women" },
+  { gender: "", title: "Everyone", other: "women" },
+] as const;
+
+// Two lists. Every change (add, rename, move, remove) is saved straight away.
 export function ScentsForm({ scents, used }: { scents: LibraryScent[]; used: Record<string, number> }) {
   const [list, setList] = useState<Row[]>(() => scents.map((s) => ({ ...s, was: scentKey(s) })));
-  const { save, bar } = useSave();
+  const [counts, setCounts] = useState(used);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ error?: string; ok?: string }>({});
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const kept = new Set(list.map((s) => s.was));
-    const lost = scents.filter((s) => !kept.has(scentKey(s)) && used[scentKey(s)]);
-    if (lost.length && !window.confirm(`This also takes ${lost.map((s) => s.en).join(", ")} off the products using it. Continue?`)) return;
-    save(() => saveScents(list), () => window.location.reload());
+  const save: Save = async (next) => {
+    setBusy(true);
+    setMessage({});
+    let error: string | undefined;
+    try {
+      ({ error } = await saveScents(next));
+    } catch {
+      error = "It could not be saved. Check your internet and try again.";
+    }
+    setBusy(false);
+    if (error) {
+      setMessage({ error });
+      return false;
+    }
+    setCounts((old) => Object.fromEntries(next.map((s) => [scentKey(s), old[s.was] ?? 0])));
+    setList(next.map((s) => ({ ...s, en: s.en.trim(), ar: s.ar.trim(), was: scentKey(s) })));
+    setMessage({ ok: "Saved. The website is updated." });
+    return true;
   };
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={submit}>
-      <p className="m-0 text-muted">Add each scent once, then tick it in the products. Press Save before using “Add to products”.</p>
-      <List title={`${list.length} scents`} items={list} onChange={setList} add="Add scent" empty={{ was: "", en: "", ar: "", gender: "" as ScentGender }}>
-        {(s, change) => (
-          <>
-            <Field label="Scent (English)" value={s.en} onChange={(en) => change({ en })} />
-            <Field label="Scent (Arabic)" value={s.ar} onChange={(ar) => change({ ar })} rtl />
-            <label className="flex flex-col gap-1.5 text-sm font-semibold">
-              For
-              <select value={s.gender} onChange={(e) => change({ gender: e.target.value as ScentGender })} className={`${input} font-normal`}>
-                <option value="">Everyone (plain list)</option>
-                <option value="women">Women</option>
-                <option value="men">Men</option>
-              </select>
-            </label>
-            {s.was && (
-              <a href={`/admin/scents/products?scent=${encodeURIComponent(s.was)}`} className={`${linkButton} self-start`}>
-                Add to products ({used[s.was] ?? 0})
-              </a>
-            )}
-          </>
-        )}
-      </List>
-      {bar}
+    <div className="flex flex-col gap-6">
+      {/* Stays in view, so the result shows wherever you are in the list. */}
+      <p role="status" className={`sticky top-2 z-1 m-0 rounded-full bg-surface px-4 py-2 text-sm font-semibold empty:hidden ${message.error ? "text-sale" : "text-accent"}`}>
+        {busy ? "Saving…" : message.error || message.ok}
+      </p>
+      {groups.map(({ gender, title, other }) => {
+        const rows = list.filter((s) => s.gender === gender);
+        // "Everyone" only shows if a scent was made without a group.
+        if (!gender && !rows.length) return null;
+        return (
+          <section key={gender} className="flex flex-col gap-2">
+            <h2 className="m-0 text-lg font-semibold">
+              {title} ({rows.length})
+            </h2>
+            {gender && <AddScent title={title} busy={busy} onAdd={(en, ar) => save([...list, { was: "", en, ar, gender }])} />}
+            {rows.map((s) => (
+              <ScentRow key={s.was} scent={s} count={counts[s.was] ?? 0} busy={busy} other={other}
+                onSave={(patch) => save(list.map((x) => (x === s ? { ...x, ...patch } : x)))}
+                onRemove={() => {
+                  const uses = counts[s.was] ?? 0;
+                  if (window.confirm(uses ? `Remove ${s.en}? It is also taken off ${uses} products.` : `Remove ${s.en}?`))
+                    save(list.filter((x) => x !== s));
+                }} />
+            ))}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function AddScent({ title, busy, onAdd }: { title: string; busy: boolean; onAdd: (en: string, ar: string) => Promise<boolean> }) {
+  const [en, setEn] = useState("");
+  const [ar, setAr] = useState("");
+  return (
+    <form
+      className="flex flex-col gap-2 rounded-[20px] border border-line p-3"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (en.trim() && (await onAdd(en, ar))) {
+          setEn("");
+          setAr("");
+        }
+      }}
+    >
+      <div className="flex gap-2">
+        <input aria-label={`New scent for ${title}`} placeholder="New scent name" value={en} onChange={(e) => setEn(e.target.value)} className={input} />
+        <button type="submit" disabled={busy || !en.trim()} className={`${button} flex-none`}>Add</button>
+      </div>
+      <input aria-label={`Arabic name of the new scent for ${title}`} placeholder="Arabic name (optional)" dir="rtl" value={ar} onChange={(e) => setAr(e.target.value)} className={input} />
     </form>
+  );
+}
+
+function ScentRow({ scent, count, busy, other, onSave, onRemove }: {
+  scent: Row; count: number; busy: boolean; other: ScentGender; onSave: (patch: Partial<Row>) => Promise<boolean>; onRemove: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [en, setEn] = useState(scent.en);
+  const [ar, setAr] = useState(scent.ar);
+  return (
+    <div data-scent={scent.en} className="flex flex-col gap-3 rounded-[20px] bg-surface px-4 py-2">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 border-0 bg-transparent p-0 text-left text-base text-ink">
+        <span className="font-semibold">{scent.en}</span>
+        <span className="flex-none text-sm text-muted">{count} {count === 1 ? "product" : "products"} {open ? "▴" : "▾"}</span>
+      </button>
+      {open && (
+        <form className="flex flex-col gap-3 pb-2" onSubmit={async (e) => { e.preventDefault(); if (await onSave({ en, ar })) setOpen(false); }}>
+          <Field label="Name (English)" value={en} onChange={setEn} />
+          <Field label="Name (Arabic)" value={ar} onChange={setAr} rtl />
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" disabled={busy} className={linkButton}>Save name</button>
+            <a href={`/admin/scents/products?scent=${encodeURIComponent(scent.was)}`} className={linkButton}>Add to products</a>
+            <button type="button" disabled={busy} className={linkButton} onClick={() => onSave({ gender: other })}>
+              Move to {other === "men" ? "Men" : "Women"}
+            </button>
+            <button type="button" disabled={busy} className={linkButton} onClick={onRemove}>Remove</button>
+          </div>
+        </form>
+      )}
+    </div>
   );
 }
 

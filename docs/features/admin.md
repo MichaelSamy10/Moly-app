@@ -7,7 +7,7 @@
 - Pages: `/admin/products`, `/admin/categories`, `/admin/about`, `/admin/settings`.
 - Saving goes through `src/app/admin/content-actions.ts` (**each action checks who is calling**). Links must be http, https, mailto or tel.
 - A product's page address (slug) is made from its English name when it is added and never changes, so shared links keep working. Products are listed newest "date added" first.
-- `/admin/scents` is the scent list (setting `scents`, `src/lib/scents.ts`). A product form ticks scents from it; each product keeps its own copy with "sold out". Renaming updates the copies, removing takes the scent off products. "Add to products" ticks one scent onto many products. The first list was made from the products by `scripts/import-content.ts`.
+- `/admin/scents` is the scent list (setting `scents`, `src/lib/scents.ts`), shown as a Women list and a Men list, each with a quick "add" box; every change saves at once. A product form ticks scents from it; each product keeps its own copy with "sold out". Renaming updates the copies, removing takes the scent off products. "Add to products" ticks one scent onto many products. The first list was made from the products by `scripts/import-content.ts`.
 - Scent groups ("For women / men") and sizes are part of each product. A category with products cannot be deleted.
 - Photos are shrunk in the browser (longest side 1600px) and uploaded to Vercel Blob.
 
