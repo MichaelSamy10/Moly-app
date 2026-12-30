@@ -27,7 +27,6 @@ async function Home() {
           ["/admin/products", "Products"],
           ["/admin/categories", "Categories"],
           ["/admin/about", "About page"],
-          ["/admin/contact", "Contact page"],
           ["/admin/settings", "Site settings"],
           ["/admin/admins", "Admins"],
         ].map(([href, label]) => (

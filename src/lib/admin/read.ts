@@ -1,7 +1,7 @@
 // Server-only: the dashboard reads the database directly (never cached), so it
 // always shows the latest saved values, hidden products included.
-import type { ContactContent, Site, TextPageContent } from "@/lib/content";
-import { about, contact, site } from "@/lib/content";
+import type { Site, TextPageContent } from "@/lib/content";
+import { about, site } from "@/lib/content";
 import { db } from "./db";
 
 export const readCategories = async () =>
@@ -11,4 +11,3 @@ const setting = async <T,>(key: string, fallback: T) => ((await db().setting.fin
 
 export const readSite = () => setting<Site>("site", site);
 export const readAbout = () => setting<TextPageContent>("about", about);
-export const readContact = () => setting<ContactContent>("contact", contact);

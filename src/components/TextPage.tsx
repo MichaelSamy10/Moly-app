@@ -1,18 +1,18 @@
 "use client";
 
-import type { ContactLink } from "@/lib/content";
 import { pick } from "@/lib/i18n";
+import { aboutTitle, contactLinks } from "@/lib/static-content";
 import { useApp } from "./Providers";
 import { SocialIcon } from "./SocialIcon";
 
 const h1 = "m-0 font-serif text-[clamp(36px,6vw,56px)] font-semibold leading-[1.05]";
 
-export function AboutPage({ title, titleAr, body, bodyAr }: { title: string; titleAr: string; body: string; bodyAr: string }) {
+export function AboutPage({ body, bodyAr }: { body: string; bodyAr: string }) {
   const { lang } = useApp();
   const paras = pick(lang, body, bodyAr).split(/\n\s*\n/).filter(Boolean);
   return (
     <main className="mx-auto max-w-[720px] px-6 pb-20 pt-14">
-      <h1 className={`${h1} mb-6`}>{pick(lang, title, titleAr)}</h1>
+      <h1 className={`${h1} mb-6`}>{pick(lang, aboutTitle.en, aboutTitle.ar)}</h1>
       {paras.map((para, i) => (
         <p key={i} className="mb-[18px] mt-0 text-lg leading-[1.7]">{para}</p>
       ))}
@@ -20,14 +20,14 @@ export function AboutPage({ title, titleAr, body, bodyAr }: { title: string; tit
   );
 }
 
-export function ContactPage({ socials }: { socials: ContactLink[] }) {
+export function ContactPage() {
   const { lang, t } = useApp();
   return (
     <main className="mx-auto max-w-[720px] px-6 pb-20 pt-14">
       <h1 className={`${h1} mb-4`}>{t.navContact}</h1>
       <p className="mb-8 mt-0 text-lg leading-[1.7] text-muted">{t.contactIntro}</p>
       <div className="flex flex-col gap-3">
-        {socials.map((s) => (
+        {contactLinks.map((s) => (
           <a
             key={s.platform + s.messageUrl}
             href={s.messageUrl}

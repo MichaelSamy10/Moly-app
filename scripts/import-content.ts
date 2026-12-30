@@ -46,7 +46,7 @@ async function main() {
     return [{ ...rest, category, isNew, position }];
   });
   const categories = getCategories().map((c, position) => ({ ...c, position }));
-  const settings = ["site", "about", "contact"].map((key) => ({
+  const settings = ["site", "about"].map((key) => ({
     key,
     value: json(path.join(process.cwd(), "content", `${key}.json`)),
   }));

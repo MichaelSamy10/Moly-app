@@ -1,10 +1,10 @@
 # Admin dashboard
 
-`/admin` on the live site. Admins edit products, categories, the About and Contact pages and site settings (see [database.md](database.md)). English only, without the site header, footer or analytics, and marked `noindex`.
+`/admin` on the live site. Admins edit products, categories, the About page text and site settings (see [database.md](database.md)). English only, without the site header, footer or analytics, and marked `noindex`.
 
 ## Editing content
 
-- Pages: `/admin/products`, `/admin/categories`, `/admin/about`, `/admin/contact`, `/admin/settings`.
+- Pages: `/admin/products`, `/admin/categories`, `/admin/about`, `/admin/settings`.
 - Saving goes through `src/app/admin/content-actions.ts` (**each action checks who is calling**). Links must be http, https, mailto or tel.
 - A product's page address (slug) is made from its English name when it is added and never changes, so shared links keep working. Products are listed newest "date added" first.
 - Scent groups ("For women / men") and sizes are part of each product. A category with products cannot be deleted.

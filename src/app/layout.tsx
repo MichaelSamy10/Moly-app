@@ -55,7 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </PublicOnly>
           <div className="flex-1">{children}</div>
           <PublicOnly>
-            <Footer socials={site.socials} year={year} />
+            <Footer year={year} />
           </PublicOnly>
         </Providers>
       </body>

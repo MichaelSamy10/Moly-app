@@ -7,7 +7,7 @@ import { put } from "@vercel/blob";
 import { updateTag } from "next/cache";
 import { currentAdmin } from "@/lib/admin/auth";
 import { db } from "@/lib/admin/db";
-import { normalize, type ContactContent, type Product, type Site, type TextPageContent } from "@/lib/content";
+import { normalize, type Product, type Site, type TextPageContent } from "@/lib/content";
 import { CONTENT_TAG } from "@/lib/store";
 
 type Result = { error?: string };
@@ -79,16 +79,13 @@ export async function saveCategories(list: { slug: string; label: string; labelA
   return {};
 }
 
-async function saveSetting(key: "site" | "about" | "contact", value: Site | TextPageContent | ContactContent) {
+async function saveSetting(key: "site" | "about", value: Site | TextPageContent) {
   await db().setting.upsert({ where: { key }, create: { key, value }, update: { value } });
   updateTag(CONTENT_TAG);
 }
 
 export async function saveSite(input: Site): Promise<Result> {
   if (!(await currentAdmin())) return { error: SIGN_IN };
-  const socials = (input.socials ?? []).map((s) => ({
-    platform: text(s.platform), platformAr: text(s.platformAr), handle: text(s.handle), handleAr: text(s.handleAr), url: text(s.url),
-  })).filter((s) => s.platform);
   const site: Site = {
     siteName: text(input.siteName),
     logo: text(input.logo),
@@ -98,11 +95,9 @@ export async function saveSite(input: Site): Promise<Result> {
     googleAnalyticsId: text(input.googleAnalyticsId),
     googleVerification: text(input.googleVerification),
     catalogTitleImage: text(input.catalogTitleImage),
-    socials,
   };
   if (!site.siteName) return { error: "Type the site name." };
   if (site.siteUrl && !/^https:\/\/[^\s/]+/i.test(site.siteUrl)) return { error: "The website address must start with https://" };
-  if (socials.some((s) => badLink(s.url))) return { error: "Profile links must start with https://" };
   if ([site.logo, site.catalogTitleImage].some(badImage)) return { error: "A photo address is not valid." };
   await saveSetting("site", site);
   return {};
@@ -110,17 +105,7 @@ export async function saveSite(input: Site): Promise<Result> {
 
 export async function saveAbout(input: TextPageContent): Promise<Result> {
   if (!(await currentAdmin())) return { error: SIGN_IN };
-  await saveSetting("about", { title: text(input.title), titleAr: text(input.titleAr), body: text(input.body), bodyAr: text(input.bodyAr) });
-  return {};
-}
-
-export async function saveContact(input: ContactContent): Promise<Result> {
-  if (!(await currentAdmin())) return { error: SIGN_IN };
-  const socials = (input.socials ?? []).map((s) => ({
-    platform: text(s.platform), platformAr: text(s.platformAr), handle: text(s.handle), handleAr: text(s.handleAr), messageUrl: text(s.messageUrl),
-  })).filter((s) => s.platform);
-  if (socials.some((s) => badLink(s.messageUrl))) return { error: "Message links must start with https://" };
-  await saveSetting("contact", { socials });
+  await saveSetting("about", { body: text(input.body), bodyAr: text(input.bodyAr) });
   return {};
 }
 

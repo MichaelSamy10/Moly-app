@@ -2,7 +2,6 @@
 // Products are read from content/products/ by products-server.ts.
 import siteFile from "../../content/site.json";
 import aboutFile from "../../content/about.json";
-import contactFile from "../../content/contact.json";
 import { pick, type Lang } from "./i18n";
 
 // A size's photos, shown as a carousel on the product page.
@@ -82,23 +81,16 @@ export type Site = {
   googleVerification?: string;
   // Image shown as the home page heading (required in the CMS).
   catalogTitleImage: string;
-  socials: Social[];
 };
 
+// The About page text (its title is in static-content.ts).
 export type TextPageContent = {
-  title: string;
-  titleAr: string;
   body: string;
   bodyAr: string;
 };
 
-export type ContactContent = {
-  socials: ContactLink[];
-};
-
 export const site = siteFile as Site;
 export const about = aboutFile as TextPageContent;
-export const contact = contactFile as ContactContent;
 
 // Name of the first category a product belongs to, in the current language.
 export function categoryLabel(

@@ -6,5 +6,5 @@ export const metadata: Metadata = { title: "About" };
 
 export default async function About() {
   const { about } = await getContent();
-  return <AboutPage title={about.title} titleAr={about.titleAr} body={about.body} bodyAr={about.bodyAr} />;
+  return <AboutPage body={about.body} bodyAr={about.bodyAr} />;
 }
