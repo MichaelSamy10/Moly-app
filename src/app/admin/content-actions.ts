@@ -95,7 +95,9 @@ export async function saveSite(input: Site): Promise<Result> {
     googleAnalyticsId: text(input.googleAnalyticsId),
     googleVerification: text(input.googleVerification),
     catalogTitleImage: text(input.catalogTitleImage),
+    discount: text(input.discount),
   };
+  if (site.discount && !/^\d{1,2}$/.test(site.discount)) return { error: "The discount must be a whole number from 0 to 99." };
   if (!site.siteName) return { error: "Type the site name." };
   if (site.siteUrl && !/^https:\/\/[^\s/]+/i.test(site.siteUrl)) return { error: "The website address must start with https://" };
   if ([site.logo, site.catalogTitleImage].some(badImage)) return { error: "A photo address is not valid." };

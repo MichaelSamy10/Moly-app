@@ -81,6 +81,8 @@ export type Site = {
   googleVerification?: string;
   // Image shown as the home page heading (required in the CMS).
   catalogTitleImage: string;
+  // Percent off every product without its own sale (1-99). Empty: no discount.
+  discount?: string;
 };
 
 // The About page text (its title is in static-content.ts).
@@ -217,4 +219,25 @@ export function cardPriceBefore(p: Product): string {
 // True when the product, or any of its sizes, has a price before sale: shows the "Sale" badge.
 export function onSale(p: Product): boolean {
   return !!cardPriceBefore(p) || p.sizes.some((_, i) => !!sizePriceBefore(p, i));
+}
+
+// "150" with 20% off → "120"; a range gets both ends cut. Whole numbers. A price that
+// is not a number, or too small to cut, is returned unchanged.
+function cutPrice(price: string, percent: number): string {
+  if (Number.isNaN(low(price))) return price;
+  const nums = price.split(/[-–]/).map((x) => Number(x.trim().replace(/,/g, "")));
+  const cut = nums.map((n) => Math.round((n * (100 - percent)) / 100));
+  return cut.every(isPrice) && low(price) > Math.min(...cut) ? cut.join("-") : price;
+}
+
+// The site-wide discount from site settings. A product with its own sale stays as it
+// is. Only what visitors see changes: stored prices are never touched.
+export function applyDiscount(p: Product, discount: string | undefined): Product {
+  const percent = Number(discount);
+  if (!Number.isInteger(percent) || percent < 1 || percent > 99 || onSale(p)) return p;
+  const cut = <T extends { price: string; priceBefore: string }>(item: T): T => {
+    const price = cutPrice(item.price, percent);
+    return price === item.price ? item : { ...item, price, priceBefore: item.price };
+  };
+  return { ...cut(p), sizes: p.sizes.map(cut) };
 }

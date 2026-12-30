@@ -13,6 +13,8 @@ export function SiteForm({ site }: { site: Site }) {
   const { save, bar } = useSave();
   return (
     <form className={form} onSubmit={(e) => { e.preventDefault(); save(() => saveSite(s)); }}>
+      <Field label="Discount on everything (%)" type="number" value={s.discount ?? ""} onChange={(discount) => set({ discount })}
+        hint="e.g. 20. Products with their own sale stay as they are. Empty or 0: no discount. Your prices are not changed." />
       <Field label="Site name" value={s.siteName} onChange={(siteName) => set({ siteName })} />
       <Photos label="Logo" value={s.logo ? [s.logo] : []} onChange={(v) => set({ logo: v[0] ?? "" })} />
       <Photos label="Home title image" value={s.catalogTitleImage ? [s.catalogTitleImage] : []} onChange={(v) => set({ catalogTitleImage: v[0] ?? "" })} />

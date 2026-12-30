@@ -5,7 +5,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./admin/db";
 import { getCategories } from "./categories-server";
-import { about, normalize, site, type Category, type Product, type Site, type TextPageContent } from "./content";
+import { about, applyDiscount, normalize, site, type Category, type Product, type Site, type TextPageContent } from "./content";
 import { getProducts } from "./products-server";
 
 export const CONTENT_TAG = "content";
@@ -24,7 +24,7 @@ export async function getContent(): Promise<Content> {
   cacheLife("days");
 
   if (!process.env.DATABASE_URL)
-    return { products: getProducts(), categories: getCategories(), site, about };
+    return { products: getProducts().map((p) => applyDiscount(p, site.discount)), categories: getCategories(), site, about };
 
   // A database error throws: a failed build keeps the old site live.
   const [rows, categories, settings] = await Promise.all([
@@ -33,10 +33,11 @@ export async function getContent(): Promise<Content> {
     db().setting.findMany(),
   ]);
   const setting = <T>(key: string, fallback: T) => (settings.find((s) => s.key === key)?.value as T) ?? fallback;
+  const current = setting("site", site);
   return {
-    products: rows.map(rowToProduct),
+    products: rows.map((row) => applyDiscount(rowToProduct(row), current.discount)),
     categories: categories.map(({ slug, label, labelAr }) => ({ slug, label, labelAr })),
-    site: setting("site", site),
+    site: current,
     about: setting("about", about),
   };
 }

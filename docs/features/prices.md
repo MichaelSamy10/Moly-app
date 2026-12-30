@@ -42,3 +42,7 @@ The product card on the home page uses `cardPrice(p)` in `src/lib/content.ts`:
 ## WhatsApp message
 
 The order message includes the price text shown on the product page (see [product-page.md](product-page.md)).
+
+## Discount on everything
+
+**Site settings → Discount on everything (%)** in the dashboard. `applyDiscount()` in `src/lib/content.ts`, applied in `src/lib/store.ts` when the public pages read the content: each price (and size price, both ends of a range) is cut and rounded to a whole number, the normal price is shown crossed out with the Sale badge, and the WhatsApp message uses the discounted price. A product that already has its own sale (on the product or any size) is left as it is. Stored prices never change, so emptying the box restores them.
