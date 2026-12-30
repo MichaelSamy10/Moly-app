@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PublicOnly } from "@/components/PublicOnly";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { site } from "@/lib/content";
 
@@ -46,13 +47,21 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="m-0 flex min-h-screen flex-col bg-bg font-sans text-ink">
         <Providers>
-          <Header siteName={site.siteName} logo={site.logo} />
+          <PublicOnly>
+            <Header siteName={site.siteName} logo={site.logo} />
+          </PublicOnly>
           <div className="flex-1">{children}</div>
-          <Footer socials={site.socials} year={year} />
+          <PublicOnly>
+            <Footer socials={site.socials} year={year} />
+          </PublicOnly>
         </Providers>
       </body>
       {/* Visits, page views and product clicks, only when a Measurement ID is set in the CMS. */}
-      {gaId && <GoogleAnalytics gaId={gaId} />}
+      {gaId && (
+        <PublicOnly>
+          <GoogleAnalytics gaId={gaId} />
+        </PublicOnly>
+      )}
     </html>
   );
 }

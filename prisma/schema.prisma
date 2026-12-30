@@ -50,3 +50,59 @@ model Setting {
   key   String @id
   value Json
 }
+
+// ---- Admin dashboard sign-in (see docs/features/admin.md). The content sync
+// never touches these tables.
+
+model Admin {
+  id        String    @id @default(cuid())
+  // Lowercase.
+  email     String    @unique
+  createdAt DateTime  @default(now())
+  passkeys  Passkey[]
+  sessions  Session[]
+}
+
+// A registered fingerprint / face (the public half only; the fingerprint never leaves the phone).
+model Passkey {
+  // Credential id, base64url.
+  id         String   @id
+  adminId    String
+  admin      Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  publicKey  Bytes
+  counter    Int      @default(0)
+  transports String[] @default([])
+  createdAt  DateTime @default(now())
+}
+
+// Signed-in browsers. Only a hash of the cookie is stored.
+model Session {
+  tokenHash String   @id
+  adminId   String
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+}
+
+// Invite links. Only a hash of the link's secret is stored; works once.
+model Invite {
+  tokenHash String   @id
+  email     String   @unique
+  expiresAt DateTime
+}
+
+// One sign-up or sign-in in progress (deleted when used).
+model Challenge {
+  id        String   @id
+  challenge String
+  email     String   @default("")
+  // Hash of the setup code or invite being used; "" for a sign-in.
+  grant     String   @default("")
+  kind      String
+  expiresAt DateTime
+}
+
+// Setup codes already used, so each value of ADMIN_SETUP_CODE works only once.
+model UsedSetupCode {
+  hash   String   @id
+  usedAt DateTime @default(now())
+}

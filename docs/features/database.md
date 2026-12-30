@@ -3,7 +3,7 @@
 The owner is moving from Pages CMS to an admin dashboard at `/admin`. Plan, in order:
 
 1. Database and photo storage, content copied in. **Database done**; photo storage (Vercel Blob) not connected yet.
-2. Passkey (fingerprint) login and admin invites.
+2. Passkey (fingerprint) login and admin invites. **Done**: see [admin.md](admin.md).
 3. Dashboard pages: products, then categories and scents, then About, Contact and site settings.
 4. Switch the site to read the database, then retire Pages CMS.
 
