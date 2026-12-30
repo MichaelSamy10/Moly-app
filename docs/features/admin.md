@@ -1,6 +1,6 @@
 # Admin dashboard
 
-`/admin` on the live site. Admins edit products, categories, the About page text and site settings (see [database.md](database.md)). English only, without the site header, footer or analytics, and marked `noindex`.
+`/admin` on the live site. Admins edit products, categories, the About page text and site settings (see [database.md](database.md)). English only, with its own light/dark button (same saved choice as the site), without the site header, footer or analytics, and marked `noindex`.
 
 ## Editing content
 
