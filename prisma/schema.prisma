@@ -1,0 +1,52 @@
+// The site's content database (Prisma Postgres). The fields match the types in
+// src/lib/content.ts. See docs/features/database.md.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  slug    String @id
+  label   String
+  labelAr String @default("")
+  // Order of the category buttons.
+  position Int
+}
+
+model Product {
+  slug     String @id
+  // Category slug; "" for none.
+  category String @default("")
+  name     String
+  nameAr   String @default("")
+  // Text so it can hold a range like "120-150".
+  price       String @default("")
+  priceBefore String @default("")
+  // Lists of { en, ar, price, priceBefore, soldOut } and { en, ar, soldOut, gender }.
+  sizes  Json @default("[]")
+  scents Json @default("[]")
+  images        String[] @default([])
+  image         String   @default("")
+  description   String   @default("")
+  descriptionAr String   @default("")
+  notes         String   @default("")
+  notesAr       String   @default("")
+  orderUrl      String   @default("")
+  published     Boolean  @default(true)
+  isNew         Boolean  @default(false)
+  // yyyy-MM-dd
+  dateAdded String @default("")
+  // Order among products added on the same day.
+  position Int
+}
+
+// One row per settings page: "site", "about" and "contact".
+model Setting {
+  key   String @id
+  value Json
+}

@@ -22,6 +22,7 @@ This file is the entry point. **Before changing a feature, read its file below. 
 | About and Contact pages | [docs/features/about-contact.md](docs/features/about-contact.md) | `src/components/TextPage.tsx` |
 | Analytics: visits, product clicks, order clicks (Google Analytics) | [docs/features/analytics.md](docs/features/analytics.md) | `src/lib/analytics.ts`, `src/app/layout.tsx` |
 | Google search: sitemap, robots.txt, Search Console verification | [docs/features/search-engines.md](docs/features/search-engines.md) | `src/app/sitemap.ts`, `src/app/robots.ts` |
+| Database (being built for the admin dashboard) | [docs/features/database.md](docs/features/database.md) | `prisma/`, `scripts/` |
 | Security headers and account safety | [docs/features/security.md](docs/features/security.md) | `next.config.ts` |
 | Pages CMS setup and rules | [docs/features/pages-cms.md](docs/features/pages-cms.md) | `.pages.yml` |
 | Every CMS field, one by one | [docs/CMS-FIELDS.md](docs/CMS-FIELDS.md) | |
