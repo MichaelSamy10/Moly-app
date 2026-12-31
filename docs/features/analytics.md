@@ -4,7 +4,7 @@ Free visitor statistics: visits, page views (which products are viewed most) and
 
 ## Turning it on or off
 
-The Measurement ID is a CMS field: **Site settings → Google Analytics Measurement ID** (`googleAnalyticsId` in `content/site.json`, looks like `G-AB12CD34EF`). When it is set, `src/app/layout.tsx` adds `<GoogleAnalytics>` from `@next/third-parties/google` to every page. Empty: no Google script on the site at all.
+The Measurement ID is set in the dashboard: **Site settings → Google Analytics Measurement ID** (`googleAnalyticsId`, looks like `G-AB12CD34EF`). When it is set, `src/app/layout.tsx` adds `<GoogleAnalytics>` from `@next/third-parties/google` to every page. Empty: no Google script on the site at all.
 
 ## What is measured
 

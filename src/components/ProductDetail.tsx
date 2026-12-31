@@ -28,8 +28,8 @@ export function ProductDetail({
   const { lang, t } = useApp();
   const router = useRouter();
   const [sizeIdx, setSizeIdx] = useState(0);
-  // Scents are shown in groups: for women, for men, then any with no group chosen in the CMS.
-  // Each group keeps the CMS order; i is the scent's place in p.scents.
+  // Scents are shown in groups: for women, for men, then any with no group chosen in the dashboard.
+  // Each group keeps the saved order; i is the scent's place in p.scents.
   const scentGroups = (
     [
       { key: "women", title: t.scentWomen },
@@ -73,7 +73,7 @@ export function ProductDetail({
     p.sizes[sizeIdx]?.soldOut === true ||
     scentIdxs.some((i) => p.scents[i]?.soldOut === true);
 
-  // Full product link for the WhatsApp message. Uses the website address from the CMS,
+  // Full product link for the WhatsApp message. Uses the website address from the dashboard,
   // or the current site address when that is not set (empty on the server, so no mismatch).
   const currentOrigin = useSyncExternalStore(
     () => () => {},
@@ -83,7 +83,7 @@ export function ProductDetail({
   const base = (siteUrl || currentOrigin).replace(/\/$/, "");
   const productUrl = `${base}/products/${p.slug}`;
 
-  // A custom link set in the CMS wins; otherwise build a WhatsApp message (orderMsg in i18n.ts).
+  // A custom link set in the dashboard wins; otherwise build a WhatsApp message (orderMsg in i18n.ts).
   // The picked scents are listed by group: for women, for men, then any with no group.
   const pickedIn = (g: string) =>
     scentIdxs.filter((i) => p.scents[i]?.gender === g).map((i) => scents[i]);

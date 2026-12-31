@@ -1,12 +1,10 @@
 // Server-only: everything the public pages show. It comes from the database, which
 // the admin dashboard edits. Cached until the dashboard saves something
-// (updateTag("content")). Without DATABASE_URL (local development) the files in
-// content/ are read instead. See docs/features/database.md.
+// (updateTag("content")). Without DATABASE_URL the site is empty.
+// See docs/features/database.md.
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./admin/db";
-import { getCategories } from "./categories-server";
 import { about, applyDiscount, normalize, site, type Category, type Product, type Site, type TextPageContent } from "./content";
-import { getProducts } from "./products-server";
 
 export const CONTENT_TAG = "content";
 
@@ -23,8 +21,7 @@ export async function getContent(): Promise<Content> {
   cacheTag(CONTENT_TAG);
   cacheLife("days");
 
-  if (!process.env.DATABASE_URL)
-    return { products: getProducts().map((p) => applyDiscount(p, site.discount)), categories: getCategories(), site, about };
+  if (!process.env.DATABASE_URL) return { products: [], categories: [], site, about };
 
   // A database error throws: a failed build keeps the old site live.
   const [rows, categories, settings] = await Promise.all([

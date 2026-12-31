@@ -1,19 +1,17 @@
-// All editable content lives in /content/*.json (edited through the CMS).
-// Products are read from content/products/ by products-server.ts.
-import siteFile from "../../content/site.json";
-import aboutFile from "../../content/about.json";
+// The shapes of the site's content (stored in the database, edited in the admin
+// dashboard) and the rules for prices and sales.
 import { pick, type Lang } from "./i18n";
 
 // A size's photos, shown as a carousel on the product page.
-// soldOut: ticked in the CMS, picking this size shows "Sold out" and disables ordering.
+// soldOut: ticked in the dashboard, picking this size shows "Sold out" and disables ordering.
 // price: this size's price; empty means use the product price.
 // priceBefore: optional price before sale for this size (see salePrice below).
 export type Size = { en: string; ar: string; price: string; priceBefore: string; soldOut: boolean };
 
 // An optional scent the customer can pick on the product page.
-// soldOut: ticked in the CMS, picking this scent shows "Sold out" and disables ordering.
+// soldOut: ticked in the dashboard, picking this scent shows "Sold out" and disables ordering.
 // gender: "women" or "men" groups the scent under "For women" or "For men" on the product page;
-// empty (not chosen in the CMS) shows it in a plain "Scent" group after them.
+// empty (not chosen in the dashboard) shows it in a plain "Scent" group after them.
 export type ScentGender = "women" | "men" | "";
 export type Scent = { en: string; ar: string; soldOut: boolean; gender: ScentGender };
 
@@ -45,9 +43,9 @@ export type Product = {
   image: string;
   orderUrl: string;
   published: boolean;
-  // Ticked in the CMS: shows a "New" badge on the product card.
+  // Ticked in the dashboard: shows a "New" badge on the product card.
   new: boolean;
-  // yyyy-MM-dd, set in the CMS. Used by the "Newest first" sort.
+  // yyyy-MM-dd, set in the dashboard. Used by the "Newest first" sort.
   dateAdded: string;
 };
 
@@ -79,7 +77,7 @@ export type Site = {
   googleAnalyticsId?: string;
   // Google Search Console "HTML tag" verification code (the content="..." part). Optional.
   googleVerification?: string;
-  // Image shown as the home page heading (required in the CMS).
+  // Image shown as the home page heading (required in the dashboard).
   catalogTitleImage: string;
   // Percent off every product without its own sale (1-99). Empty: no discount.
   discount?: string;
@@ -91,8 +89,16 @@ export type TextPageContent = {
   bodyAr: string;
 };
 
-export const site = siteFile as Site;
-export const about = aboutFile as TextPageContent;
+// Used only when the database has nothing saved yet (e.g. local development).
+export const site: Site = {
+  siteName: "Moly by Tina",
+  logo: "",
+  siteUrl: "https://moly-app.vercel.app",
+  currency: "EGP",
+  whatsappNumber: "",
+  catalogTitleImage: "",
+};
+export const about: TextPageContent = { body: "", bodyAr: "" };
 
 // Name of the first category a product belongs to, in the current language.
 export function categoryLabel(
@@ -106,13 +112,13 @@ export function categoryLabel(
   return pick(lang, c.label, c.labelAr);
 }
 
-// Prices were saved as numbers before they became text fields.
+// Prices are stored as text; accept a number too.
 function priceText(v: unknown): string {
   return typeof v === "number" ? String(v) : typeof v === "string" ? v.trim() : "";
 }
 
-// The CMS drops empty fields when it saves, so fill in defaults and trim text here.
-// category: the slug of the category folder the product is saved in ("" for none).
+// Fill in defaults for missing fields and trim text.
+// category: the product's category slug ("" for none).
 export function normalize(p: Partial<Product>, category: string): Product {
   const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const sizes: Size[] = Array.isArray(p.sizes)

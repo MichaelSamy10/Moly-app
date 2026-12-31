@@ -1,4 +1,4 @@
-// Pulsing placeholder shown while an image from the CMS is still loading.
+// Pulsing placeholder shown while an image from the dashboard is still loading.
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
@@ -8,7 +8,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
   );
 }
 
-// Ref callback for a CMS image. If the image finished loading before React
+// Ref callback for a uploaded image. If the image finished loading before React
 // attached its onLoad handler (for example from the browser cache), mark it loaded.
 // If it already failed and `setFailed` is given, mark it failed.
 export function markIfCached(

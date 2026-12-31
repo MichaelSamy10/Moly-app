@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Skeleton, markIfCached } from "./Skeleton";
 
-// Shows the CMS image when there is one; a pulsing skeleton while it loads;
+// Shows the dashboard image when there is one; a pulsing skeleton while it loads;
 // otherwise the striped placeholder with a label (no label: just the stripes).
 export function ProductImage({ src, alt, label, zoom }: { src?: string; alt: string; label: string; zoom?: boolean }) {
   const [failed, setFailed] = useState(false);

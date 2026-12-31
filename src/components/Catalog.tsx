@@ -13,7 +13,7 @@ import { track } from "@/lib/analytics";
 import { savePlace, scrollBackTo, takeReturn } from "@/lib/return-place";
 import { FaArrowDownWideShort, FaArrowUpWideShort } from "react-icons/fa6";
 
-// "All" or a category slug from content/categories.json.
+// "All" or a category slug from the dashboard.
 type Cat = string;
 
 // Phones only: 1 or 2 products per row, picked with the buttons next to the
@@ -64,7 +64,7 @@ export function Catalog({
   const cols = useSyncExternalStore<Cols>(subscribeCols, readCols, () => 2);
   const two = cols === 2;
 
-  // Newest first (by Date added in the CMS) or oldest first; not saved, starts at newest.
+  // Newest first (by Date added in the dashboard) or oldest first; not saved, starts at newest.
   const [oldestFirst, setOldestFirst] = useState(false);
 
   // Coming back with "Back to all products": restore the category, search, order
@@ -83,7 +83,7 @@ export function Catalog({
     const needle = q.trim().toLowerCase();
     const catMatch = (p: Product) =>
       cat === "All" || p.categories.includes(cat);
-    // Products come newest first (see getProducts in products-server.ts).
+    // Products come newest first (see getContent in store.ts).
     const shown = products.filter(
       (p) =>
         catMatch(p) &&
@@ -93,7 +93,7 @@ export function Catalog({
             .includes(needle)),
     );
     // Oldest first: sort by date only; the sort is stable, so products with the same
-    // date keep their Pages CMS order.
+    // date keep their saved order.
     return oldestFirst
       ? [...shown].sort((a, b) => (a.dateAdded || "").localeCompare(b.dateAdded || ""))
       : shown;

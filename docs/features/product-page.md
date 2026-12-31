@@ -8,14 +8,14 @@
 - **Photo carousel** (`ProductGallery.tsx`): the product's `images`, or its card `image` when it has none. Swipe on touch screens, use the arrows (the carousel has a start and an end: the back arrow is disabled on the first photo and the next arrow on the last, faded), or tap a thumbnail in the row of small photos underneath. The current thumbnail is outlined (the row has padding around it so the outline is never cut off) and dimmed ones are the others; the row scrolls sideways when there are many photos and keeps the current one in the middle. With one photo there are no arrows or thumbnails. Works right to left in Arabic. The photos don't change with the picked size or scent. (The row of thumbnails replaced a row of dots, which got too long for products with 10+ photos.)
 - **Category name, product name, price.** The price is the picked size's price, or the product price (see [prices.md](prices.md)).
 - **Sizes** (`sizes`): buttons, one picked at a time (the first by default). Hidden when the product has no sizes.
-- **Scents** (`scents`): buttons in groups, by each scent's **For** choice in the CMS (`gender`): "For women" first, then "For men", then a plain "Scent" group for any scent with no choice. Each group keeps the CMS order, and a group with no scents is hidden. The customer can pick several scents, across groups, and at least one stays picked (the first one shown, by default). Headings: `scentWomen`, `scentMen`, `scent` in `src/lib/i18n.ts`. Hidden when the product has no scents. (Added December 2026; the existing scents were put in groups then: Eternity Air, Don, Sauvage and YSL under men, all others under women, for the owner to correct in the CMS.)
+- **Scents** (`scents`): buttons in groups, by each scent's **For** choice in the dashboard (`gender`): "For women" first, then "For men", then a plain "Scent" group for any scent with no choice. Each group keeps the saved order, and a group with no scents is hidden. The customer can pick several scents, across groups, and at least one stays picked (the first one shown, by default). Headings: `scentWomen`, `scentMen`, `scent` in `src/lib/i18n.ts`. Hidden when the product has no scents.
 - **Description** in the current language, keeping line breaks.
 - **Order button** (WhatsApp icon, "Order now").
 - **Scent notes** box, only when `notes`/`notesAr` is filled in.
 
 ## Sold out
 
-Each size and scent has a `soldOut` switch in the CMS. A sold-out option still shows and can be tapped, faded with a diagonal line across it. When the picked size or any picked scent is sold out, a "Sold out" badge appears next to the price and the order button is disabled.
+Each size and scent has a `soldOut` switch in the dashboard. A sold-out option still shows and can be tapped, faded with a diagonal line across it. When the picked size or any picked scent is sold out, a "Sold out" badge appears next to the price and the order button is disabled.
 
 ## Order button
 
@@ -38,6 +38,6 @@ Each size and scent has a `soldOut` switch in the CMS. A sold-out option still s
   Thank you! 💜
   ```
 
-  The greeting is always "Hello Moly" ("مرحباً Moly" in Arabic), written in `orderMsg`. Picked scents are listed by their CMS group (women, men, then "Scent" for any with no group).
+  The greeting is always "Hello Moly" ("مرحباً Moly" in Arabic), written in `orderMsg`. Picked scents are listed by their group (women, men, then "Scent" for any with no group).
 - The link uses `siteUrl` from site settings, or the current address when that is empty.
-- The WhatsApp number comes from `whatsappNumber` in `content/site.json` (digits only, with country code).
+- The WhatsApp number comes from `whatsappNumber` (digits only, with country code).

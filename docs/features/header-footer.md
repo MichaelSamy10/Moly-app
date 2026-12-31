@@ -4,7 +4,7 @@ Both are in the root layout (`src/app/layout.tsx`) and show on every page.
 
 ## Header (`src/components/Header.tsx`)
 
-- **Logo:** `logo` from site settings (`content/site.json`), linking home. A skeleton shows while it loads; if it is missing or fails, the first word of the site name shows in its place.
+- **Logo:** `logo` from site settings, linking home. A skeleton shows while it loads; if it is missing or fails, the first word of the site name shows in its place.
 - **Menu:** Home, About, Contact us. The current page is underlined (Home stays active on product pages). On small screens the menu collapses behind a ☰ button.
 - **Theme and language buttons:** see [language-and-theme.md](language-and-theme.md). The language button shows the flag of the language it switches to (UK or Egypt), loaded from flagcdn.com.
 - The header sticks to the top while scrolling.

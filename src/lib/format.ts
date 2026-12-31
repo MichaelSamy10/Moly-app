@@ -1,4 +1,4 @@
-// Prices are text from the CMS: a number ("150") or a range with a dash ("120-150").
+// Prices are text from the dashboard: a number ("150") or a range with a dash ("120-150").
 export function formatPrice(price: string, currency: string, onRequest: string) {
   const parts = price.split(/[-–]/).map((x) => x.trim().replace(/,/g, ""));
   const nums = parts.map(Number);

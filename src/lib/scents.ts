@@ -7,7 +7,7 @@ export type LibraryScent = { en: string; ar: string; gender: ScentGender };
 // Two scents are the same when the name (any capitals) and the women/men group match.
 export const scentKey = (s: LibraryScent) => `${(s.en || s.ar).trim().toLowerCase()}|${s.gender}`;
 
-// Spellings fixed when the list is first made from the products.
+// Spellings tidied when the list is made from the products.
 const fixName = (name: string) => name.replace(/straweberry/i, "Strawberry").replace(/^[a-z]/, (c) => c.toUpperCase());
 const capitals = (name: string) => (name.match(/(^|\s)[A-Z]/g) ?? []).length;
 
@@ -35,11 +35,3 @@ export function mapScents(scents: Scent[], change: (s: Scent) => Scent | null): 
     return [next];
   });
 }
-
-export const spelledLike = (library: LibraryScent[]) => {
-  const byKey = new Map(library.map((l) => [scentKey(l), l]));
-  return (s: Scent): Scent => {
-    const l = byKey.get(scentKey({ ...s, en: fixName(s.en) }));
-    return l ? { ...s, en: l.en, ar: l.ar || s.ar } : s;
-  };
-};

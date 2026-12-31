@@ -4,9 +4,9 @@
 
 ## What it shows
 
-- **Title:** the "Home title image" from site settings (`catalogTitleImage` in `content/site.json`, required in the CMS). While it loads, a pulsing skeleton shows; if it is missing or fails, the first word of the site name shows instead.
+- **Title:** the "Home title image" from site settings (`catalogTitleImage`, required in the dashboard). While it loads, a pulsing skeleton shows; if it is missing or fails, the first word of the site name shows instead.
 - **Product count** ("9 products") in its own row directly above the products, counting the products currently shown.
-- **Sort button** next to the count: one pill that switches between **Newest first** (the default, the order described in [products.md](products.md)) and **Oldest first** (by `dateAdded` from old to new; products with the same date keep their Pages CMS order). Works with search and the category buttons. Not saved: every visit starts at Newest first. Labels: `newest`/`oldest` in `src/lib/i18n.ts`.
+- **Sort button** next to the count: one pill that switches between **Newest first** (the default, the order described in [products.md](products.md)) and **Oldest first** (by `dateAdded` from old to new; products with the same date keep their saved order). Works with search and the category buttons. Not saved: every visit starts at Newest first. Labels: `newest`/`oldest` in `src/lib/i18n.ts`.
 - **Search box:** matches the English name, the Arabic name and the category names, ignoring case.
 - **Category buttons:** "All" first, then one per category in the order from [categories.md](categories.md). One category is selected at a time.
 - **Product grid:** one card per product, in the order from [products.md](products.md).

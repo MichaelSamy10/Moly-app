@@ -1,6 +1,6 @@
 # Security
 
-The site is a catalog: no accounts, passwords, payments or forms. Orders go through WhatsApp links. Editing happens only in Pages CMS, behind the owner's GitHub login.
+The site is a catalog: no accounts, passwords, payments or forms. Orders go through WhatsApp links. Editing happens only in the admin dashboard at `/admin`, behind fingerprint sign-in ([admin.md](admin.md)).
 
 ## Security headers
 
@@ -21,4 +21,4 @@ If a new feature needs something these block (for example embedding the site in 
 
 ## Accounts
 
-The real risk is the accounts, not the code: GitHub (which also controls Pages CMS), Vercel, and their email. Keep two-factor authentication on, and give repo or CMS access only to people who need it.
+The real risk is the accounts, not the code: GitHub, Vercel, and their email. Keep two-factor authentication on, and give repo or dashboard access only to people who need it.

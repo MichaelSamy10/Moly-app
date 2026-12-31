@@ -2,9 +2,9 @@
 
 ## Format
 
-Prices are text in the CMS, so they can hold a single number (`150`) or a range with a dash (`120-150`). `formatPrice(price, currency, onRequest)` in `src/lib/format.ts`:
+Prices are text in the dashboard, so they can hold a single number (`150`) or a range with a dash (`120-150`). `formatPrice(price, currency, onRequest)` in `src/lib/format.ts`:
 
-- Adds the currency from site settings (`content/site.json` → `currency`). A code such as `EGP` gets a space ("EGP 150.00"); a symbol such as `$` stays attached ("$150.00").
+- Adds the currency from site settings (site settings → `currency`). A code such as `EGP` gets a space ("EGP 150.00"); a symbol such as `$` stays attached ("$150.00").
 - Shows numbers with two decimals and thousands commas: `1500` → "EGP 1,500.00". A range shows as "EGP 120.00 - 150.00".
 - Text that isn't a number or range is shown as typed, after the currency.
 - An empty price, or `0`, shows "Price on request" (`priceOnRequest` in `src/lib/i18n.ts`, Arabic "السعر عند الطلب").
@@ -15,7 +15,7 @@ Older products saved prices as numbers; `priceText()` in `src/lib/content.ts` co
 
 ## Price is optional
 
-`price` is not required in `.pages.yml`. A product can have:
+`price` is optional. A product can have:
 
 - **A product price:** shown on its card, and on its page unless the picked size has its own price.
 - **Size prices only:** each size in `sizes` can have a `price`. On the product page, the picked size's price shows, or the product price when that size has none.
@@ -23,7 +23,7 @@ Older products saved prices as numbers; `priceText()` in `src/lib/content.ts` co
 
 ## Sale price (price before sale)
 
-Optional `priceBefore` on the product and on each size (CMS: "Price before sale"). Helpers in `src/lib/content.ts`:
+Optional `priceBefore` on the product and on each size (dashboard: "Price before sale"). Helpers in `src/lib/content.ts`:
 
 - `salePrice(price, before)`: the sale shows only when both are numbers (or ranges) and the price before sale is **higher** than the price (lowest numbers compared). Otherwise it is ignored, so a typo can't show a wrong sale.
 - **Product page** (`sizePriceBefore(p, i)`): for the picked size. A size with its own price uses its own price before sale, or the product's when the size costs the same as the product price. A size without a price uses the product price, with the size's price before sale or else the product's. Shows the price, the price before sale crossed out, and a "Sale" badge (`saleBadge` in `i18n.ts`, Arabic "خصم").
