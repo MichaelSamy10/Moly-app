@@ -41,3 +41,7 @@ Each size and scent has a `soldOut` switch in the dashboard. A sold-out option s
   The greeting is always "Hello Moly" ("مرحباً Moly" in Arabic), written in `orderMsg`. Picked scents are listed by their group (women, men, then "Scent" for any with no group).
 - The link uses `siteUrl` from site settings, or the current address when that is empty.
 - The WhatsApp number comes from `whatsappNumber` (digits only, with country code).
+
+## Opening a product again
+
+Cache Components keeps a left page in memory. `ProductDetail` resets itself when hidden (a `useLayoutEffect` cleanup): the first photo (the gallery is remounted), first size and first scent. The home page keeps its place (see `src/lib/return-place.ts`).

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { markReturn } from "@/lib/return-place";
-import { useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { categoryLabel, sizePriceBefore, type Category, type Product } from "@/lib/content";
 import { pick } from "@/lib/i18n";
@@ -43,8 +43,20 @@ export function ProductDetail({
     }))
     .filter((g) => g.items.length > 0);
   // The customer can pick several scents; at least one stays picked (the first shown by default).
-  const [scentIdxs, setScentIdxs] = useState<number[]>(() =>
-    scentGroups.length > 0 ? [scentGroups[0].items[0].i] : [],
+  const firstScent = scentGroups.length > 0 ? [scentGroups[0].items[0].i] : [];
+  const [scentIdxs, setScentIdxs] = useState<number[]>(firstScent);
+  // Next.js keeps a page you left in memory, choices and scroll position included.
+  // Reset on leaving, so opening the product again starts fresh: first photo, first
+  // size, first scent.
+  const [visit, setVisit] = useState(0);
+  useLayoutEffect(
+    () => () => {
+      setSizeIdx(0);
+      setScentIdxs(firstScent);
+      setVisit((v) => v + 1);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only when the page is hidden
+    [],
   );
   const toggleScent = (i: number) =>
     setScentIdxs((cur) =>
@@ -122,7 +134,7 @@ export function ProductDetail({
       </Link>
       <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-10">
         <div>
-          <ProductGallery images={gallery} alt={name} label={t.shot} />
+          <ProductGallery key={visit} images={gallery} alt={name} label={t.shot} />
         </div>
 
         <div className="flex max-w-[480px] flex-col gap-[18px]">
